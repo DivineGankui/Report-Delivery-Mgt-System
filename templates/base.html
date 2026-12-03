@@ -4,13 +4,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 >>>>>>> 347d811 (first commit)
+=======
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     <title>{% block title %}Datus IB PYP Report System{% endblock %}</title>
 
@@ -38,6 +42,13 @@
         })();
     </script>
 >>>>>>> 347d811 (first commit)
+=======
+    <title>{% block title %}Datus IB PYP Report System{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+
+    <script src="{% static 'js/app.js' %}" defer></script>
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 </head>
 
 <body>
@@ -50,6 +61,7 @@
     <aside class="sidebar">
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         <!-- SCHOOL BRANDING -->
         <a class="brand" href="{% url 'dashboard' %}">
 
@@ -61,6 +73,12 @@
             <div class="brand-logos">
 
 >>>>>>> 347d811 (first commit)
+=======
+        <!-- SCHOOL BRANDING -->
+        <a class="brand" href="{% url 'dashboard' %}">
+
+            <div class="brand-logos">
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
                 <img src="{% static 'images/Datus-logo.png' %}"
                      alt="Datus International School Logo"
                      class="school-logo">
@@ -69,9 +87,12 @@
                      alt="IB Primary Years Programme Logo"
                      class="ib-logo">
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 >>>>>>> 347d811 (first commit)
+=======
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
             </div>
 
             <div class="brand-text">
@@ -82,10 +103,14 @@
         </a>
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         <!-- NAVIGATION -->
 =======
         <!-- Navigation -->
 >>>>>>> 347d811 (first commit)
+=======
+        <!-- NAVIGATION -->
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
         <nav>
 
             <a href="{% url 'dashboard' %}">▦ Dashboard</a>
@@ -110,10 +135,14 @@
         </nav>
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         <!-- SIDEBAR FOOTER -->
 =======
         <!-- Sidebar User Information -->
 >>>>>>> 347d811 (first commit)
+=======
+        <!-- SIDEBAR FOOTER -->
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
         <div class="sidebar-foot">
 
             <div class="user-info">
@@ -123,10 +152,14 @@
                 </div>
 
 <<<<<<< HEAD
+<<<<<<< HEAD
                 <div class="user-details">
 =======
                 <div>
 >>>>>>> 347d811 (first commit)
+=======
+                <div class="user-details">
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
                     <strong>
                         {{ request.user.get_full_name|default:request.user.username }}
                     </strong>
@@ -139,6 +172,9 @@
             </div>
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
             <form method="post" action="{% url 'logout' %}">
                 {% csrf_token %}
 
@@ -162,23 +198,31 @@
                 </button>
             </form>
 
+<<<<<<< HEAD
 =======
 >>>>>>> 347d811 (first commit)
+=======
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
         </div>
 
     </aside>
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     <!-- MAIN APPLICATION -->
 =======
     <!-- MAIN CONTENT -->
 >>>>>>> 347d811 (first commit)
+=======
+    <!-- MAIN APPLICATION -->
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
     <main class="main">
 
         <!-- TOP HEADER -->
         <header class="top-header">
 
             <div class="header-left">
+<<<<<<< HEAD
 <<<<<<< HEAD
                 <span class="header-title">Datus IB PYP</span>
                 <small>School Report Management</small>
@@ -239,69 +283,71 @@
                         title="Switch theme">
 =======
 
+=======
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
                 <span class="header-title">Datus IB PYP</span>
-
                 <small>School Report Management</small>
-
             </div>
 
+            <!-- HEADER ACTIONS -->
             <div class="header-actions">
 
-                <!-- Notifications -->
-                <button class="header-icon"
-                        id="notificationButton"
-                        type="button"
-                        title="Notifications"
-                        aria-label="Notifications">
+                <!-- NOTIFICATIONS -->
+                <div class="notification-wrapper">
 
-                    <svg viewBox="0 0 24 24"
-                         width="21"
-                         height="21"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.8">
+                    <button class="header-icon"
+                            id="notificationButton"
+                            type="button"
+                            aria-label="Notifications"
+                            aria-expanded="false"
+                            title="Notifications">
 
-                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-                        <path d="M10 21h4"/>
+                        <svg viewBox="0 0 24 24"
+                             width="21"
+                             height="21"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8">
 
-                    </svg>
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                            <path d="M10 21h4"/>
 
-                    <span class="notification-dot"></span>
+                        </svg>
 
-                </button>
+                        <span class="notification-dot"></span>
 
+                    </button>
 
-                <!-- Notification Sound -->
-                <button class="header-icon"
-                        id="soundToggle"
-                        type="button"
-                        title="Toggle notification sound"
-                        aria-label="Toggle notification sound">
+                    <!-- NOTIFICATION DROPDOWN -->
+                    <div class="notification-panel" id="notificationPanel" hidden>
 
-                    <svg id="soundIcon"
-                         viewBox="0 0 24 24"
-                         width="21"
-                         height="21"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.8">
+                        <div class="notification-heading">
+                            <strong>Notifications</strong>
+                            <span>Updates</span>
+                        </div>
 
-                        <path d="M11 5 6 9H3v6h3l5 4z"/>
-                        <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
-                        <path d="M19 5a10 10 0 0 1 0 14"/>
+                        <div class="notification-empty">
+                            <span class="notification-empty-icon">♧</span>
+                            <strong>You're all caught up!</strong>
+                            <small>New notifications will appear here.</small>
+                        </div>
 
-                    </svg>
+                    </div>
 
-                </button>
+                </div>
 
-
-                <!-- Theme Toggle -->
+                <!-- THEME SWITCH -->
                 <button class="header-icon"
                         id="themeToggle"
                         type="button"
+<<<<<<< HEAD
                         title="Switch theme"
                         aria-label="Switch theme">
 >>>>>>> 347d811 (first commit)
+=======
+                        aria-label="Switch theme"
+                        title="Switch theme">
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 
                     <svg id="themeIcon"
                          viewBox="0 0 24 24"
@@ -313,6 +359,7 @@
 
                         <circle cx="12" cy="12" r="4"/>
 <<<<<<< HEAD
+<<<<<<< HEAD
                         <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
 =======
 
@@ -323,21 +370,30 @@
                                  M4.93 19.07l1.42-1.42
                                  m11.3-11.3 1.42-1.42"/>
 >>>>>>> 347d811 (first commit)
+=======
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 
                     </svg>
 
                 </button>
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
                 <!-- HEADER USER PROFILE -->
                 <a href="{% url 'profile' %}"
                    class="header-profile"
                    title="My Profile">
+<<<<<<< HEAD
 =======
 
                 <!-- Logged-in User -->
                 <div class="header-user">
 >>>>>>> 347d811 (first commit)
+=======
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 
                     <span class="profile-avatar">
                         {{ request.user.username|first|upper }}
@@ -347,6 +403,7 @@
                         {{ request.user.first_name|default:request.user.username }}
                     </span>
 
+<<<<<<< HEAD
 <<<<<<< HEAD
                 </a>
 =======
@@ -379,15 +436,21 @@
 
                 </form>
 >>>>>>> 347d811 (first commit)
+=======
+                </a>
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 
             </div>
 
         </header>
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 >>>>>>> 347d811 (first commit)
+=======
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 {% else %}
 
     <!-- AUTHENTICATION PAGES -->
@@ -395,6 +458,7 @@
 
 {% endif %}
 
+<<<<<<< HEAD
 <<<<<<< HEAD
         <!-- DJANGO MESSAGES -->
         {% if messages %}
@@ -441,61 +505,62 @@
 
     </main>
 =======
+=======
+        <!-- DJANGO MESSAGES -->
+        {% if messages %}
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 
-    <!-- DJANGO MESSAGES -->
-    {% if messages %}
+            <div class="messages">
 
-        <div class="messages">
+                {% for message in messages %}
 
-            {% for message in messages %}
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
 
-                <div class="message {{ message.tags }}">
-                    {{ message }}
-                </div>
-
-            {% endfor %}
-
-        </div>
-
-    {% endif %}
-
-
-    <!-- PAGE CONTENT -->
-    {% block content %}
-    {% endblock %}
-
-
-    <!-- FOOTER -->
-    <footer class="site-footer">
-
-        <div class="footer-content">
-
-            <div class="footer-bottom">
-
-                <span>
-                    &copy; {% now "Y" %} Datus Complex School IB PYP.
-                    All rights reserved.
-                </span>
-
-                <span>
-                    Powered by Datus Digital Systems
-                </span>
+                {% endfor %}
 
             </div>
 
-        </div>
+        {% endif %}
 
-    </footer>
+        <!-- PAGE CONTENT -->
+        {% block content %}
+        {% endblock %}
 
+        <!-- FOOTER -->
+        <footer class="site-footer">
 
-</main>
+            <div class="footer-content">
 
+<<<<<<< HEAD
 >>>>>>> 347d811 (first commit)
+=======
+                <div class="footer-bottom">
+
+                    <span>
+                        &copy; {% now "Y" %} Datus Complex School IB PYP.
+                        All rights reserved.
+                    </span>
+
+                    <span>
+                        Powered by Datus Digital Systems
+                    </span>
+
+                </div>
+
+            </div>
+
+        </footer>
+
+    </main>
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 
 {% if request.user.is_authenticated %}
 </div>
 {% endif %}
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 =======
 
@@ -696,5 +761,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 >>>>>>> 347d811 (first commit)
+=======
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 </body>
 </html>

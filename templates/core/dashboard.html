@@ -1,4 +1,7 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 
 {% extends "base.html" %}
 
@@ -233,6 +236,7 @@
 
 </section>
 
+<<<<<<< HEAD
 =======
 {% extends "base.html" %}{% block title %}Dashboard · Datus{% endblock %}{% block content %}
 <header class="topbar"><div><span class="eyebrow">DATUS COMPLEX SCHOOL IB PYP
@@ -245,4 +249,6 @@
 <div class="section-head"><div><h2>Class management</h2><p>Select a class to view its student records and report status.</p></div><span class="pill">{{ rows|length }} classes</span></div>
 <div class="class-grid">{% for row in rows %}<a class="class-card" href="{% url 'class_detail' row.class.pk %}?year={{ year.pk }}"><span class="class-icon">▦</span><h3>{{ row.class.name }}</h3><p>{{ row.students }} students</p><div class="card-foot"><span>{{ row.reports }} reports</span><span>{{ row.sent }} sent</span></div></a>{% empty %}<div class="empty">No classes available for this year. Ask an administrator to configure classes and academic year.</div>{% endfor %}</div>
 >>>>>>> 347d811 (first commit)
+=======
+>>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 {% endblock %}
