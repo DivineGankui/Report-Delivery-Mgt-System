@@ -1,0 +1,1098 @@
+
+/* =========================================================
+   DATUS INTERNATIONAL SCHOOL
+   IB PYP REPORT MANAGEMENT SYSTEM
+
+   FILE: class_detail.css
+   DESCRIPTION: Class management interface
+========================================================= */
+
+
+/* =========================================================
+   01. MAIN PAGE CONTAINER
+========================================================= */
+
+#appLayout #page-content .class-detail-page {
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--text);
+
+}
+
+.class-detail-page,
+.class-detail-page * {
+
+    box-sizing: border-box;
+
+}
+
+
+/* =========================================================
+   02. BREADCRUMB NAVIGATION
+========================================================= */
+
+.class-detail-page .cd-breadcrumb {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    font-size: 13px;
+
+    color: var(--muted);
+
+}
+
+.class-detail-page .cd-breadcrumb a {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--blue);
+
+    text-decoration: none;
+
+}
+
+.class-detail-page .cd-breadcrumb > i {
+
+    font-size: 10px;
+
+}
+
+.class-detail-page .cd-current {
+
+    color: var(--text);
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================================
+   03. CLASS MANAGEMENT BANNER
+========================================================= */
+
+.class-detail-page .cd-banner {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 24px;
+
+    padding: 30px;
+
+    background: linear-gradient(
+        120deg,
+        #142943,
+        #23496e
+    );
+
+    border-radius: 16px;
+
+    color: #ffffff;
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+.class-detail-page .cd-banner-content {
+
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+}
+
+.class-detail-page .cd-banner-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 70px;
+    height: 70px;
+
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, 0.10);
+
+    color: #93c5fd;
+
+    font-size: 30px;
+
+}
+
+.class-detail-page .cd-eyebrow {
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    color: #93c5fd;
+
+}
+
+.class-detail-page .cd-banner h1 {
+
+    margin: 8px 0;
+
+    color: #ffffff;
+
+    font-size: 30px;
+    font-weight: 700;
+
+}
+
+.class-detail-page .cd-banner p {
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 0;
+
+    font-size: 13px;
+
+    color: #cbd5e1;
+
+}
+
+
+/* =========================================================
+   04. BANNER ACTIONS
+========================================================= */
+
+.class-detail-page .cd-banner-actions {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+}
+
+
+/* =========================================================
+   05. BUTTONS
+========================================================= */
+
+.class-detail-page .cd-btn {
+
+    appearance: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 42px;
+
+    padding: 11px 17px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+
+}
+
+.class-detail-page .cd-btn-primary {
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+}
+
+.class-detail-page .cd-btn-primary:hover {
+
+    background: #1d4ed8;
+
+}
+
+.class-detail-page .cd-btn-outline {
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border-color: rgba(255, 255, 255, 0.18);
+
+    color: #ffffff;
+
+}
+
+.class-detail-page .cd-btn-outline:hover {
+
+    background: rgba(255, 255, 255, 0.16);
+
+}
+
+.class-detail-page .cd-btn-secondary {
+
+    background: var(--panel-soft);
+
+    border-color: var(--line);
+
+    color: var(--text);
+
+}
+
+
+/* =========================================================
+   06. STATISTICS GRID
+========================================================= */
+
+.class-detail-page .cd-stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+.class-detail-page .cd-stat-card {
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 22px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--line);
+    border-radius: 14px;
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+.class-detail-page .cd-stat-card span {
+
+    color: var(--muted);
+
+    font-size: 13px;
+    font-weight: 500;
+
+}
+
+.class-detail-page .cd-stat-card h2 {
+
+    margin: 7px 0 0;
+
+    font-size: 29px;
+
+    color: var(--text);
+
+}
+
+
+/* =========================================================
+   07. STATISTICS ICONS
+========================================================= */
+
+.class-detail-page .cd-stat-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 54px;
+    height: 54px;
+
+    border-radius: 12px;
+
+    font-size: 22px;
+
+}
+
+.class-detail-page .cd-stat-icon.blue {
+
+    background: rgba(59, 130, 246, 0.12);
+
+    color: #3b82f6;
+
+}
+
+.class-detail-page .cd-stat-icon.purple {
+
+    background: rgba(168, 85, 247, 0.12);
+
+    color: #a855f7;
+
+}
+
+.class-detail-page .cd-stat-icon.green {
+
+    background: rgba(16, 185, 129, 0.12);
+
+    color: #10b981;
+
+}
+
+
+/* =========================================================
+   08. STUDENT MANAGEMENT PANEL
+========================================================= */
+
+.class-detail-page .cd-student-panel {
+
+    min-width: 0;
+
+    background: var(--panel);
+
+    border: 1px solid var(--line);
+    border-radius: 15px;
+
+    box-shadow: var(--shadow-sm);
+
+    overflow: hidden;
+
+}
+
+.class-detail-page .cd-panel-heading {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding: 24px;
+
+}
+
+.class-detail-page .cd-panel-heading h2 {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 0 0 8px;
+
+    font-size: 19px;
+
+    color: var(--text);
+
+}
+
+.class-detail-page .cd-panel-heading h2 i {
+
+    color: var(--blue);
+
+}
+
+.class-detail-page .cd-panel-heading p {
+
+    margin: 0;
+
+    font-size: 13px;
+
+    color: var(--muted);
+
+}
+
+
+/* =========================================================
+   09. STUDENT SEARCH
+========================================================= */
+
+.class-detail-page .cd-search {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 0 24px 24px;
+
+    margin: 0;
+
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+
+}
+
+.class-detail-page .cd-search-input {
+
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+
+    gap: 12px;
+
+    min-width: 180px;
+
+    padding: 0 14px;
+
+    background: var(--bg);
+
+    border: 1px solid var(--line);
+    border-radius: 9px;
+
+}
+
+.class-detail-page .cd-search-input i {
+
+    color: var(--muted);
+
+}
+
+.class-detail-page .cd-search-input input {
+
+    width: 100%;
+    min-width: 0;
+
+    height: 43px;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+
+    border: none;
+
+    outline: none;
+
+    box-shadow: none;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    color: var(--text);
+
+}
+
+.class-detail-page .cd-search-input:focus-within {
+
+    border-color: #3b82f6;
+
+    box-shadow:
+        0 0 0 3px rgba(59, 130, 246, 0.10);
+
+}
+
+
+/* =========================================================
+   10. STUDENT TABLE
+========================================================= */
+
+.class-detail-page .cd-table-wrap {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+.class-detail-page .cd-table {
+
+    width: 100%;
+    min-width: 900px;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+
+}
+
+.class-detail-page .cd-table th {
+
+    padding: 16px 20px;
+
+    background: var(--panel-soft);
+
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-align: left;
+
+    white-space: nowrap;
+
+}
+
+.class-detail-page .cd-table td {
+
+    padding: 18px 20px;
+
+    border-bottom: 1px solid var(--line);
+
+    color: var(--text);
+
+    vertical-align: middle;
+
+}
+
+.class-detail-page .cd-table tbody tr:hover {
+
+    background: var(--panel-soft);
+
+}
+
+
+/* =========================================================
+   11. STUDENT AVATAR AND NAME
+========================================================= */
+
+.class-detail-page .cd-student-name {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.class-detail-page .cd-avatar {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 10px;
+
+    background: rgba(59, 130, 246, 0.12);
+
+    color: #3b82f6;
+
+    font-size: 16px;
+
+}
+
+
+/* =========================================================
+   12. REPORT STATUS LABELS
+========================================================= */
+
+.class-detail-page .cd-status {
+
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 11px;
+
+    border-radius: 6px;
+
+    background: var(--panel-soft);
+
+    color: var(--muted);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+.class-detail-page .cd-status.verified {
+
+    background: rgba(16, 185, 129, 0.12);
+
+    color: #059669;
+
+}
+
+.class-detail-page .cd-status.review,
+.class-detail-page .cd-status.pending {
+
+    background: rgba(245, 158, 11, 0.12);
+
+    color: #b45309;
+
+}
+
+.class-detail-page .cd-status.missing,
+.class-detail-page .cd-status.rejected {
+
+    background: rgba(239, 68, 68, 0.10);
+
+    color: #dc2626;
+
+}
+
+
+/* =========================================================
+   13. DISTRIBUTION INFORMATION
+========================================================= */
+
+.class-detail-page .cd-distribution {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--muted);
+
+}
+
+.class-detail-page .cd-distribution i {
+
+    color: var(--blue);
+
+}
+
+
+/* =========================================================
+   14. STUDENT ACTION ICONS
+========================================================= */
+
+.class-detail-page .cd-row-actions {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.class-detail-page .cd-delete-form {
+
+    display: inline-flex;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+
+}
+
+.class-detail-page .cd-icon-btn {
+
+    appearance: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 7px;
+
+    box-shadow: none;
+
+    font-size: 16px;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+}
+
+.class-detail-page .cd-icon-btn.edit {
+
+    color: #3b82f6;
+
+}
+
+.class-detail-page .cd-icon-btn.edit:hover {
+
+    background: rgba(59, 130, 246, 0.12);
+
+}
+
+.class-detail-page .cd-icon-btn.delete {
+
+    color: #ef4444;
+
+}
+
+.class-detail-page .cd-icon-btn.delete:hover {
+
+    background: rgba(239, 68, 68, 0.12);
+
+}
+
+.class-detail-page .cd-muted {
+
+    color: var(--muted);
+
+}
+
+
+/* =========================================================
+   15. EMPTY STUDENT RECORDS
+========================================================= */
+
+.class-detail-page .cd-empty {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 45px 20px;
+
+    text-align: center;
+
+}
+
+.class-detail-page .cd-empty-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 70px;
+    height: 70px;
+
+    border-radius: 18px;
+
+    background: var(--panel-soft);
+
+    color: var(--muted);
+
+    font-size: 30px;
+
+}
+
+.class-detail-page .cd-empty h3 {
+
+    margin: 5px 0 0;
+
+    font-size: 17px;
+
+    color: var(--text);
+
+}
+
+.class-detail-page .cd-empty p {
+
+    margin: 0 0 6px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+
+/* =========================================================
+   16. TABLE FOOTER
+========================================================= */
+
+.class-detail-page .cd-table-footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 17px 24px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+}
+
+.class-detail-page .cd-table-footer i {
+
+    margin-right: 6px;
+
+}
+
+
+/* =========================================================
+   17. SECURITY NOTICE
+========================================================= */
+
+.class-detail-page .cd-notice {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+
+    padding: 18px 20px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--line);
+    border-left: 3px solid #3b82f6;
+    border-radius: 10px;
+
+}
+
+.class-detail-page .cd-notice > i {
+
+    margin-top: 3px;
+
+    font-size: 20px;
+
+    color: #3b82f6;
+
+}
+
+.class-detail-page .cd-notice strong {
+
+    font-size: 13px;
+
+    color: var(--text);
+
+}
+
+.class-detail-page .cd-notice p {
+
+    margin: 6px 0 0;
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    color: var(--muted);
+
+}
+
+
+/* =========================================================
+   18. DARK MODE ADJUSTMENTS
+========================================================= */
+
+html[data-theme="dark"]
+.class-detail-page .cd-breadcrumb a,
+
+html[data-theme="dark"]
+.class-detail-page .cd-panel-heading h2 i,
+
+html[data-theme="dark"]
+.class-detail-page .cd-distribution i {
+
+    color: #60a5fa;
+
+}
+
+html[data-theme="dark"]
+.class-detail-page .cd-status.verified {
+
+    color: #34d399;
+
+}
+
+html[data-theme="dark"]
+.class-detail-page .cd-status.review,
+
+html[data-theme="dark"]
+.class-detail-page .cd-status.pending {
+
+    color: #fbbf24;
+
+}
+
+html[data-theme="dark"]
+.class-detail-page .cd-status.missing,
+
+html[data-theme="dark"]
+.class-detail-page .cd-status.rejected {
+
+    color: #fca5a5;
+
+}
+
+html[data-theme="dark"]
+.class-detail-page .cd-stat-icon.blue {
+
+    color: #60a5fa;
+
+}
+
+html[data-theme="dark"]
+.class-detail-page .cd-stat-icon.purple {
+
+    color: #c084fc;
+
+}
+
+
+/* =========================================================
+   19. TABLET RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .class-detail-page .cd-banner {
+
+        padding: 24px;
+
+    }
+
+    .class-detail-page .cd-stats {
+
+        gap: 12px;
+
+    }
+
+    .class-detail-page .cd-stat-card {
+
+        padding: 16px;
+
+        gap: 12px;
+
+    }
+
+}
+
+
+/* =========================================================
+   20. MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .class-detail-page .cd-stats {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .class-detail-page .cd-banner {
+
+        padding: 20px;
+
+    }
+
+    .class-detail-page .cd-banner h1 {
+
+        font-size: 25px;
+
+    }
+
+    .class-detail-page .cd-banner-icon {
+
+        width: 52px;
+        height: 52px;
+
+        font-size: 23px;
+
+    }
+
+    .class-detail-page .cd-banner-actions {
+
+        width: 100%;
+
+    }
+
+    .class-detail-page .cd-banner-actions .cd-btn {
+
+        flex: 1;
+
+    }
+
+    .class-detail-page .cd-panel-heading {
+
+        padding: 18px;
+
+    }
+
+    .class-detail-page .cd-search {
+
+        padding: 0 18px 18px;
+
+    }
+
+    .class-detail-page .cd-table-footer {
+
+        padding: 16px 18px;
+
+    }
+
+}
+
+
+/* =========================================================
+   21. KEYBOARD ACCESSIBILITY
+========================================================= */
+
+.class-detail-page a:focus-visible,
+.class-detail-page button:focus-visible {
+
+    outline: 2px solid #60a5fa;
+
+    outline-offset: 3px;
+
+}
+
+
+/* =========================================================
+   22. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .class-detail-page * {
+
+        transition: none !important;
+
+    }
+
+}
+
+
+/* =========================================================
+   END OF CLASS_DETAIL.CSS
+========================================================= */

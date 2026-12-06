@@ -1,1 +1,969 @@
-{% extends "base.html" %}{% block content %}<div class="page-head"><div><h1>Bulk Excel import</h1><p class="muted">Import student names, class placements, parent emails and academic years.</p></div><a class="button secondary" href="{% url 'download_template' %}">↓ Download Excel template</a></div><div class="form-card"><p class="hint">Required headings: Full Name, Class, Parent/ Guardian Email, Second Parent/Guardian Email, Academic Year. The second parent column is optional. Class and academic year values must already exist.</p><form method="post" enctype="multipart/form-data">{% csrf_token %}<label>Excel workbook (.xlsx)</label><input type="file" name="workbook" accept=".xlsx" required><button class="button primary">Import students</button></form></div>{% if result %}<div class="result-grid"><div>Created <b>{{ result.created }}</b></div><div>Updated <b>{{ result.updated }}</b></div><div>Skipped <b>{{ result.skipped }}</b></div></div>{% endif %}{% endblock %}
+
+{% extends "base.html" %}
+{% load static %}
+
+
+<!-- =====================================================
+     DATUS INTERNATIONAL SCHOOL
+     IB PYP REPORT DELIVERY SYSTEM
+
+     FILE: import.html
+     DESCRIPTION: Bulk Excel student import
+====================================================== -->
+
+
+<!-- =====================================================
+     01. PAGE TITLE
+====================================================== -->
+
+{% block title %}
+Bulk Excel Import | Datus IB PYP Report System
+{% endblock %}
+
+
+<!-- =====================================================
+     02. PAGE STYLESHEET
+====================================================== -->
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/import_students.css' %}?v=1">
+
+{% endblock %}
+
+
+<!-- =====================================================
+     03. MAIN PAGE CONTENT
+====================================================== -->
+
+{% block content %}
+
+<div class="import-page">
+
+
+    <!-- =================================================
+         04. BREADCRUMB NAVIGATION
+    ================================================== -->
+
+    <nav class="import-breadcrumb"
+         aria-label="Breadcrumb">
+
+        <a href="{% url 'dashboard' %}">
+
+            <i class="fa-solid fa-house"
+               aria-hidden="true"></i>
+
+            Dashboard
+
+        </a>
+
+        <i class="fa-solid fa-chevron-right breadcrumb-separator"
+           aria-hidden="true"></i>
+
+        <span aria-current="page">
+            Import Students
+        </span>
+
+    </nav>
+
+
+    <!-- =================================================
+         05. PAGE HEADING
+    ================================================== -->
+
+    <div class="import-page-heading">
+
+        <div>
+
+            <h1>Bulk Excel Import</h1>
+
+            <p>
+                Register and enrol multiple students
+                using an Excel workbook.
+            </p>
+
+        </div>
+
+        <div class="import-heading-icon">
+
+            <i class="fa-solid fa-file-excel"
+               aria-hidden="true"></i>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         06. IMPORT BANNER
+    ================================================== -->
+
+    <section class="import-banner">
+
+        <div class="import-banner-content">
+
+            <div class="import-banner-label">
+
+                <i class="fa-solid fa-school"
+                   aria-hidden="true"></i>
+
+                DATUS INTERNATIONAL SCHOOL
+
+            </div>
+
+            <h2>Simplified Student Import</h2>
+
+            <p>
+                Import student identities, class placements,
+                academic years and parent contact information
+                in one operation using Microsoft Excel.
+            </p>
+
+        </div>
+
+        <div class="import-banner-decoration"
+             aria-hidden="true">
+
+            <div class="import-banner-circle"></div>
+
+            <div class="import-banner-circle second"></div>
+
+            <i class="fa-solid fa-file-excel"></i>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         07. IMPORT WORKFLOW
+    ================================================== -->
+
+    <div class="import-workflow">
+
+        <div class="import-workflow-step">
+
+            <div class="import-step-number">1</div>
+
+            <div>
+
+                <strong>Download</strong>
+
+                <span>Get the Excel template</span>
+
+            </div>
+
+        </div>
+
+        <i class="fa-solid fa-chevron-right workflow-arrow"
+           aria-hidden="true"></i>
+
+        <div class="import-workflow-step">
+
+            <div class="import-step-number">2</div>
+
+            <div>
+
+                <strong>Prepare</strong>
+
+                <span>Enter student records</span>
+
+            </div>
+
+        </div>
+
+        <i class="fa-solid fa-chevron-right workflow-arrow"
+           aria-hidden="true"></i>
+
+        <div class="import-workflow-step">
+
+            <div class="import-step-number">3</div>
+
+            <div>
+
+                <strong>Import</strong>
+
+                <span>Upload your workbook</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         08. DOWNLOAD EXCEL TEMPLATE
+    ================================================== -->
+
+    <section class="import-card">
+
+        <div class="import-card-header">
+
+            <div class="import-card-icon green-icon">
+
+                <i class="fa-solid fa-file-arrow-down"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div>
+
+                <h2>Step 1 — Download Excel Template</h2>
+
+                <p>
+                    Use the official workbook to prepare
+                    your student records.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="import-card-body">
+
+            <div class="import-template-file">
+
+                <div class="import-file-icon">
+
+                    <i class="fa-solid fa-file-excel"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div class="import-template-info">
+
+                    <h3>Student Import Template</h3>
+
+                    <p>Microsoft Excel Workbook (.xlsx)</p>
+
+                    <span class="import-file-type">
+                        Official Import Template
+                    </span>
+
+                </div>
+
+                <a href="{% url 'download_template' %}"
+                   class="import-btn import-btn-download">
+
+                    <i class="fa-solid fa-download"
+                       aria-hidden="true"></i>
+
+                    Download Template
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         09. EXCEL COLUMN REQUIREMENTS
+    ================================================== -->
+
+    <section class="import-card">
+
+        <div class="import-card-header">
+
+            <div class="import-card-icon">
+
+                <i class="fa-solid fa-table-list"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div>
+
+                <h2>Step 2 — Prepare Your Workbook</h2>
+
+                <p>
+                    Ensure your Excel workbook contains
+                    the correct column headings.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="import-card-body">
+
+            <div class="import-table-wrapper">
+
+                <table class="import-requirements-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th scope="col">Column Heading</th>
+
+                            <th scope="col">Description</th>
+
+                            <th scope="col">Example</th>
+
+                            <th scope="col">Requirement</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+
+                                <i class="fa-solid fa-user-graduate"
+                                   aria-hidden="true"></i>
+
+                                Full Name
+
+                            </td>
+
+                            <td>Student's official full name</td>
+
+                            <td>Example Student</td>
+
+                            <td>
+
+                                <span class="import-required-badge">
+                                    Required
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <i class="fa-solid fa-chalkboard-user"
+                                   aria-hidden="true"></i>
+
+                                Class
+
+                            </td>
+
+                            <td>Existing school class</td>
+
+                            <td>Y1</td>
+
+                            <td>
+
+                                <span class="import-required-badge">
+                                    Required
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <i class="fa-solid fa-envelope"
+                                   aria-hidden="true"></i>
+
+                                Parent/ Guardian Email
+
+                            </td>
+
+                            <td>Primary parent email address</td>
+
+                            <td>parent@example.com</td>
+
+                            <td>
+
+                                <span class="import-required-badge">
+                                    Required
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <i class="fa-solid fa-envelope-open-text"
+                                   aria-hidden="true"></i>
+
+                                Second Parent/Guardian Email
+
+                            </td>
+
+                            <td>Additional parent email address</td>
+
+                            <td>guardian@example.com</td>
+
+                            <td>
+
+                                <span class="import-optional-badge">
+                                    Optional
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+
+                                <i class="fa-solid fa-calendar-days"
+                                   aria-hidden="true"></i>
+
+                                Academic Year
+
+                            </td>
+
+                            <td>Existing academic year</td>
+
+                            <td>2026/2027</td>
+
+                            <td>
+
+                                <span class="import-required-badge">
+                                    Required
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- 09.1 IMPORTANT WORKBOOK NOTICE -->
+
+            <div class="import-notice warning-notice">
+
+                <i class="fa-solid fa-triangle-exclamation"
+                   aria-hidden="true"></i>
+
+                <div>
+
+                    <h3>Important Requirements</h3>
+
+                    <p>
+                        Class names and academic years must
+                        already exist in the system. Do not
+                        rename the required Excel column headings.
+                        The second parent email column is optional.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         10. EXCEL WORKBOOK UPLOAD
+    ================================================== -->
+
+    <section class="import-card">
+
+        <div class="import-card-header">
+
+            <div class="import-card-icon">
+
+                <i class="fa-solid fa-cloud-arrow-up"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div>
+
+                <h2>Step 3 — Upload Excel Workbook</h2>
+
+                <p>
+                    Select your completed Excel workbook
+                    to begin importing students.
+                </p>
+
+            </div>
+
+        </div>
+
+        <form method="post"
+              enctype="multipart/form-data"
+              class="import-upload-form"
+              id="studentImportForm">
+
+            {% csrf_token %}
+
+            <div class="import-card-body">
+
+
+                <!-- 10.1 FILE UPLOAD AREA -->
+
+                <div class="import-dropzone"
+                     id="excelDropzone">
+
+                    <div class="import-upload-icon">
+
+                        <i class="fa-solid fa-cloud-arrow-up"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <h3>Upload your Excel workbook</h3>
+
+                    <p>
+                        Drag and drop your file here
+                        or browse your computer.
+                    </p>
+
+                    <span class="import-supported-format">
+
+                        <i class="fa-solid fa-file-excel"
+                           aria-hidden="true"></i>
+
+                        Supported format: .xlsx
+
+                    </span>
+
+                    <input type="file"
+                           name="workbook"
+                           id="excelWorkbook"
+                           accept=".xlsx"
+                           required
+                           class="import-file-input">
+
+                    <label for="excelWorkbook"
+                           class="import-btn import-btn-browse">
+
+                        <i class="fa-solid fa-folder-open"
+                           aria-hidden="true"></i>
+
+                        Browse Files
+
+                    </label>
+
+                </div>
+
+
+                <!-- 10.2 SELECTED FILE PREVIEW -->
+
+                <div class="import-selected-file"
+                     id="selectedExcelFile"
+                     aria-live="polite"
+                     hidden>
+
+                    <div class="import-selected-icon">
+
+                        <i class="fa-solid fa-file-excel"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div class="import-selected-details">
+
+                        <strong id="selectedFileName"></strong>
+
+                        <span id="selectedFileSize"></span>
+
+                    </div>
+
+                    <button type="button"
+                            class="import-remove-file"
+                            id="removeExcelFile"
+                            aria-label="Remove selected file">
+
+                        <i class="fa-solid fa-xmark"
+                           aria-hidden="true"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- 10.3 FILE VALIDATION MESSAGE -->
+
+                <div class="import-file-error"
+                     id="excelFileError"
+                     role="alert"
+                     hidden>
+                </div>
+
+
+                <!-- 10.4 DATA PROTECTION NOTICE -->
+
+                <div class="import-notice info-notice">
+
+                    <i class="fa-solid fa-shield-halved"
+                       aria-hidden="true"></i>
+
+                    <div>
+
+                        <h3>Student Data Protection</h3>
+
+                        <p>
+                            Verify student names, class placements
+                            and parent email addresses before
+                            uploading the workbook.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- 10.5 FORM ACTION BUTTONS -->
+
+            <div class="import-form-footer">
+
+                <div class="import-form-footer-text">
+
+                    <i class="fa-solid fa-circle-info"
+                       aria-hidden="true"></i>
+
+                    Select a completed Excel workbook.
+
+                </div>
+
+                <div class="import-form-actions">
+
+                    <a href="{% url 'dashboard' %}"
+                       class="import-btn import-btn-secondary">
+
+                        <i class="fa-solid fa-arrow-left"
+                           aria-hidden="true"></i>
+
+                        Cancel
+
+                    </a>
+
+                    <button type="submit"
+                            class="import-btn import-btn-primary"
+                            id="importSubmitButton">
+
+                        <i class="fa-solid fa-file-import"
+                           aria-hidden="true"></i>
+
+                        <span id="importButtonText">
+                            Import Students
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- =================================================
+         11. IMPORT RESULTS
+    ================================================== -->
+
+    {% if result %}
+
+        <section class="import-results"
+                 id="importResults">
+
+            <div class="import-results-heading">
+
+                <div>
+
+                    <h2>Import Results</h2>
+
+                    <p>
+                        Summary of the processed Excel workbook.
+                    </p>
+
+                </div>
+
+                <div class="import-results-heading-icon">
+
+                    <i class="fa-solid fa-chart-column"
+                       aria-hidden="true"></i>
+
+                </div>
+
+            </div>
+
+
+            <!-- 11.1 RESULT STATISTICS -->
+
+            <div class="import-results-grid">
+
+
+                <!-- CREATED RECORDS -->
+
+                <article class="import-stat-card created-card">
+
+                    <div class="import-stat-icon">
+
+                        <i class="fa-solid fa-user-plus"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <span class="import-stat-label">
+                        Created
+                    </span>
+
+                    <strong class="import-stat-value">
+                        {{ result.created }}
+                    </strong>
+
+                    <p>New records created</p>
+
+                </article>
+
+
+                <!-- UPDATED RECORDS -->
+
+                <article class="import-stat-card updated-card">
+
+                    <div class="import-stat-icon">
+
+                        <i class="fa-solid fa-arrows-rotate"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <span class="import-stat-label">
+                        Updated
+                    </span>
+
+                    <strong class="import-stat-value">
+                        {{ result.updated }}
+                    </strong>
+
+                    <p>Existing records updated</p>
+
+                </article>
+
+
+                <!-- SKIPPED RECORDS -->
+
+                <article class="import-stat-card skipped-card">
+
+                    <div class="import-stat-icon">
+
+                        <i class="fa-solid fa-triangle-exclamation"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <span class="import-stat-label">
+                        Skipped
+                    </span>
+
+                    <strong class="import-stat-value">
+                        {{ result.skipped }}
+                    </strong>
+
+                    <p>Records not imported</p>
+
+                </article>
+
+            </div>
+
+
+            <!-- 11.2 IMPORT ERROR DETAILS -->
+
+            {% if result.errors %}
+
+                <section class="import-card import-error-card">
+
+                    <div class="import-card-header">
+
+                        <div class="import-card-icon red-icon">
+
+                            <i class="fa-solid fa-circle-exclamation"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h2>Import Issues</h2>
+
+                            <p>
+                                Review the reported issues
+                                before importing corrected records.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="import-card-body">
+
+                        <ul class="import-error-list">
+
+                            {% for error in result.errors %}
+
+                                <li>
+
+                                    <i class="fa-solid fa-circle-exclamation"
+                                       aria-hidden="true"></i>
+
+                                    <span>{{ error }}</span>
+
+                                </li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    </div>
+
+                </section>
+
+            {% endif %}
+
+
+            <!-- 11.3 RESULT ACTIONS -->
+
+            <div class="import-result-actions">
+
+                <a href="{% url 'dashboard' %}"
+                   class="import-btn import-btn-secondary">
+
+                    <i class="fa-solid fa-house"
+                       aria-hidden="true"></i>
+
+                    Return to Dashboard
+
+                </a>
+
+                <a href="{{ request.path }}"
+                   class="import-btn import-btn-primary">
+
+                    <i class="fa-solid fa-file-import"
+                       aria-hidden="true"></i>
+
+                    Import Another Workbook
+
+                </a>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- =================================================
+         12. IMPORT GUIDELINES
+    ================================================== -->
+
+    <section class="import-guidelines">
+
+        <div class="import-guidelines-icon">
+
+            <i class="fa-solid fa-clipboard-check"
+               aria-hidden="true"></i>
+
+        </div>
+
+        <div class="import-guidelines-content">
+
+            <h3>Import Guidelines</h3>
+
+            <ul>
+
+                <li>
+
+                    <i class="fa-solid fa-check"
+                       aria-hidden="true"></i>
+
+                    Use the official Excel import template.
+
+                </li>
+
+                <li>
+
+                    <i class="fa-solid fa-check"
+                       aria-hidden="true"></i>
+
+                    Verify all student names and email addresses.
+
+                </li>
+
+                <li>
+
+                    <i class="fa-solid fa-check"
+                       aria-hidden="true"></i>
+
+                    Ensure classes and academic years exist.
+
+                </li>
+
+                <li>
+
+                    <i class="fa-solid fa-check"
+                       aria-hidden="true"></i>
+
+                    Remove unnecessary blank rows.
+
+                </li>
+
+                <li>
+
+                    <i class="fa-solid fa-check"
+                       aria-hidden="true"></i>
+
+                    Review created, updated and skipped records.
+
+                </li>
+
+                <li>
+
+                    <i class="fa-solid fa-check"
+                       aria-hidden="true"></i>
+
+                    Correct reported issues before re-importing.
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+<!-- =====================================================
+     13. PAGE JAVASCRIPT
+====================================================== -->
+
+{% block extra_js %}
+
+<script src="{% static 'js/import_students.js' %}?v=1"
+        defer></script>
+
+{% endblock %}
+
+
+<!-- =====================================================
+     END OF IMPORT.HTML
+====================================================== -->

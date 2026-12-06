@@ -1,0 +1,1998 @@
+
+/* =====================================================
+   DATUS INTERNATIONAL SCHOOL
+   IB PYP REPORT DELIVERY SYSTEM
+
+   FILE: import_students.css
+   DESCRIPTION: Bulk Excel import page styling
+===================================================== */
+
+
+/* =====================================================
+   01. PAGE VARIABLES AND CONTAINER
+===================================================== */
+
+#appLayout #page-content .import-page {
+
+    --import-blue: #2563eb;
+    --import-blue-soft: #eff6ff;
+
+    --import-green: #059669;
+    --import-green-soft: #ecfdf5;
+
+    --import-warning: #b45309;
+    --import-warning-soft: #fffbeb;
+
+    --import-danger: #dc2626;
+    --import-danger-soft: #fef2f2;
+
+    --import-panel: var(--panel, #ffffff);
+    --import-bg: var(--bg, #f5f7fb);
+
+    --import-text: var(--text, #172033);
+    --import-muted: var(--muted, #64748b);
+    --import-border: var(--line, #e2e8f0);
+
+    --import-radius: 14px;
+
+    --import-shadow:
+        0 4px 18px rgba(15, 23, 42, 0.05);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--import-text);
+
+    container-name: import-page;
+    container-type: inline-size;
+
+}
+
+
+/* =====================================================
+   02. DARK MODE VARIABLES
+===================================================== */
+
+html[data-theme="dark"]
+#appLayout #page-content .import-page {
+
+    --import-blue: #60a5fa;
+    --import-blue-soft: rgba(37, 99, 235, 0.15);
+
+    --import-green: #34d399;
+    --import-green-soft: rgba(16, 185, 129, 0.12);
+
+    --import-warning: #fbbf24;
+    --import-warning-soft: rgba(245, 158, 11, 0.10);
+
+    --import-danger: #f87171;
+    --import-danger-soft: rgba(239, 68, 68, 0.12);
+
+    --import-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.15);
+
+}
+
+
+/* =====================================================
+   03. LOCAL RESET
+===================================================== */
+
+.import-page,
+.import-page * {
+
+    box-sizing: border-box;
+
+}
+
+#appLayout #page-content .import-page a {
+
+    text-decoration: none;
+
+}
+
+.import-page h1,
+.import-page h2,
+.import-page h3,
+.import-page p {
+
+    margin: 0;
+
+}
+
+#appLayout #page-content .import-page [hidden] {
+
+    display: none !important;
+
+}
+
+
+/* =====================================================
+   04. BREADCRUMB NAVIGATION
+===================================================== */
+
+.import-page .import-breadcrumb {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+}
+
+#appLayout #page-content
+.import-page .import-breadcrumb a {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--import-muted);
+
+}
+
+#appLayout #page-content
+.import-page .import-breadcrumb a:hover {
+
+    color: var(--import-blue);
+
+}
+
+.import-page .breadcrumb-separator {
+
+    color: var(--import-muted);
+
+    font-size: 10px;
+
+}
+
+.import-page .import-breadcrumb span {
+
+    color: var(--import-blue);
+
+    font-weight: 600;
+
+}
+
+
+/* =====================================================
+   05. PAGE HEADING
+===================================================== */
+
+.import-page .import-page-heading {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+}
+
+#appLayout #page-content
+.import-page .import-page-heading h1 {
+
+    margin: 0 0 8px;
+
+    color: var(--import-text);
+
+    font-size: 28px;
+    font-weight: 800;
+
+    line-height: 1.25;
+
+}
+
+.import-page .import-page-heading p {
+
+    color: var(--import-muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+}
+
+.import-page .import-heading-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 54px;
+    height: 54px;
+
+    background: var(--import-green-soft);
+
+    color: var(--import-green);
+
+    border-radius: 14px;
+
+    font-size: 24px;
+
+}
+
+
+/* =====================================================
+   06. IMPORT BANNER
+===================================================== */
+
+.import-page .import-banner {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 190px;
+
+    padding: 32px 36px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        115deg,
+        #142943 0%,
+        #1e3a5f 60%,
+        #254e7d 100%
+    );
+
+    border-radius: 16px;
+
+    box-shadow: var(--import-shadow);
+
+}
+
+.import-page .import-banner-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 75%;
+    max-width: 720px;
+
+}
+
+.import-page .import-banner-label {
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 14px;
+
+    color: #93c5fd;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.1px;
+
+}
+
+#appLayout #page-content
+.import-page .import-banner-content h2 {
+
+    margin: 0 0 12px;
+
+    color: #ffffff;
+
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+
+    line-height: 1.25;
+
+}
+
+.import-page .import-banner-content p {
+
+    color: #dbeafe;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+}
+
+
+/* =====================================================
+   07. BANNER DECORATION
+===================================================== */
+
+.import-page .import-banner-decoration {
+
+    position: absolute;
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 28%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+
+}
+
+.import-page .import-banner-decoration > i {
+
+    position: relative;
+
+    z-index: 1;
+
+    color: rgba(167, 243, 208, 0.75);
+
+    font-size: 105px;
+
+    transform: rotate(-8deg);
+
+}
+
+.import-page .import-banner-circle {
+
+    position: absolute;
+
+    top: -70px;
+    right: -70px;
+
+    width: 270px;
+    height: 270px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 50%;
+
+}
+
+.import-page .import-banner-circle.second {
+
+    top: -25px;
+    right: -25px;
+
+    width: 180px;
+    height: 180px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+}
+
+
+/* =====================================================
+   08. IMPORT WORKFLOW
+===================================================== */
+
+.import-page .import-workflow {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 22px 24px;
+
+    background: var(--import-panel);
+
+    border: 1px solid var(--import-border);
+
+    border-radius: var(--import-radius);
+
+    box-shadow: var(--import-shadow);
+
+}
+
+.import-page .import-workflow-step {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.import-page .import-step-number {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+
+    background: var(--import-blue-soft);
+
+    color: var(--import-blue);
+
+    border-radius: 50%;
+
+    font-size: 15px;
+    font-weight: 800;
+
+}
+
+.import-page .import-workflow-step strong {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--import-text);
+
+    font-size: 14px;
+
+}
+
+.import-page .import-workflow-step span {
+
+    display: block;
+
+    color: var(--import-muted);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+}
+
+.import-page .workflow-arrow {
+
+    color: var(--import-muted);
+
+    font-size: 12px;
+
+}
+
+
+/* =====================================================
+   09. IMPORT CARDS
+===================================================== */
+
+.import-page .import-card {
+
+    min-width: 0;
+
+    background: var(--import-panel);
+
+    border: 1px solid var(--import-border);
+
+    border-radius: var(--import-radius);
+
+    box-shadow: var(--import-shadow);
+
+    overflow: hidden;
+
+}
+
+
+/* =====================================================
+   10. CARD HEADERS
+===================================================== */
+
+.import-page .import-card-header {
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 24px;
+
+    border-bottom:
+        1px solid var(--import-border);
+
+}
+
+.import-page .import-card-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 46px;
+    height: 46px;
+
+    background: var(--import-blue-soft);
+
+    color: var(--import-blue);
+
+    border-radius: 12px;
+
+    font-size: 19px;
+
+}
+
+.import-page .import-card-icon.green-icon {
+
+    background: var(--import-green-soft);
+
+    color: var(--import-green);
+
+}
+
+.import-page .import-card-icon.red-icon {
+
+    background: var(--import-danger-soft);
+
+    color: var(--import-danger);
+
+}
+
+#appLayout #page-content
+.import-page .import-card-header h2 {
+
+    margin: 0 0 5px;
+
+    color: var(--import-text);
+
+    font-size: 18px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+}
+
+.import-page .import-card-header p {
+
+    color: var(--import-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+}
+
+
+/* =====================================================
+   11. CARD BODY
+===================================================== */
+
+.import-page .import-card-body {
+
+    padding: 24px;
+
+}
+
+
+/* =====================================================
+   12. EXCEL TEMPLATE DOWNLOAD CARD
+===================================================== */
+
+.import-page .import-template-file {
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 22px;
+
+    background: var(--import-bg);
+
+    border: 1px solid var(--import-border);
+
+    border-radius: 12px;
+
+}
+
+.import-page .import-file-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 65px;
+    height: 70px;
+
+    background: var(--import-green-soft);
+
+    color: var(--import-green);
+
+    border-radius: 12px;
+
+    font-size: 34px;
+
+}
+
+.import-page .import-template-info {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+#appLayout #page-content
+.import-page .import-template-info h3 {
+
+    margin: 0 0 7px;
+
+    color: var(--import-text);
+
+    font-size: 16px;
+    font-weight: 700;
+
+}
+
+.import-page .import-template-info p {
+
+    color: var(--import-muted);
+
+    font-size: 13px;
+
+}
+
+.import-page .import-file-type {
+
+    display: inline-block;
+
+    margin-top: 10px;
+
+    color: var(--import-green);
+
+    font-size: 11px;
+    font-weight: 600;
+
+}
+
+
+/* =====================================================
+   13. SHARED BUTTON STYLING
+===================================================== */
+
+#appLayout #page-content
+.import-page .import-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 44px;
+
+    padding: 12px 20px;
+
+    border: 1px solid transparent;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+#appLayout #page-content
+.import-page .import-btn-primary {
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    border-color: #2563eb;
+
+}
+
+#appLayout #page-content
+.import-page .import-btn-primary:hover {
+
+    background: #1d4ed8;
+
+    border-color: #1d4ed8;
+
+    transform: translateY(-1px);
+
+}
+
+#appLayout #page-content
+.import-page .import-btn-secondary {
+
+    background: var(--import-panel);
+
+    color: var(--import-text);
+
+    border-color: var(--import-border);
+
+}
+
+#appLayout #page-content
+.import-page .import-btn-secondary:hover {
+
+    color: var(--import-blue);
+
+    border-color: var(--import-blue);
+
+}
+
+#appLayout #page-content
+.import-page .import-btn-download {
+
+    background: #047857;
+
+    color: #ffffff;
+
+    border-color: #047857;
+
+}
+
+#appLayout #page-content
+.import-page .import-btn-download:hover {
+
+    background: #065f46;
+
+    border-color: #065f46;
+
+}
+
+#appLayout #page-content
+.import-page .import-btn-browse {
+
+    background: var(--import-panel);
+
+    color: var(--import-blue);
+
+    border-color: var(--import-border);
+
+}
+
+#appLayout #page-content
+.import-page .import-btn-browse:hover {
+
+    border-color: var(--import-blue);
+
+    background: var(--import-blue-soft);
+
+}
+
+#appLayout #page-content
+.import-page .import-btn:disabled {
+
+    opacity: 0.65;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+}
+
+
+/* =====================================================
+   14. EXCEL REQUIREMENTS TABLE
+===================================================== */
+
+.import-page .import-table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--import-border);
+
+    border-radius: 10px;
+
+}
+
+#appLayout #page-content
+.import-page .import-requirements-table {
+
+    width: 100%;
+    min-width: 760px;
+
+    border-collapse: collapse;
+
+    text-align: left;
+
+    font-size: 13px;
+
+}
+
+.import-page .import-requirements-table thead {
+
+    background: var(--import-bg);
+
+}
+
+#appLayout #page-content
+.import-page .import-requirements-table th {
+
+    padding: 16px;
+
+    color: var(--import-text);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    border-bottom:
+        1px solid var(--import-border);
+
+}
+
+#appLayout #page-content
+.import-page .import-requirements-table td {
+
+    padding: 17px 16px;
+
+    color: var(--import-muted);
+
+    border-bottom:
+        1px solid var(--import-border);
+
+    line-height: 1.6;
+
+}
+
+.import-page .import-requirements-table tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+#appLayout #page-content
+.import-page .import-requirements-table td:first-child {
+
+    color: var(--import-text);
+
+    font-weight: 600;
+
+}
+
+.import-page .import-requirements-table td:first-child i {
+
+    width: 20px;
+
+    margin-right: 6px;
+
+    color: var(--import-blue);
+
+}
+
+.import-page .import-requirements-table tbody tr:hover {
+
+    background: var(--import-bg);
+
+}
+
+
+/* =====================================================
+   15. REQUIREMENT BADGES
+===================================================== */
+
+.import-page .import-required-badge,
+
+.import-page .import-optional-badge {
+
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+.import-page .import-required-badge {
+
+    background: var(--import-green-soft);
+
+    color: var(--import-green);
+
+}
+
+.import-page .import-optional-badge {
+
+    background: var(--import-bg);
+
+    color: var(--import-muted);
+
+    border: 1px solid var(--import-border);
+
+}
+
+
+/* =====================================================
+   16. INFORMATION AND WARNING NOTICES
+===================================================== */
+
+.import-page .import-notice {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 13px;
+
+    margin-top: 22px;
+
+    padding: 17px 18px;
+
+    border-radius: 10px;
+
+}
+
+.import-page .import-notice > i {
+
+    flex-shrink: 0;
+
+    margin-top: 3px;
+
+    font-size: 17px;
+
+}
+
+.import-page .import-notice h3 {
+
+    margin-bottom: 6px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+}
+
+.import-page .import-notice p {
+
+    color: var(--import-muted);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+}
+
+.import-page .warning-notice {
+
+    background: var(--import-warning-soft);
+
+    color: var(--import-warning);
+
+    border: 1px solid rgba(245, 158, 11, 0.18);
+
+}
+
+.import-page .info-notice {
+
+    background: var(--import-blue-soft);
+
+    color: var(--import-blue);
+
+    border: 1px solid rgba(37, 99, 235, 0.15);
+
+}
+
+
+/* =====================================================
+   17. UPLOAD FORM RESET
+===================================================== */
+
+#appLayout #page-content
+.import-page .import-upload-form {
+
+    width: 100%;
+
+    max-width: none;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+
+}
+
+
+/* =====================================================
+   18. DRAG AND DROP UPLOAD AREA
+===================================================== */
+
+.import-page .import-dropzone {
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 13px;
+
+    min-height: 280px;
+
+    padding: 35px 24px;
+
+    background: var(--import-bg);
+
+    border: 2px dashed var(--import-border);
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+
+}
+
+.import-page .import-dropzone:hover,
+
+.import-page .import-dropzone.is-dragging {
+
+    background: var(--import-blue-soft);
+
+    border-color: var(--import-blue);
+
+}
+
+.import-page .import-dropzone.has-file {
+
+    background: var(--import-green-soft);
+
+    border-color: var(--import-green);
+
+}
+
+.import-page .import-upload-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 72px;
+    height: 72px;
+
+    margin-bottom: 4px;
+
+    background: var(--import-blue-soft);
+
+    color: var(--import-blue);
+
+    border-radius: 20px;
+
+    font-size: 32px;
+
+}
+
+#appLayout #page-content
+.import-page .import-dropzone h3 {
+
+    color: var(--import-text);
+
+    font-size: 18px;
+    font-weight: 700;
+
+}
+
+.import-page .import-dropzone p {
+
+    color: var(--import-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+}
+
+.import-page .import-supported-format {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: var(--import-green);
+
+    font-size: 12px;
+
+}
+
+.import-page .import-dropzone .import-btn {
+
+    margin-top: 5px;
+
+}
+
+
+/* =====================================================
+   19. ACCESSIBLE FILE INPUT
+===================================================== */
+
+#appLayout #page-content
+.import-page .import-file-input {
+
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+
+    border: 0;
+
+}
+
+.import-page .import-file-input:focus-visible
++ .import-btn-browse {
+
+    outline: 2px solid var(--import-blue);
+
+    outline-offset: 4px;
+
+}
+
+
+/* =====================================================
+   20. SELECTED FILE PREVIEW
+===================================================== */
+
+.import-page .import-selected-file {
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    margin-top: 18px;
+
+    padding: 16px;
+
+    background: var(--import-green-soft);
+
+    border: 1px solid rgba(16, 185, 129, 0.20);
+
+    border-radius: 10px;
+
+}
+
+.import-page .import-selected-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 46px;
+
+    color: var(--import-green);
+
+    font-size: 27px;
+
+}
+
+.import-page .import-selected-details {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.import-page .import-selected-details strong {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--import-text);
+
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.import-page .import-selected-details span {
+
+    color: var(--import-muted);
+
+    font-size: 12px;
+
+}
+
+#appLayout #page-content
+.import-page .import-remove-file {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    background: var(--import-panel);
+
+    color: var(--import-danger);
+
+    border: 1px solid var(--import-border);
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+}
+
+#appLayout #page-content
+.import-page .import-remove-file:hover {
+
+    background: var(--import-danger-soft);
+
+    border-color: var(--import-danger);
+
+}
+
+
+/* =====================================================
+   21. FILE VALIDATION ERRORS
+===================================================== */
+
+.import-page .import-file-error {
+
+    margin-top: 15px;
+
+    padding: 14px 16px;
+
+    background: var(--import-danger-soft);
+
+    color: var(--import-danger);
+
+    border: 1px solid rgba(239, 68, 68, 0.25);
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+}
+
+
+/* =====================================================
+   22. FORM FOOTER AND ACTIONS
+===================================================== */
+
+.import-page .import-form-footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 18px;
+
+    padding: 22px 24px;
+
+    border-top: 1px solid var(--import-border);
+
+}
+
+.import-page .import-form-footer-text {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--import-muted);
+
+    font-size: 12px;
+
+}
+
+.import-page .import-form-actions,
+
+.import-page .import-result-actions {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+}
+
+
+/* =====================================================
+   23. IMPORT RESULTS SECTION
+===================================================== */
+
+.import-page .import-results {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+
+    scroll-margin-top: 24px;
+
+}
+
+.import-page .import-results-heading {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+}
+
+#appLayout #page-content
+.import-page .import-results-heading h2 {
+
+    margin: 0 0 7px;
+
+    color: var(--import-text);
+
+    font-size: 22px;
+    font-weight: 800;
+
+}
+
+.import-page .import-results-heading p {
+
+    color: var(--import-muted);
+
+    font-size: 13px;
+
+}
+
+.import-page .import-results-heading-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    background: var(--import-blue-soft);
+
+    color: var(--import-blue);
+
+    border-radius: 12px;
+
+    font-size: 19px;
+
+}
+
+
+/* =====================================================
+   24. RESULT STATISTICS GRID
+===================================================== */
+
+.import-page .import-results-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+.import-page .import-stat-card {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    padding: 24px;
+
+    background: var(--import-panel);
+
+    border: 1px solid var(--import-border);
+
+    border-radius: var(--import-radius);
+
+    box-shadow: var(--import-shadow);
+
+}
+
+.import-page .created-card {
+
+    --stat-color: var(--import-green);
+    --stat-background: var(--import-green-soft);
+
+}
+
+.import-page .updated-card {
+
+    --stat-color: var(--import-blue);
+    --stat-background: var(--import-blue-soft);
+
+}
+
+.import-page .skipped-card {
+
+    --stat-color: var(--import-warning);
+    --stat-background: var(--import-warning-soft);
+
+}
+
+.import-page .import-stat-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    background: var(--stat-background);
+
+    color: var(--stat-color);
+
+    border-radius: 12px;
+
+    font-size: 20px;
+
+}
+
+.import-page .import-stat-label {
+
+    color: var(--import-muted);
+
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+.import-page .import-stat-value {
+
+    color: var(--stat-color);
+
+    font-size: 34px;
+    font-weight: 800;
+
+    line-height: 1;
+
+}
+
+.import-page .import-stat-card p {
+
+    color: var(--import-muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+
+}
+
+
+/* =====================================================
+   25. IMPORT ERROR LIST
+===================================================== */
+
+.import-page .import-error-list {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+}
+
+.import-page .import-error-list li {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    padding: 13px 15px;
+
+    background: var(--import-danger-soft);
+
+    color: var(--import-danger);
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+}
+
+.import-page .import-error-list li i {
+
+    flex-shrink: 0;
+
+    margin-top: 4px;
+
+}
+
+
+/* =====================================================
+   26. IMPORT GUIDELINES
+===================================================== */
+
+.import-page .import-guidelines {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 18px;
+
+    padding: 24px;
+
+    background: var(--import-blue-soft);
+
+    border: 1px solid rgba(37, 99, 235, 0.15);
+
+    border-radius: var(--import-radius);
+
+}
+
+.import-page .import-guidelines-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    background: rgba(37, 99, 235, 0.12);
+
+    color: var(--import-blue);
+
+    border-radius: 12px;
+
+    font-size: 21px;
+
+}
+
+.import-page .import-guidelines-content {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+#appLayout #page-content
+.import-page .import-guidelines-content h3 {
+
+    margin: 0 0 14px;
+
+    color: var(--import-blue);
+
+    font-size: 16px;
+    font-weight: 700;
+
+}
+
+.import-page .import-guidelines-content ul {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px 24px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+}
+
+.import-page .import-guidelines-content li {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    color: var(--import-muted);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+}
+
+.import-page .import-guidelines-content li i {
+
+    flex-shrink: 0;
+
+    margin-top: 4px;
+
+    color: var(--import-green);
+
+}
+
+
+/* =====================================================
+   27. KEYBOARD ACCESSIBILITY
+===================================================== */
+
+.import-page a:focus-visible,
+
+.import-page button:focus-visible {
+
+    outline: 2px solid var(--import-blue);
+
+    outline-offset: 4px;
+
+}
+
+
+/* =====================================================
+   28. TABLET RESPONSIVENESS
+===================================================== */
+
+@container import-page (max-width: 850px) {
+
+    .import-page .import-template-file {
+
+        flex-wrap: wrap;
+
+    }
+
+    .import-page .import-template-file .import-btn {
+
+        width: 100%;
+
+    }
+
+    .import-page .import-workflow {
+
+        gap: 12px;
+
+        padding: 18px;
+
+    }
+
+    .import-page .import-guidelines-content ul {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+}
+
+
+/* =====================================================
+   29. MOBILE RESPONSIVENESS
+===================================================== */
+
+@container import-page (max-width: 600px) {
+
+    .import-page .import-page-heading {
+
+        align-items: flex-start;
+
+    }
+
+    #appLayout #page-content
+    .import-page .import-page-heading h1 {
+
+        font-size: 24px;
+
+    }
+
+    .import-page .import-heading-icon {
+
+        width: 44px;
+        height: 44px;
+
+        font-size: 19px;
+
+    }
+
+    .import-page .import-banner {
+
+        min-height: auto;
+
+        padding: 26px 22px;
+
+    }
+
+    .import-page .import-banner-content {
+
+        width: 100%;
+
+    }
+
+    .import-page .import-banner-decoration {
+
+        opacity: 0.12;
+
+    }
+
+    .import-page .import-workflow {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 18px;
+
+    }
+
+    .import-page .workflow-arrow {
+
+        display: none;
+
+    }
+
+    .import-page .import-card-header {
+
+        padding: 18px;
+
+    }
+
+    .import-page .import-card-body {
+
+        padding: 18px;
+
+    }
+
+    .import-page .import-template-file {
+
+        padding: 16px;
+
+        gap: 12px;
+
+    }
+
+    .import-page .import-file-icon {
+
+        width: 48px;
+        height: 54px;
+
+        font-size: 25px;
+
+    }
+
+    .import-page .import-dropzone {
+
+        min-height: 250px;
+
+        padding: 26px 16px;
+
+    }
+
+    .import-page .import-results-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 14px;
+
+    }
+
+    .import-page .import-form-footer {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        padding: 18px;
+
+    }
+
+    .import-page .import-form-actions,
+
+    .import-page .import-result-actions {
+
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+
+    }
+
+    #appLayout #page-content
+    .import-page .import-btn {
+
+        width: 100%;
+
+    }
+
+    .import-page .import-guidelines {
+
+        padding: 18px;
+
+        gap: 12px;
+
+    }
+
+}
+
+
+/* =====================================================
+   30. SMALL MOBILE DEVICES
+===================================================== */
+
+@container import-page (max-width: 360px) {
+
+    .import-page .import-heading-icon,
+
+    .import-page .import-guidelines-icon {
+
+        display: none;
+
+    }
+
+    .import-page .import-card-icon {
+
+        width: 38px;
+        height: 38px;
+
+        font-size: 16px;
+
+    }
+
+    #appLayout #page-content
+    .import-page .import-card-header h2 {
+
+        font-size: 16px;
+
+    }
+
+}
+
+
+/* =====================================================
+   31. RESPONSIVE FALLBACK
+===================================================== */
+
+@supports not (container-type: inline-size) {
+
+    @media (max-width: 900px) {
+
+        .import-page .import-workflow,
+
+        .import-page .import-template-file {
+
+            flex-wrap: wrap;
+
+        }
+
+        .import-page .import-guidelines-content ul {
+
+            grid-template-columns: minmax(0, 1fr);
+
+        }
+
+    }
+
+    @media (max-width: 600px) {
+
+        .import-page .import-results-grid {
+
+            grid-template-columns: minmax(0, 1fr);
+
+        }
+
+        .import-page .import-banner-content {
+
+            width: 100%;
+
+        }
+
+        .import-page .import-banner-decoration,
+
+        .import-page .workflow-arrow {
+
+            display: none;
+
+        }
+
+        .import-page .import-workflow,
+
+        .import-page .import-form-footer,
+
+        .import-page .import-form-actions,
+
+        .import-page .import-result-actions {
+
+            flex-direction: column;
+
+            align-items: stretch;
+
+        }
+
+        #appLayout #page-content
+        .import-page .import-btn {
+
+            width: 100%;
+
+        }
+
+    }
+
+}
+
+
+/* =====================================================
+   32. REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .import-page *,
+    .import-page *::before,
+    .import-page *::after {
+
+        transition: none !important;
+
+        animation: none !important;
+
+    }
+
+}
+
+
+/* =====================================================
+   END OF IMPORT_STUDENTS.CSS
+
+   DATUS INTERNATIONAL SCHOOL
+   IB PYP REPORT DELIVERY SYSTEM
+===================================================== */

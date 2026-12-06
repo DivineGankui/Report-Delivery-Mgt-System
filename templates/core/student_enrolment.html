@@ -1,0 +1,716 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+
+<!-- =====================================================
+     DATUS INTERNATIONAL SCHOOL
+     IB PYP REPORT DELIVERY SYSTEM
+
+     FILE: student_enrolment.html
+     DESCRIPTION: Student academic enrolment
+====================================================== -->
+
+
+<!-- =====================================================
+     01. PAGE TITLE
+====================================================== -->
+
+{% block title %}
+Student Enrolment | Datus IB PYP Report System
+{% endblock %}
+
+
+<!-- =====================================================
+     02. PAGE STYLESHEET
+====================================================== -->
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/student_enrolment.css' %}?v=1">
+
+{% endblock %}
+
+
+<!-- =====================================================
+     03. MAIN PAGE CONTENT
+====================================================== -->
+
+{% block content %}
+
+<div class="enrolment-page">
+
+
+    <!-- =================================================
+         04. BREADCRUMB NAVIGATION
+    ================================================== -->
+
+    <nav class="enrolment-breadcrumb"
+         aria-label="Breadcrumb">
+
+        <a href="{% url 'dashboard' %}">
+
+            <i class="fa-solid fa-house"
+               aria-hidden="true"></i>
+
+            Dashboard
+
+        </a>
+
+        <i class="fa-solid fa-chevron-right breadcrumb-separator"
+           aria-hidden="true"></i>
+
+        <span aria-current="page">
+            Student Enrolment
+        </span>
+
+    </nav>
+
+
+    <!-- =================================================
+         05. PAGE HEADING
+    ================================================== -->
+
+    <div class="enrolment-page-heading">
+
+        <div>
+
+            <h1>Student Enrolment</h1>
+
+            <p>
+                Manage academic placement and parent
+                contact information.
+            </p>
+
+        </div>
+
+        <div class="enrolment-heading-icon">
+
+            <i class="fa-solid fa-graduation-cap"
+               aria-hidden="true"></i>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         06. ACADEMIC ENROLMENT BANNER
+    ================================================== -->
+
+    <section class="enrolment-banner">
+
+        <div class="enrolment-banner-content">
+
+            <div class="enrolment-banner-label">
+
+                <i class="fa-solid fa-school"
+                   aria-hidden="true"></i>
+
+                DATUS INTERNATIONAL SCHOOL
+
+            </div>
+
+            <h2>Academic Enrolment</h2>
+
+            <p>
+                Assign registered students to their
+                respective classes and academic years,
+                and configure parent contacts for
+                academic report delivery.
+            </p>
+
+        </div>
+
+        <div class="enrolment-banner-decoration"
+             aria-hidden="true">
+
+            <div class="enrolment-banner-circle"></div>
+
+            <div class="enrolment-banner-circle second"></div>
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         07. STUDENT ENROLMENT FORM
+    ================================================== -->
+
+    <form method="post"
+          class="enrolment-form">
+
+        {% csrf_token %}
+
+
+        <!-- =============================================
+             07.1 GENERAL FORM ERRORS
+        ============================================== -->
+
+        {% if form.non_field_errors %}
+
+            <div class="enrolment-form-alert"
+                 role="alert">
+
+                <i class="fa-solid fa-circle-exclamation"
+                   aria-hidden="true"></i>
+
+                <div>
+                    {{ form.non_field_errors }}
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- =============================================
+             07.2 HIDDEN FORM FIELDS
+        ============================================== -->
+
+        {% for hidden in form.hidden_fields %}
+
+            {{ hidden }}
+
+            {% if hidden.errors %}
+
+                <div class="enrolment-field-error"
+                     role="alert">
+
+                    {{ hidden.errors }}
+
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+        <!-- =============================================
+             08. ACADEMIC PLACEMENT CARD
+        ============================================== -->
+
+        <section class="enrolment-card">
+
+
+            <!-- 08.1 CARD HEADER -->
+
+            <div class="enrolment-card-header">
+
+                <div class="enrolment-card-icon">
+
+                    <i class="fa-solid fa-graduation-cap"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Academic Placement</h2>
+
+                    <p>
+                        Select the student, class and
+                        academic year.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- 08.2 CARD BODY -->
+
+            <div class="enrolment-card-body">
+
+                <div class="enrolment-fields-grid">
+
+
+                    <!-- STUDENT SELECTION -->
+
+                    <div class="enrolment-form-group full-width">
+
+                        <label for="{{ form.student.id_for_label }}">
+
+                            Student
+
+                            {% if form.student.field.required %}
+                                <span class="enrolment-required">*</span>
+                            {% endif %}
+
+                        </label>
+
+                        <div class="enrolment-input-wrapper {% if form.student.errors %}has-error{% endif %}">
+
+                            <i class="fa-solid fa-user-graduate field-icon"
+                               aria-hidden="true"></i>
+
+                            {{ form.student }}
+
+                            <i class="fa-solid fa-chevron-down select-arrow"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        {% if form.student.errors %}
+
+                            <div class="enrolment-field-error"
+                                 role="alert">
+
+                                {{ form.student.errors }}
+
+                            </div>
+
+                        {% endif %}
+
+                        <div class="enrolment-field-help">
+
+                            Student not registered?
+
+                            <a href="{% url 'student_create' %}">
+
+                                <i class="fa-solid fa-user-plus"
+                                   aria-hidden="true"></i>
+
+                                Add Student
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SCHOOL CLASS -->
+
+                    <div class="enrolment-form-group">
+
+                        <label for="{{ form.school_class.id_for_label }}">
+
+                            School Class
+
+                            {% if form.school_class.field.required %}
+                                <span class="enrolment-required">*</span>
+                            {% endif %}
+
+                        </label>
+
+                        <div class="enrolment-input-wrapper {% if form.school_class.errors %}has-error{% endif %}">
+
+                            <i class="fa-solid fa-chalkboard-user field-icon"
+                               aria-hidden="true"></i>
+
+                            {{ form.school_class }}
+
+                            <i class="fa-solid fa-chevron-down select-arrow"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        {% if form.school_class.errors %}
+
+                            <div class="enrolment-field-error"
+                                 role="alert">
+
+                                {{ form.school_class.errors }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- ACADEMIC YEAR -->
+
+                    <div class="enrolment-form-group">
+
+                        <label for="{{ form.academic_year.id_for_label }}">
+
+                            Academic Year
+
+                            {% if form.academic_year.field.required %}
+                                <span class="enrolment-required">*</span>
+                            {% endif %}
+
+                        </label>
+
+                        <div class="enrolment-input-wrapper {% if form.academic_year.errors %}has-error{% endif %}">
+
+                            <i class="fa-solid fa-calendar-days field-icon"
+                               aria-hidden="true"></i>
+
+                            {{ form.academic_year }}
+
+                            <i class="fa-solid fa-chevron-down select-arrow"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        {% if form.academic_year.errors %}
+
+                            <div class="enrolment-field-error"
+                                 role="alert">
+
+                                {{ form.academic_year.errors }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             09. PARENT CONTACT INFORMATION
+        ============================================== -->
+
+        <section class="enrolment-card">
+
+
+            <!-- 09.1 CARD HEADER -->
+
+            <div class="enrolment-card-header">
+
+                <div class="enrolment-card-icon green-icon">
+
+                    <i class="fa-solid fa-envelope"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Parent / Guardian Contact Information</h2>
+
+                    <p>
+                        Email addresses used for
+                        academic report delivery.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- 09.2 CARD BODY -->
+
+            <div class="enrolment-card-body">
+
+                <div class="enrolment-fields-grid">
+
+
+                    <!-- PRIMARY PARENT EMAIL -->
+
+                    <div class="enrolment-form-group">
+
+                        <label for="{{ form.parent_email.id_for_label }}">
+
+                            Parent / Guardian Email
+
+                            {% if form.parent_email.field.required %}
+                                <span class="enrolment-required">*</span>
+                            {% endif %}
+
+                        </label>
+
+                        <div class="enrolment-input-wrapper {% if form.parent_email.errors %}has-error{% endif %}">
+
+                            <i class="fa-solid fa-envelope field-icon"
+                               aria-hidden="true"></i>
+
+                            {{ form.parent_email }}
+
+                        </div>
+
+                        {% if form.parent_email.errors %}
+
+                            <div class="enrolment-field-error"
+                                 role="alert">
+
+                                {{ form.parent_email.errors }}
+
+                            </div>
+
+                        {% endif %}
+
+                        <p class="enrolment-field-help">
+                            Primary parent or guardian email.
+                        </p>
+
+                    </div>
+
+
+                    <!-- SECOND PARENT EMAIL -->
+
+                    <div class="enrolment-form-group">
+
+                        <label for="{{ form.second_parent_email.id_for_label }}">
+
+                            Second Parent Email
+
+                            {% if form.second_parent_email.field.required %}
+
+                                <span class="enrolment-required">*</span>
+
+                            {% else %}
+
+                                <span class="enrolment-optional">
+                                    Optional
+                                </span>
+
+                            {% endif %}
+
+                        </label>
+
+                        <div class="enrolment-input-wrapper {% if form.second_parent_email.errors %}has-error{% endif %}">
+
+                            <i class="fa-solid fa-envelope-open-text field-icon"
+                               aria-hidden="true"></i>
+
+                            {{ form.second_parent_email }}
+
+                        </div>
+
+                        {% if form.second_parent_email.errors %}
+
+                            <div class="enrolment-field-error"
+                                 role="alert">
+
+                                {{ form.second_parent_email.errors }}
+
+                            </div>
+
+                        {% endif %}
+
+                        <p class="enrolment-field-help">
+                            Additional parent or guardian email.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 09.3 EMAIL INFORMATION NOTICE -->
+
+                <div class="enrolment-email-notice">
+
+                    <i class="fa-solid fa-circle-info"
+                       aria-hidden="true"></i>
+
+                    <p>
+                        Verify all email addresses carefully.
+                        Verified academic reports may be
+                        delivered to these recipients.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             10. ENROLMENT STATUS
+        ============================================== -->
+
+        <section class="enrolment-card">
+
+
+            <!-- 10.1 CARD HEADER -->
+
+            <div class="enrolment-card-header">
+
+                <div class="enrolment-card-icon green-icon">
+
+                    <i class="fa-solid fa-circle-check"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Enrolment Status</h2>
+
+                    <p>
+                        Configure the student's active status.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- 10.2 STATUS CONTROL -->
+
+            <div class="enrolment-card-body">
+
+                <div class="enrolment-status-control">
+
+                    <div class="enrolment-status-text">
+
+                        <label for="{{ form.active.id_for_label }}">
+                            Active Enrolment
+                        </label>
+
+                        <p>
+                            Include this student in active
+                            class enrolments.
+                        </p>
+
+                    </div>
+
+                    <label class="enrolment-switch">
+
+                        {{ form.active }}
+
+                        <span class="enrolment-switch-track"
+                              aria-hidden="true"></span>
+
+                    </label>
+
+                </div>
+
+                {% if form.active.errors %}
+
+                    <div class="enrolment-field-error"
+                         role="alert">
+
+                        {{ form.active.errors }}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             11. ENROLMENT GUIDELINES
+        ============================================== -->
+
+        <section class="enrolment-guidelines">
+
+            <div class="enrolment-guidelines-icon">
+
+                <i class="fa-solid fa-shield-halved"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div class="enrolment-guidelines-content">
+
+                <h3>Enrolment Guidelines</h3>
+
+                <ul>
+
+                    <li>
+
+                        <i class="fa-solid fa-check"
+                           aria-hidden="true"></i>
+
+                        Confirm the student's identity
+                        before enrolment.
+
+                    </li>
+
+                    <li>
+
+                        <i class="fa-solid fa-check"
+                           aria-hidden="true"></i>
+
+                        Select the correct class and
+                        academic year.
+
+                    </li>
+
+                    <li>
+
+                        <i class="fa-solid fa-check"
+                           aria-hidden="true"></i>
+
+                        Verify parent and guardian
+                        email addresses.
+
+                    </li>
+
+                    <li>
+
+                        <i class="fa-solid fa-check"
+                           aria-hidden="true"></i>
+
+                        Avoid duplicate enrolment records
+                        for the same academic year.
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             12. FORM ACTIONS
+        ============================================== -->
+
+        <div class="enrolment-form-footer">
+
+            <div class="enrolment-required-notice">
+
+                <span class="enrolment-required">*</span>
+
+                Indicates a required field.
+
+            </div>
+
+            <div class="enrolment-form-actions">
+
+                <a href="{% url 'dashboard' %}"
+                   class="enrolment-btn enrolment-btn-secondary">
+
+                    <i class="fa-solid fa-arrow-left"
+                       aria-hidden="true"></i>
+
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        class="enrolment-btn enrolment-btn-primary">
+
+                    <i class="fa-solid fa-floppy-disk"
+                       aria-hidden="true"></i>
+
+                    Save Enrolment
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
+
+
+<!-- =====================================================
+     END OF STUDENT_ENROLMENT.HTML
+====================================================== -->

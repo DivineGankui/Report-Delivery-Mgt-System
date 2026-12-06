@@ -1,0 +1,2025 @@
+
+/* =====================================================
+   DATUS INTERNATIONAL SCHOOL
+   IB PYP REPORT DELIVERY SYSTEM
+
+   FILE: reports.css
+   DESCRIPTION: Report verification dashboard styling
+===================================================== */
+
+
+/* =====================================================
+   01. PAGE VARIABLES AND CONTAINER
+===================================================== */
+
+#appLayout #page-content .reports-page {
+
+    --reports-panel: var(--panel, #ffffff);
+    --reports-bg: var(--bg, #f5f7fb);
+
+    --reports-text: var(--text, #172033);
+    --reports-muted: var(--muted, #64748b);
+    --reports-border: var(--line, #e2e8f0);
+
+    --reports-blue: #2563eb;
+    --reports-blue-soft: #eff6ff;
+
+    --reports-green: #059669;
+    --reports-green-soft: #ecfdf5;
+
+    --reports-red: #dc2626;
+    --reports-red-soft: #fef2f2;
+
+    --reports-amber: #b45309;
+    --reports-amber-soft: #fffbeb;
+
+    --reports-purple: #7c3aed;
+    --reports-purple-soft: #f5f3ff;
+
+    --reports-radius: 14px;
+
+    --reports-shadow:
+        0 4px 18px rgba(15, 23, 42, 0.05);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--reports-text);
+
+    container-name: reports-page;
+    container-type: inline-size;
+
+}
+
+
+/* =====================================================
+   02. DARK MODE VARIABLES
+===================================================== */
+
+html[data-theme="dark"]
+#appLayout #page-content .reports-page {
+
+    --reports-blue: #60a5fa;
+    --reports-blue-soft: rgba(37, 99, 235, 0.15);
+
+    --reports-green: #34d399;
+    --reports-green-soft: rgba(16, 185, 129, 0.12);
+
+    --reports-red: #f87171;
+    --reports-red-soft: rgba(239, 68, 68, 0.12);
+
+    --reports-amber: #fbbf24;
+    --reports-amber-soft: rgba(245, 158, 11, 0.10);
+
+    --reports-purple: #c4b5fd;
+    --reports-purple-soft: rgba(124, 58, 237, 0.12);
+
+    --reports-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.15);
+
+    color-scheme: dark;
+
+}
+
+
+/* =====================================================
+   03. LOCAL RESET
+===================================================== */
+
+.reports-page,
+.reports-page * {
+
+    box-sizing: border-box;
+
+}
+
+.reports-page h1,
+.reports-page h2,
+.reports-page h3,
+.reports-page p {
+
+    margin: 0;
+
+}
+
+#appLayout #page-content .reports-page a {
+
+    text-decoration: none;
+
+}
+
+
+/* =====================================================
+   04. BREADCRUMB NAVIGATION
+===================================================== */
+
+.reports-page .reports-breadcrumb {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+}
+
+#appLayout #page-content
+.reports-page .reports-breadcrumb a {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--reports-muted);
+
+}
+
+#appLayout #page-content
+.reports-page .reports-breadcrumb a:hover {
+
+    color: var(--reports-blue);
+
+}
+
+.reports-page .breadcrumb-separator {
+
+    color: var(--reports-muted);
+
+    font-size: 10px;
+
+}
+
+.reports-page .reports-breadcrumb span {
+
+    color: var(--reports-blue);
+
+    font-weight: 600;
+
+}
+
+
+/* =====================================================
+   05. PAGE HEADING
+===================================================== */
+
+.reports-page .reports-page-heading {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+}
+
+#appLayout #page-content
+.reports-page .reports-page-heading h1 {
+
+    margin: 0 0 8px;
+
+    color: var(--reports-text);
+
+    font-size: 28px;
+    font-weight: 800;
+
+    line-height: 1.25;
+
+}
+
+.reports-page .reports-page-heading p {
+
+    color: var(--reports-muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+}
+
+
+/* =====================================================
+   06. SHARED REPORT BUTTONS
+===================================================== */
+
+#appLayout #page-content
+.reports-page .reports-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 44px;
+
+    padding: 12px 20px;
+
+    border: 1px solid transparent;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+#appLayout #page-content
+.reports-page .reports-btn-primary {
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    border-color: #2563eb;
+
+}
+
+#appLayout #page-content
+.reports-page .reports-btn-primary:hover {
+
+    background: #1d4ed8;
+
+    border-color: #1d4ed8;
+
+    transform: translateY(-1px);
+
+}
+
+#appLayout #page-content
+.reports-page .reports-btn-secondary {
+
+    background: var(--reports-panel);
+
+    color: var(--reports-text);
+
+    border-color: var(--reports-border);
+
+}
+
+#appLayout #page-content
+.reports-page .reports-btn-secondary:hover {
+
+    color: var(--reports-blue);
+
+    border-color: var(--reports-blue);
+
+}
+
+#appLayout #page-content
+.reports-page .reports-btn-review {
+
+    min-height: 36px;
+
+    padding: 9px 14px;
+
+    background: var(--reports-blue-soft);
+
+    color: var(--reports-blue);
+
+    border-color: transparent;
+
+    font-size: 12px;
+
+}
+
+#appLayout #page-content
+.reports-page .reports-btn-review:hover {
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    border-color: #2563eb;
+
+}
+
+
+/* =====================================================
+   07. REPORT VERIFICATION BANNER
+===================================================== */
+
+.reports-page .reports-banner {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 190px;
+
+    padding: 32px 36px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        115deg,
+        #142943 0%,
+        #1e3a5f 60%,
+        #254e7d 100%
+    );
+
+    border-radius: 16px;
+
+    box-shadow: var(--reports-shadow);
+
+}
+
+.reports-page .reports-banner-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 75%;
+    max-width: 720px;
+
+}
+
+.reports-page .reports-banner-label {
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 14px;
+
+    color: #93c5fd;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.1px;
+
+}
+
+#appLayout #page-content
+.reports-page .reports-banner-content h2 {
+
+    margin: 0 0 12px;
+
+    color: #ffffff;
+
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+
+    line-height: 1.25;
+
+}
+
+.reports-page .reports-banner-content p {
+
+    color: #dbeafe;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+}
+
+
+/* =====================================================
+   08. BANNER DECORATION
+===================================================== */
+
+.reports-page .reports-banner-decoration {
+
+    position: absolute;
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 28%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+
+}
+
+.reports-page .reports-banner-decoration > i {
+
+    position: relative;
+
+    z-index: 1;
+
+    color: rgba(167, 243, 208, 0.85);
+
+    font-size: 105px;
+
+    transform: rotate(-8deg);
+
+}
+
+.reports-page .reports-banner-circle {
+
+    position: absolute;
+
+    top: -70px;
+    right: -70px;
+
+    width: 270px;
+    height: 270px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 50%;
+
+}
+
+.reports-page .reports-banner-circle.second {
+
+    top: -25px;
+    right: -25px;
+
+    width: 180px;
+    height: 180px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+}
+
+
+/* =====================================================
+   09. REPORT STATISTICS GRID
+===================================================== */
+
+.reports-page .reports-stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+.reports-page .reports-stat-card {
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    min-width: 0;
+
+    padding: 24px;
+
+    background: var(--reports-panel);
+
+    border: 1px solid var(--reports-border);
+
+    border-radius: var(--reports-radius);
+
+    box-shadow: var(--reports-shadow);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+.reports-page .reports-stat-card:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: var(
+        --shadow-md,
+        0 12px 30px rgba(15, 23, 42, 0.09)
+    );
+
+}
+
+.reports-page .reports-stat-content {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.reports-page .reports-stat-content > span {
+
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--reports-muted);
+
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+.reports-page .reports-stat-content strong {
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--reports-text);
+
+    font-size: 34px;
+    font-weight: 800;
+
+    line-height: 1;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+.reports-page .reports-stat-content p {
+
+    color: var(--reports-muted);
+
+    font-size: 11px;
+    line-height: 1.6;
+
+}
+
+
+/* =====================================================
+   10. STATISTICS ICONS
+===================================================== */
+
+.reports-page .reports-stat-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 12px;
+
+    font-size: 21px;
+
+}
+
+.reports-page .reports-stat-icon.blue {
+
+    background: var(--reports-blue-soft);
+
+    color: var(--reports-blue);
+
+}
+
+.reports-page .reports-stat-icon.green {
+
+    background: var(--reports-green-soft);
+
+    color: var(--reports-green);
+
+}
+
+.reports-page .reports-stat-icon.amber {
+
+    background: var(--reports-amber-soft);
+
+    color: var(--reports-amber);
+
+}
+
+.reports-page .reports-stat-icon.red {
+
+    background: var(--reports-red-soft);
+
+    color: var(--reports-red);
+
+}
+
+
+/* =====================================================
+   11. SHARED REPORT CARDS
+===================================================== */
+
+.reports-page .reports-card {
+
+    min-width: 0;
+
+    background: var(--reports-panel);
+
+    border: 1px solid var(--reports-border);
+
+    border-radius: var(--reports-radius);
+
+    box-shadow: var(--reports-shadow);
+
+    overflow: hidden;
+
+}
+
+.reports-page .reports-card-header {
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 24px;
+
+    border-bottom: 1px solid var(--reports-border);
+
+}
+
+.reports-page .reports-card-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 46px;
+    height: 46px;
+
+    background: var(--reports-blue-soft);
+
+    color: var(--reports-blue);
+
+    border-radius: 12px;
+
+    font-size: 19px;
+
+}
+
+#appLayout #page-content
+.reports-page .reports-card-header h2 {
+
+    margin: 0 0 5px;
+
+    color: var(--reports-text);
+
+    font-size: 18px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+}
+
+.reports-page .reports-card-header p {
+
+    color: var(--reports-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+}
+
+.reports-page .reports-card-body {
+
+    padding: 24px;
+
+}
+
+
+/* =====================================================
+   12. SEARCH AND FILTER FORM
+===================================================== */
+
+#appLayout #page-content
+.reports-page .reports-filter-form {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.5fr)
+        minmax(0, 1fr)
+        auto;
+
+    align-items: end;
+
+    gap: 20px;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+
+}
+
+.reports-page .reports-form-group {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    min-width: 0;
+
+}
+
+#appLayout #page-content
+.reports-page .reports-form-group label {
+
+    display: block;
+
+    color: var(--reports-text);
+
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+
+/* =====================================================
+   13. INPUT WRAPPERS AND ICONS
+===================================================== */
+
+.reports-page .reports-input-wrapper {
+
+    position: relative;
+
+    width: 100%;
+
+    min-width: 0;
+
+}
+
+.reports-page .reports-input-wrapper .field-icon {
+
+    position: absolute;
+
+    top: 50%;
+    left: 16px;
+
+    transform: translateY(-50%);
+
+    color: var(--reports-muted);
+
+    font-size: 14px;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+}
+
+.reports-page .reports-input-wrapper .select-arrow {
+
+    position: absolute;
+
+    top: 50%;
+    right: 16px;
+
+    transform: translateY(-50%);
+
+    color: var(--reports-muted);
+
+    font-size: 11px;
+
+    pointer-events: none;
+
+}
+
+
+/* =====================================================
+   14. SEARCH INPUT AND STATUS DROPDOWN
+===================================================== */
+
+#appLayout #page-content
+.reports-page .reports-input-wrapper input,
+
+#appLayout #page-content
+.reports-page .reports-input-wrapper select {
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 48px;
+
+    margin: 0;
+
+    padding: 12px 42px 12px 44px;
+
+    background: var(--reports-bg);
+
+    color: var(--reports-text);
+
+    border: 1px solid var(--reports-border);
+
+    border-radius: 9px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+#appLayout #page-content
+.reports-page .reports-input-wrapper select {
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    cursor: pointer;
+
+}
+
+.reports-page .reports-input-wrapper input::placeholder {
+
+    color: var(--reports-muted);
+
+    opacity: 0.8;
+
+}
+
+#appLayout #page-content
+.reports-page .reports-input-wrapper select option {
+
+    background: var(--reports-panel);
+
+    color: var(--reports-text);
+
+}
+
+#appLayout #page-content
+.reports-page .reports-input-wrapper input:focus,
+
+#appLayout #page-content
+.reports-page .reports-input-wrapper select:focus {
+
+    border-color: var(--reports-blue);
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.13);
+
+}
+
+.reports-page
+.reports-input-wrapper:focus-within .field-icon {
+
+    color: var(--reports-blue);
+
+}
+
+
+/* =====================================================
+   15. FILTER ACTION BUTTONS
+===================================================== */
+
+.reports-page .reports-filter-actions {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+#appLayout #page-content
+.reports-page .reports-filter-actions .reports-btn {
+
+    min-height: 48px;
+
+}
+
+
+/* =====================================================
+   16. ACTIVE FILTER INFORMATION
+===================================================== */
+
+.reports-page .reports-active-filters {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+    padding: 12px 16px;
+
+    background: var(--reports-blue-soft);
+
+    color: var(--reports-blue);
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+}
+
+.reports-page .reports-active-filters span {
+
+    flex: 1;
+
+    overflow-wrap: anywhere;
+
+}
+
+#appLayout #page-content
+.reports-page .reports-active-filters a {
+
+    color: var(--reports-blue);
+
+    font-weight: 600;
+
+    text-decoration: underline;
+
+}
+
+
+/* =====================================================
+   17. REPORT TABLE HEADER
+===================================================== */
+
+.reports-page .reports-table-heading {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.reports-page .reports-record-count {
+
+    flex-shrink: 0;
+
+    padding: 7px 12px;
+
+    background: var(--reports-bg);
+
+    color: var(--reports-muted);
+
+    border: 1px solid var(--reports-border);
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+
+/* =====================================================
+   18. RESPONSIVE TABLE WRAPPER
+===================================================== */
+
+.reports-page .reports-table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    -webkit-overflow-scrolling: touch;
+
+}
+
+
+/* =====================================================
+   19. REPORT TABLE STRUCTURE
+===================================================== */
+
+#appLayout #page-content
+.reports-page .reports-table {
+
+    width: 100%;
+    min-width: 880px;
+
+    margin: 0;
+
+    border-collapse: collapse;
+
+    text-align: left;
+
+    font-size: 13px;
+
+}
+
+#appLayout #page-content
+.reports-page .reports-table thead {
+
+    background: var(--reports-bg);
+
+}
+
+#appLayout #page-content
+.reports-page .reports-table th {
+
+    padding: 16px 20px;
+
+    color: var(--reports-muted);
+
+    border: none;
+
+    border-bottom: 1px solid var(--reports-border);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+
+    white-space: nowrap;
+
+}
+
+#appLayout #page-content
+.reports-page .reports-table td {
+
+    padding: 20px;
+
+    color: var(--reports-text);
+
+    border: none;
+
+    border-bottom: 1px solid var(--reports-border);
+
+    vertical-align: middle;
+
+    line-height: 1.6;
+
+}
+
+#appLayout #page-content
+.reports-page .reports-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+.reports-page .reports-table tbody tr {
+
+    transition: background 0.2s ease;
+
+}
+
+.reports-page .reports-table tbody tr:hover {
+
+    background: var(--reports-bg);
+
+}
+
+.reports-page .reports-table th:last-child,
+
+.reports-page .reports-table td:last-child {
+
+    text-align: right;
+
+}
+
+
+/* =====================================================
+   20. STUDENT INFORMATION
+===================================================== */
+
+.reports-page .reports-student {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 180px;
+
+}
+
+.reports-page .reports-student-avatar {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    background: var(--reports-blue-soft);
+
+    color: var(--reports-blue);
+
+    border-radius: 50%;
+
+    font-size: 16px;
+    font-weight: 700;
+
+}
+
+.reports-page .reports-student-details {
+
+    min-width: 0;
+
+}
+
+.reports-page .reports-student-details strong {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--reports-text);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+
+}
+
+.reports-page .reports-student-details span {
+
+    display: block;
+
+    color: var(--reports-muted);
+
+    font-size: 11px;
+
+}
+
+
+/* =====================================================
+   21. CLASS AND ACADEMIC YEAR
+===================================================== */
+
+.reports-page .reports-class-details {
+
+    min-width: 100px;
+
+}
+
+.reports-page .reports-class-details strong {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--reports-text);
+
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+.reports-page .reports-class-details span {
+
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    color: var(--reports-muted);
+
+    font-size: 11px;
+
+    white-space: nowrap;
+
+}
+
+.reports-page .reports-class-details i {
+
+    font-size: 11px;
+
+}
+
+
+/* =====================================================
+   22. PDF DOCUMENT INFORMATION
+===================================================== */
+
+.reports-page .reports-document {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 180px;
+
+}
+
+.reports-page .reports-document-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 44px;
+
+    background: var(--reports-red-soft);
+
+    color: var(--reports-red);
+
+    border-radius: 8px;
+
+    font-size: 21px;
+
+}
+
+.reports-page .reports-document-details {
+
+    min-width: 0;
+
+    max-width: 280px;
+
+}
+
+.reports-page .reports-document-details strong {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--reports-text);
+
+    font-size: 12px;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+
+}
+
+.reports-page .reports-document-details span {
+
+    display: block;
+
+    color: var(--reports-muted);
+
+    font-size: 11px;
+
+}
+
+
+/* =====================================================
+   23. DEFAULT REPORT STATUS
+===================================================== */
+
+.reports-page .reports-status {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 12px;
+
+    background: var(--reports-bg);
+
+    color: var(--reports-muted);
+
+    border: 1px solid var(--reports-border);
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+}
+
+.reports-page .reports-status-dot {
+
+    flex-shrink: 0;
+
+    width: 7px;
+    height: 7px;
+
+    background: currentColor;
+
+    border-radius: 50%;
+
+}
+
+
+/* =====================================================
+   24. VERIFIED REPORT STATUS
+===================================================== */
+
+.reports-page .reports-status.verified {
+
+    background: var(--reports-green-soft);
+
+    color: var(--reports-green);
+
+    border-color: rgba(16, 185, 129, 0.15);
+
+}
+
+
+/* =====================================================
+   25. PENDING REPORT STATUSES
+===================================================== */
+
+.reports-page .reports-status.pending,
+
+.reports-page .reports-status.matched,
+
+.reports-page .reports-status.needs_review,
+
+.reports-page .reports-status.pending_verification,
+
+.reports-page .reports-status.suggested,
+
+.reports-page .reports-status.uploaded {
+
+    background: var(--reports-amber-soft);
+
+    color: var(--reports-amber);
+
+    border-color: rgba(245, 158, 11, 0.15);
+
+}
+
+
+/* =====================================================
+   26. UNMATCHED AND FAILED REPORT STATUSES
+===================================================== */
+
+.reports-page .reports-status.unmatched,
+
+.reports-page .reports-status.failed,
+
+.reports-page .reports-status.rejected,
+
+.reports-page .reports-status.error {
+
+    background: var(--reports-red-soft);
+
+    color: var(--reports-red);
+
+    border-color: rgba(239, 68, 68, 0.15);
+
+}
+
+
+/* =====================================================
+   27. SENT REPORT STATUS
+===================================================== */
+
+.reports-page .reports-status.sent {
+
+    background: var(--reports-blue-soft);
+
+    color: var(--reports-blue);
+
+    border-color: rgba(37, 99, 235, 0.15);
+
+}
+
+
+/* =====================================================
+   28. ADDITIONAL REPORT STATUSES
+===================================================== */
+
+.reports-page .reports-status.processing,
+
+.reports-page .reports-status.queued {
+
+    background: var(--reports-purple-soft);
+
+    color: var(--reports-purple);
+
+    border-color: rgba(124, 58, 237, 0.15);
+
+}
+
+
+/* =====================================================
+   29. EMPTY REPORTS STATE
+===================================================== */
+
+#appLayout #page-content
+.reports-page .reports-empty-cell {
+
+    padding: 0;
+
+    text-align: center;
+
+}
+
+.reports-page .reports-empty-state {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    min-height: 300px;
+
+    padding: 45px 24px;
+
+    text-align: center;
+
+}
+
+.reports-page .reports-empty-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 76px;
+    height: 76px;
+
+    margin-bottom: 5px;
+
+    background: var(--reports-blue-soft);
+
+    color: var(--reports-blue);
+
+    border-radius: 20px;
+
+    font-size: 32px;
+
+}
+
+#appLayout #page-content
+.reports-page .reports-empty-state h3 {
+
+    color: var(--reports-text);
+
+    font-size: 18px;
+    font-weight: 700;
+
+}
+
+.reports-page .reports-empty-state p {
+
+    max-width: 400px;
+
+    color: var(--reports-muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+}
+
+.reports-page .reports-empty-state .reports-btn {
+
+    margin-top: 8px;
+
+}
+
+
+/* =====================================================
+   30. TABLE FOOTER
+===================================================== */
+
+.reports-page .reports-table-footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding: 18px 24px;
+
+    color: var(--reports-muted);
+
+    border-top: 1px solid var(--reports-border);
+
+    font-size: 12px;
+
+}
+
+.reports-page .reports-table-footer strong {
+
+    color: var(--reports-text);
+
+    font-weight: 700;
+
+}
+
+.reports-page .reports-secure-label {
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    font-size: 11px;
+
+}
+
+.reports-page .reports-secure-label i {
+
+    color: var(--reports-green);
+
+}
+
+
+/* =====================================================
+   31. REPORT VERIFICATION GUIDELINES
+===================================================== */
+
+.reports-page .reports-guidelines {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 18px;
+
+    padding: 24px;
+
+    background: var(--reports-amber-soft);
+
+    border: 1px solid rgba(245, 158, 11, 0.22);
+
+    border-radius: var(--reports-radius);
+
+}
+
+.reports-page .reports-guidelines-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    background: rgba(245, 158, 11, 0.12);
+
+    color: var(--reports-amber);
+
+    border-radius: 12px;
+
+    font-size: 22px;
+
+}
+
+.reports-page .reports-guidelines-content {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+#appLayout #page-content
+.reports-page .reports-guidelines-content h3 {
+
+    margin-bottom: 10px;
+
+    color: var(--reports-amber);
+
+    font-size: 16px;
+    font-weight: 700;
+
+}
+
+.reports-page .reports-guidelines-content p {
+
+    color: var(--reports-text);
+
+    font-size: 13px;
+    line-height: 1.8;
+
+}
+
+.reports-page .reports-guidelines-content ul {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px 24px;
+
+    margin: 18px 0 0;
+    padding: 0;
+
+    list-style: none;
+
+}
+
+.reports-page .reports-guidelines-content li {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    color: var(--reports-muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+}
+
+.reports-page .reports-guidelines-content li i {
+
+    flex-shrink: 0;
+
+    margin-top: 4px;
+
+    color: var(--reports-amber);
+
+}
+
+
+/* =====================================================
+   32. KEYBOARD ACCESSIBILITY
+===================================================== */
+
+.reports-page a:focus-visible,
+
+.reports-page button:focus-visible {
+
+    outline: 2px solid var(--reports-blue);
+
+    outline-offset: 4px;
+
+}
+
+
+/* =====================================================
+   33. LARGE TABLET RESPONSIVENESS
+===================================================== */
+
+@container reports-page (max-width: 1150px) {
+
+    .reports-page .reports-stats {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    #appLayout #page-content
+    .reports-page .reports-filter-form {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .reports-page .reports-filter-actions {
+
+        grid-column: 1 / -1;
+
+        justify-content: flex-end;
+
+    }
+
+}
+
+
+/* =====================================================
+   34. TABLET RESPONSIVENESS
+===================================================== */
+
+@container reports-page (max-width: 850px) {
+
+    .reports-page .reports-stat-card {
+
+        padding: 20px;
+
+    }
+
+    .reports-page .reports-guidelines-content ul {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    #appLayout #page-content
+    .reports-page .reports-table th,
+
+    #appLayout #page-content
+    .reports-page .reports-table td {
+
+        padding: 16px;
+
+    }
+
+}
+
+
+/* =====================================================
+   35. MOBILE RESPONSIVENESS
+===================================================== */
+
+@container reports-page (max-width: 600px) {
+
+    .reports-page .reports-page-heading {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+    #appLayout #page-content
+    .reports-page .reports-page-heading h1 {
+
+        font-size: 24px;
+
+    }
+
+    .reports-page .reports-banner {
+
+        min-height: auto;
+
+        padding: 26px 22px;
+
+    }
+
+    .reports-page .reports-banner-content {
+
+        width: 100%;
+
+    }
+
+    .reports-page .reports-banner-decoration {
+
+        opacity: 0.12;
+
+    }
+
+    .reports-page .reports-stats {
+
+        gap: 12px;
+
+    }
+
+    .reports-page .reports-stat-card {
+
+        flex-direction: column-reverse;
+
+        padding: 16px;
+
+    }
+
+    .reports-page .reports-stat-content strong {
+
+        font-size: 28px;
+
+    }
+
+    .reports-page .reports-stat-icon {
+
+        width: 40px;
+        height: 40px;
+
+        font-size: 17px;
+
+    }
+
+    .reports-page .reports-card-header,
+
+    .reports-page .reports-card-body {
+
+        padding: 18px;
+
+    }
+
+    #appLayout #page-content
+    .reports-page .reports-filter-form {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 18px;
+
+    }
+
+    .reports-page .reports-filter-actions {
+
+        display: grid;
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .reports-page .reports-table-header {
+
+        flex-wrap: wrap;
+
+    }
+
+    .reports-page .reports-record-count {
+
+        margin-left: auto;
+
+    }
+
+    .reports-page .reports-table-footer {
+
+        padding: 16px 18px;
+
+    }
+
+    .reports-page .reports-guidelines {
+
+        padding: 18px;
+
+        gap: 12px;
+
+    }
+
+}
+
+
+/* =====================================================
+   36. SMALL MOBILE DEVICES
+===================================================== */
+
+@container reports-page (max-width: 360px) {
+
+    .reports-page .reports-stats {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .reports-page .reports-stat-card {
+
+        flex-direction: row;
+
+    }
+
+    .reports-page .reports-guidelines-icon {
+
+        display: none;
+
+    }
+
+    .reports-page .reports-card-icon {
+
+        width: 38px;
+        height: 38px;
+
+        font-size: 16px;
+
+    }
+
+    #appLayout #page-content
+    .reports-page .reports-card-header h2 {
+
+        font-size: 16px;
+
+    }
+
+    .reports-page .reports-filter-actions {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+}
+
+
+/* =====================================================
+   37. RESPONSIVE FALLBACK
+===================================================== */
+
+@supports not (container-type: inline-size) {
+
+    @media (max-width: 1200px) {
+
+        .reports-page .reports-stats {
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+        }
+
+        #appLayout #page-content
+        .reports-page .reports-filter-form {
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+        }
+
+        .reports-page .reports-filter-actions {
+
+            grid-column: 1 / -1;
+
+        }
+
+    }
+
+    @media (max-width: 768px) {
+
+        .reports-page .reports-banner-content {
+
+            width: 100%;
+
+        }
+
+        .reports-page .reports-banner-decoration {
+
+            opacity: 0.12;
+
+        }
+
+        #appLayout #page-content
+        .reports-page .reports-filter-form,
+
+        .reports-page .reports-guidelines-content ul {
+
+            grid-template-columns: minmax(0, 1fr);
+
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .reports-page .reports-stats {
+
+            grid-template-columns: minmax(0, 1fr);
+
+        }
+
+        .reports-page .reports-page-heading {
+
+            align-items: stretch;
+
+            flex-direction: column;
+
+        }
+
+    }
+
+}
+
+
+/* =====================================================
+   38. REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reports-page *,
+    .reports-page *::before,
+    .reports-page *::after {
+
+        transition: none !important;
+
+        animation: none !important;
+
+    }
+
+}
+
+
+/* =====================================================
+   END OF REPORTS.CSS
+
+   DATUS INTERNATIONAL SCHOOL
+   IB PYP REPORT DELIVERY SYSTEM
+===================================================== */

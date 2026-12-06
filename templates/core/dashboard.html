@@ -1,254 +1,523 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}Dashboard | Datus IB PYP{% endblock %}
+
+<!-- =====================================================
+     01. DASHBOARD PAGE TITLE
+====================================================== -->
+
+{% block title %}
+Dashboard | Datus IB PYP Report System
+{% endblock %}
+
+
+<!-- =====================================================
+     02. DASHBOARD STYLESHEET
+====================================================== -->
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/dashboard.css' %}?v=1">
+
+{% endblock %}
+
 
 {% block content %}
 
-<!-- PAGE INTRODUCTION -->
-<section class="dashboard-heading">
-    <div>
-        <span class="page-eyebrow">OVERVIEW</span>
-        <h1>Academic Reports Dashboard</h1>
-        <p>Manage student assessment reports and parent communication.</p>
-    </div>
+<!-- =====================================================
+     03. MAIN DASHBOARD CONTAINER
+====================================================== -->
 
-    <div class="dashboard-date">
-        <span class="dashboard-date-indicator"></span>
-        School Management Portal
-    </div>
-</section>
+<div class="dashboard-page">
 
 
-<!-- WELCOME BANNER -->
-<section class="welcome-panel">
+    <!-- =================================================
+         04. DASHBOARD PAGE HEADING
+    ================================================== -->
 
-    <div class="welcome-content">
-        <span class="welcome-label">DATUS INTERNATIONAL SCHOOL</span>
+    <div class="dashboard-heading">
 
-        <h2>
-            Welcome back,
-            {{ request.user.first_name|default:request.user.username }}.
-        </h2>
+        <h1>Dashboard</h1>
 
         <p>
-            Review class records, verify student reports and manage
-            secure report distribution from one place.
+            Welcome to your school report management workspace.
+            Manage student records, assessment reports and
+            parent communication.
         </p>
+
     </div>
 
-    <div class="welcome-decoration" aria-hidden="true">
-        <div class="welcome-decoration-circle"></div>
-        <div class="welcome-decoration-circle second"></div>
-    </div>
 
-</section>
+    <!-- =================================================
+         05. DASHBOARD WELCOME BANNER
+    ================================================== -->
 
+    <section class="welcome-panel">
 
-<!-- OVERVIEW SECTION -->
-<section class="dashboard-section">
+        <div class="welcome-content">
 
-    <div class="section-head dashboard-section-head">
+            <span class="welcome-label">
 
-        <div>
-            <span class="section-eyebrow">PERFORMANCE</span>
-            <h2>School overview</h2>
-            <p>Summary for the selected academic year.</p>
+                <i class="fa-solid fa-school"
+                   aria-hidden="true"></i>
+
+                DATUS INTERNATIONAL SCHOOL · IB PRIMARY YEARS PROGRAMME
+
+            </span>
+
+            <h2>
+                Welcome back,
+                {{ request.user.first_name|default:request.user.username }}!
+            </h2>
+
+            <p>
+                Your central workspace for managing student
+                assessment reports, academic records and
+                communication with parents and guardians.
+            </p>
+
         </div>
 
-        <form method="get" class="year-filter">
 
-            <label for="academic-year">Academic year</label>
+        <!-- WELCOME BANNER DECORATION -->
 
-            <select
-                name="year"
-                id="academic-year"
-                onchange="this.form.submit()"
-            >
-                <option value="">Select academic year</option>
+        <div class="welcome-decoration" aria-hidden="true">
 
-                {% for y in years %}
-                    <option
-                        value="{{ y.pk }}"
-                        {% if year.pk == y.pk %}selected{% endif %}
-                    >
-                        {{ y.name }}{% if y.current %} · Current{% endif %}
-                    </option>
-                {% endfor %}
+            <div class="welcome-decoration-circle"></div>
 
-            </select>
+            <div class="welcome-decoration-circle second"></div>
 
-        </form>
+            <i class="fa-solid fa-graduation-cap welcome-banner-icon"></i>
 
-    </div>
-
-
-    <!-- STATISTICS -->
-    <div class="stats dashboard-stats">
-
-        <article class="stat-card">
-
-            <div class="stat-top">
-                <div class="stat-icon students-icon">♙</div>
-                <span class="stat-label">STUDENTS</span>
-            </div>
-
-            <div class="stat-value">{{ students }}</div>
-
-            <div class="stat-description">
-                Enrolled students
-            </div>
-
-        </article>
-
-
-        <article class="stat-card">
-
-            <div class="stat-top">
-                <div class="stat-icon reports-icon">▤</div>
-                <span class="stat-label">REPORTS</span>
-            </div>
-
-            <div class="stat-value">{{ reports }}</div>
-
-            <div class="stat-description">
-                Reports uploaded
-            </div>
-
-        </article>
-
-
-        <article class="stat-card">
-
-            <div class="stat-top">
-                <div class="stat-icon emails-icon">✉</div>
-                <span class="stat-label">COMMUNICATION</span>
-            </div>
-
-            <div class="stat-value">{{ sent }}</div>
-
-            <div class="stat-description">
-                Emails successfully sent
-            </div>
-
-        </article>
-
-    </div>
-
-</section>
-
-
-<!-- CLASS MANAGEMENT -->
-<section class="dashboard-section class-management-section">
-
-    <div class="section-head dashboard-section-head">
-
-        <div>
-            <span class="section-eyebrow">ACADEMIC STRUCTURE</span>
-            <h2>Class management</h2>
-            <p>Select a class to view student records and report status.</p>
         </div>
 
-        <div class="class-count">
-            <strong>{{ rows|length }}</strong>
-            <span>Active classes</span>
-        </div>
-
-    </div>
+    </section>
 
 
-    <!-- CLASS CARDS -->
-    <div class="class-grid dashboard-class-grid">
+    <!-- =================================================
+         06. DASHBOARD ACADEMIC OVERVIEW
+    ================================================== -->
 
-        {% for row in rows %}
+    <section class="dashboard-section">
 
-            <a
-                class="class-card dashboard-class-card"
-                href="{% url 'class_detail' row.class.pk %}?year={{ year.pk }}"
-            >
+        <div class="dashboard-section-head">
 
-                <div class="class-card-top">
+            <div class="section-heading">
 
-                    <div class="class-icon">▦</div>
+                <span class="section-eyebrow">
 
-                    <span class="class-open-indicator">
-                        View class
-                        <span>→</span>
-                    </span>
+                    <i class="fa-solid fa-chart-simple"
+                       aria-hidden="true"></i>
 
-                </div>
+                    SYSTEM OVERVIEW
 
+                </span>
 
-                <div class="class-card-info">
-
-                    <h3>{{ row.class.name }}</h3>
-
-                    <p>
-                        {{ row.students }}
-                        student{{ row.students|pluralize }}
-                        enrolled
-                    </p>
-
-                </div>
-
-
-                <div class="class-card-divider"></div>
-
-
-                <div class="card-foot">
-
-                    <div>
-                        <strong>{{ row.reports }}</strong>
-                        <span>Reports</span>
-                    </div>
-
-                    <div>
-                        <strong>{{ row.sent }}</strong>
-                        <span>Emails sent</span>
-                    </div>
-
-                </div>
-
-            </a>
-
-        {% empty %}
-
-            <div class="empty-state">
-
-                <div class="empty-state-icon">▦</div>
-
-                <h3>No classes available</h3>
+                <h2>Academic overview</h2>
 
                 <p>
-                    There are no classes configured for this academic year.
-                    Contact an administrator to configure the classes.
+                    A summary of your student and report records.
                 </p>
 
             </div>
 
-        {% endfor %}
 
-    </div>
+            <!-- =========================================
+                 06.1 ACADEMIC YEAR FILTER
+            ========================================== -->
 
-</section>
+            <form method="GET" class="year-filter">
 
-<<<<<<< HEAD
-=======
-{% extends "base.html" %}{% block title %}Dashboard · Datus{% endblock %}{% block content %}
-<header class="topbar"><div><span class="eyebrow">DATUS COMPLEX SCHOOL IB PYP
-</span>
-<h1>Academic Reports Dashboard</h1>
-<p class="muted">Manage student assessment reports and parent communication.</p></div><div class="avatar">{{ request.user.username|first|upper }}</div></header>
-<section class="hero"><span class="eyebrow light">SCHOOL REPORT MANAGEMENT</span><h2>Welcome back, {{ request.user.first_name|default:request.user.username }}.</h2><p>Review class records, verify PDF reports and manage secure report distribution.</p></section>
-<div class="section-head"><div><h2>School overview</h2><p>Summary for the selected academic year.</p></div><form method="get"><select name="year" onchange="this.form.submit()"><option value="">Select academic year</option>{% for y in years %}<option value="{{ y.pk }}" {% if year.pk == y.pk %}selected{% endif %}>{{ y.name }}{% if y.current %} · Current{% endif %}</option>{% endfor %}</select></form></div>
-<div class="stats"><article><span>♙</span><b>{{ students }}</b><small>Enrolled students</small></article><article><span>▧</span><b>{{ reports }}</b><small>Reports uploaded</small></article><article><span>✉</span><b>{{ sent }}</b><small>Emails sent</small></article></div>
-<div class="section-head"><div><h2>Class management</h2><p>Select a class to view its student records and report status.</p></div><span class="pill">{{ rows|length }} classes</span></div>
-<div class="class-grid">{% for row in rows %}<a class="class-card" href="{% url 'class_detail' row.class.pk %}?year={{ year.pk }}"><span class="class-icon">▦</span><h3>{{ row.class.name }}</h3><p>{{ row.students }} students</p><div class="card-foot"><span>{{ row.reports }} reports</span><span>{{ row.sent }} sent</span></div></a>{% empty %}<div class="empty">No classes available for this year. Ask an administrator to configure classes and academic year.</div>{% endfor %}</div>
->>>>>>> 347d811 (first commit)
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+                <label for="academicYear">
+
+                    <i class="fa-regular fa-calendar-days"
+                       aria-hidden="true"></i>
+
+                    Academic year
+
+                </label>
+
+                <select
+                    name="year"
+                    id="academicYear"
+                    onchange="this.form.submit()"
+                >
+
+                    {% for academic_year in years %}
+
+                        <option
+                            value="{{ academic_year.pk }}"
+                            {% if year and academic_year.pk == year.pk %}
+                                selected
+                            {% endif %}
+                        >
+
+                            {{ academic_year.name }}
+
+                            {% if academic_year.current %}
+                                (Current)
+                            {% endif %}
+
+                        </option>
+
+                    {% empty %}
+
+                        <option value="">
+                            No academic years available
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </form>
+
+        </div>
+
+
+        <!-- =============================================
+             07. DASHBOARD STATISTICS GRID
+        ============================================== -->
+
+        <div class="dashboard-stats">
+
+
+            <!-- 07.1 TOTAL STUDENTS CARD -->
+
+            <article class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon students-icon">
+
+                        <i class="fa-solid fa-user-graduate"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <span class="stat-label">STUDENTS</span>
+
+                </div>
+
+                <h3 class="stat-value">
+                    {{ students|default:0 }}
+                </h3>
+
+                <span class="stat-description">
+                    Enrolled students
+                </span>
+
+                <div class="stat-card-footer">
+
+                    <span>
+
+                        <i class="fa-solid fa-users"
+                           aria-hidden="true"></i>
+
+                        Student records
+
+                    </span>
+
+                    <i class="fa-solid fa-arrow-right"
+                       aria-hidden="true"></i>
+
+                </div>
+
+            </article>
+
+
+            <!-- 07.2 TOTAL REPORTS CARD -->
+
+            <article class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon reports-icon">
+
+                        <i class="fa-solid fa-file-pdf"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <span class="stat-label">REPORTS</span>
+
+                </div>
+
+                <h3 class="stat-value">
+                    {{ reports|default:0 }}
+                </h3>
+
+                <span class="stat-description">
+                    Uploaded assessment reports
+                </span>
+
+                <div class="stat-card-footer">
+
+                    <span>
+
+                        <i class="fa-solid fa-folder-open"
+                           aria-hidden="true"></i>
+
+                        Report records
+
+                    </span>
+
+                    <i class="fa-solid fa-arrow-right"
+                       aria-hidden="true"></i>
+
+                </div>
+
+            </article>
+
+
+            <!-- 07.3 EMAILS SENT CARD -->
+
+            <article class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon emails-icon">
+
+                        <i class="fa-solid fa-paper-plane"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <span class="stat-label">EMAILS SENT</span>
+
+                </div>
+
+                <h3 class="stat-value">
+                    {{ sent|default:0 }}
+                </h3>
+
+                <span class="stat-description">
+                    Reports sent to parents and guardians
+                </span>
+
+                <div class="stat-card-footer">
+
+                    <span>
+
+                        <i class="fa-regular fa-envelope"
+                           aria-hidden="true"></i>
+
+                        Email activity
+
+                    </span>
+
+                    <i class="fa-solid fa-arrow-right"
+                       aria-hidden="true"></i>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         08. DASHBOARD CLASS MANAGEMENT
+    ================================================== -->
+
+    <section class="dashboard-section class-management-section">
+
+        <div class="dashboard-section-head">
+
+            <div class="section-heading">
+
+                <span class="section-eyebrow">
+
+                    <i class="fa-solid fa-sitemap"
+                       aria-hidden="true"></i>
+
+                    STUDENT ORGANISATION
+
+                </span>
+
+                <h2>Class management</h2>
+
+                <p>
+                    Select a class to review its students
+                    and assessment reports.
+                </p>
+
+            </div>
+
+
+            <!-- 08.1 TOTAL CLASS COUNT -->
+
+            <div class="class-count">
+
+                <i class="fa-solid fa-chalkboard-user"
+                   aria-hidden="true"></i>
+
+                <strong>{{ rows|length }}</strong>
+
+                <span>Classes</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =============================================
+             09. DASHBOARD CLASS CARDS GRID
+        ============================================== -->
+
+        <div class="dashboard-class-grid">
+
+            {% for row in rows %}
+
+                <a
+                    href="{% url 'class_detail' row.class.pk %}"
+                    class="dashboard-class-card"
+                >
+
+
+                    <!-- 09.1 CLASS CARD HEADER -->
+
+                    <div class="class-card-top">
+
+                        <div class="class-icon">
+
+                            <i class="fa-solid fa-chalkboard-user"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        <span class="class-open-indicator">
+
+                            View class
+
+                            <i class="fa-solid fa-arrow-right"
+                               aria-hidden="true"></i>
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- 09.2 CLASS INFORMATION -->
+
+                    <div class="class-card-info">
+
+                        <h3>{{ row.class.name }}</h3>
+
+                        <p>
+
+                            <i class="fa-solid fa-graduation-cap"
+                               aria-hidden="true"></i>
+
+                            Student class
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- 09.3 CLASS CARD DIVIDER -->
+
+                    <div class="class-card-divider"></div>
+
+
+                    <!-- 09.4 CLASS STATISTICS -->
+
+                    <div class="card-foot">
+
+
+                        <!-- CLASS STUDENTS -->
+
+                        <div>
+
+                            <i class="fa-solid fa-user-graduate class-stat-students"
+                               aria-hidden="true"></i>
+
+                            <strong>
+                                {{ row.students|default:0 }}
+                            </strong>
+
+                            <span>Students</span>
+
+                        </div>
+
+
+                        <!-- CLASS REPORTS -->
+
+                        <div>
+
+                            <i class="fa-solid fa-file-pdf class-stat-reports"
+                               aria-hidden="true"></i>
+
+                            <strong>
+                                {{ row.reports|default:0 }}
+                            </strong>
+
+                            <span>Reports</span>
+
+                        </div>
+
+
+                        <!-- CLASS EMAILS SENT -->
+
+                        <div>
+
+                            <i class="fa-solid fa-paper-plane class-stat-sent"
+                               aria-hidden="true"></i>
+
+                            <strong>
+                                {{ row.sent|default:0 }}
+                            </strong>
+
+                            <span>Sent</span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            {% empty %}
+
+
+                <!-- =====================================
+                     10. DASHBOARD EMPTY CLASS STATE
+                ====================================== -->
+
+                <div class="empty-state">
+
+                    <div class="empty-state-icon">
+
+                        <i class="fa-solid fa-school"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <h3>No classes available</h3>
+
+                    <p>
+                        There are currently no classes available
+                        for the selected academic year.
+                        Add classes or check the selected
+                        academic year.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- =====================================================
+     END OF MAIN DASHBOARD PAGE
+====================================================== -->
+
 {% endblock %}

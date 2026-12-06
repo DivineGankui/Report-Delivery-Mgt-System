@@ -1,0 +1,1539 @@
+
+/* =====================================================
+   DATUS INTERNATIONAL SCHOOL
+   IB PYP REPORT DELIVERY SYSTEM
+
+   FILE: student_enrolment.css
+   DESCRIPTION: Student enrolment page styling
+===================================================== */
+
+
+/* =====================================================
+   01. PAGE VARIABLES AND CONTAINER
+===================================================== */
+
+#appLayout #page-content .enrolment-page {
+
+    --enrol-blue: #2563eb;
+    --enrol-blue-soft: #eff6ff;
+
+    --enrol-green: #059669;
+    --enrol-green-soft: #ecfdf5;
+
+    --enrol-danger: #dc2626;
+    --enrol-danger-soft: #fef2f2;
+
+    --enrol-panel: var(--panel, #ffffff);
+    --enrol-bg: var(--bg, #f5f7fb);
+
+    --enrol-text: var(--text, #172033);
+    --enrol-muted: var(--muted, #64748b);
+    --enrol-border: var(--line, #e2e8f0);
+
+    --enrol-radius: 14px;
+
+    --enrol-shadow:
+        0 4px 18px rgba(15, 23, 42, 0.05);
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--enrol-text);
+
+    container-name: enrolment-page;
+    container-type: inline-size;
+
+}
+
+
+/* =====================================================
+   02. DARK MODE VARIABLES
+===================================================== */
+
+html[data-theme="dark"]
+#appLayout #page-content .enrolment-page {
+
+    --enrol-blue: #60a5fa;
+    --enrol-blue-soft: rgba(37, 99, 235, 0.15);
+
+    --enrol-green: #34d399;
+    --enrol-green-soft: rgba(16, 185, 129, 0.12);
+
+    --enrol-danger: #f87171;
+    --enrol-danger-soft: rgba(239, 68, 68, 0.12);
+
+    --enrol-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.15);
+
+}
+
+
+/* =====================================================
+   03. LOCAL RESET
+===================================================== */
+
+.enrolment-page,
+.enrolment-page * {
+
+    box-sizing: border-box;
+
+}
+
+#appLayout #page-content .enrolment-page a {
+
+    text-decoration: none;
+
+}
+
+.enrolment-page h1,
+.enrolment-page h2,
+.enrolment-page h3,
+.enrolment-page p {
+
+    margin: 0;
+
+}
+
+
+/* =====================================================
+   04. BREADCRUMB NAVIGATION
+===================================================== */
+
+.enrolment-page .enrolment-breadcrumb {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 24px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+}
+
+#appLayout #page-content
+.enrolment-page .enrolment-breadcrumb a {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--enrol-muted);
+
+    transition: color 0.2s ease;
+
+}
+
+#appLayout #page-content
+.enrolment-page .enrolment-breadcrumb a:hover {
+
+    color: var(--enrol-blue);
+
+}
+
+.enrolment-page .breadcrumb-separator {
+
+    color: var(--enrol-muted);
+
+    font-size: 10px;
+
+}
+
+.enrolment-page .enrolment-breadcrumb span {
+
+    color: var(--enrol-blue);
+
+    font-weight: 600;
+
+}
+
+
+/* =====================================================
+   05. PAGE HEADING
+===================================================== */
+
+.enrolment-page .enrolment-page-heading {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 26px;
+
+}
+
+#appLayout #page-content
+.enrolment-page .enrolment-page-heading h1 {
+
+    margin: 0 0 8px;
+
+    color: var(--enrol-text);
+
+    font-size: 28px;
+    font-weight: 800;
+
+    line-height: 1.25;
+
+}
+
+.enrolment-page .enrolment-page-heading p {
+
+    color: var(--enrol-muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+}
+
+.enrolment-page .enrolment-heading-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 54px;
+    height: 54px;
+
+    background: var(--enrol-blue-soft);
+
+    color: var(--enrol-blue);
+
+    border-radius: 14px;
+
+    font-size: 23px;
+
+}
+
+
+/* =====================================================
+   06. ACADEMIC ENROLMENT BANNER
+===================================================== */
+
+.enrolment-page .enrolment-banner {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 190px;
+
+    padding: 32px 36px;
+
+    margin-bottom: 28px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        115deg,
+        #142943 0%,
+        #1e3a5f 60%,
+        #254e7d 100%
+    );
+
+    border-radius: 16px;
+
+    box-shadow: var(--enrol-shadow);
+
+}
+
+.enrolment-page .enrolment-banner-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 75%;
+    max-width: 720px;
+
+}
+
+.enrolment-page .enrolment-banner-label {
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 14px;
+
+    color: #93c5fd;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.1px;
+
+}
+
+#appLayout #page-content
+.enrolment-page .enrolment-banner-content h2 {
+
+    margin: 0 0 12px;
+
+    color: #ffffff;
+
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+
+    line-height: 1.25;
+
+}
+
+.enrolment-page .enrolment-banner-content p {
+
+    max-width: 650px;
+
+    color: #dbeafe;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+}
+
+
+/* =====================================================
+   07. BANNER DECORATION
+===================================================== */
+
+.enrolment-page .enrolment-banner-decoration {
+
+    position: absolute;
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 30%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+
+}
+
+.enrolment-page .enrolment-banner-decoration > i {
+
+    position: relative;
+
+    z-index: 1;
+
+    color: rgba(191, 219, 254, 0.65);
+
+    font-size: 100px;
+
+}
+
+.enrolment-page .enrolment-banner-circle {
+
+    position: absolute;
+
+    top: -70px;
+    right: -70px;
+
+    width: 270px;
+    height: 270px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 50%;
+
+}
+
+.enrolment-page .enrolment-banner-circle.second {
+
+    top: -25px;
+    right: -25px;
+
+    width: 180px;
+    height: 180px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+}
+
+
+/* =====================================================
+   08. MAIN ENROLMENT FORM
+===================================================== */
+
+#appLayout #page-content
+.enrolment-page .enrolment-form {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    width: 100%;
+
+    max-width: none;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+
+}
+
+
+/* =====================================================
+   09. ENROLMENT CARDS
+===================================================== */
+
+.enrolment-page .enrolment-card {
+
+    min-width: 0;
+
+    background: var(--enrol-panel);
+
+    border: 1px solid var(--enrol-border);
+
+    border-radius: var(--enrol-radius);
+
+    box-shadow: var(--enrol-shadow);
+
+    overflow: hidden;
+
+}
+
+
+/* =====================================================
+   10. CARD HEADERS
+===================================================== */
+
+.enrolment-page .enrolment-card-header {
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 24px;
+
+    border-bottom:
+        1px solid var(--enrol-border);
+
+}
+
+.enrolment-page .enrolment-card-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 46px;
+    height: 46px;
+
+    background: var(--enrol-blue-soft);
+
+    color: var(--enrol-blue);
+
+    border-radius: 12px;
+
+    font-size: 19px;
+
+}
+
+.enrolment-page .enrolment-card-icon.green-icon {
+
+    background: var(--enrol-green-soft);
+
+    color: var(--enrol-green);
+
+}
+
+#appLayout #page-content
+.enrolment-page .enrolment-card-header h2 {
+
+    margin: 0 0 5px;
+
+    color: var(--enrol-text);
+
+    font-size: 18px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+}
+
+.enrolment-page .enrolment-card-header p {
+
+    color: var(--enrol-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+}
+
+
+/* =====================================================
+   11. CARD BODY
+===================================================== */
+
+.enrolment-page .enrolment-card-body {
+
+    padding: 26px 24px;
+
+}
+
+
+/* =====================================================
+   12. FORM FIELD GRID
+===================================================== */
+
+.enrolment-page .enrolment-fields-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+
+}
+
+.enrolment-page .enrolment-form-group {
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 10px;
+
+}
+
+.enrolment-page .enrolment-form-group.full-width {
+
+    grid-column: 1 / -1;
+
+}
+
+
+/* =====================================================
+   13. FORM LABELS
+===================================================== */
+
+#appLayout #page-content
+.enrolment-page .enrolment-form-group label {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    color: var(--enrol-text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+}
+
+.enrolment-page .enrolment-required {
+
+    color: var(--enrol-danger);
+
+    font-weight: 700;
+
+}
+
+.enrolment-page .enrolment-optional {
+
+    color: var(--enrol-muted);
+
+    font-size: 11px;
+    font-weight: 400;
+
+}
+
+
+/* =====================================================
+   14. INPUT WRAPPERS AND ICONS
+===================================================== */
+
+.enrolment-page .enrolment-input-wrapper {
+
+    position: relative;
+
+    width: 100%;
+
+}
+
+.enrolment-page .enrolment-input-wrapper .field-icon {
+
+    position: absolute;
+
+    top: 50%;
+    left: 16px;
+
+    transform: translateY(-50%);
+
+    color: var(--enrol-muted);
+
+    font-size: 15px;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+}
+
+.enrolment-page .enrolment-input-wrapper .select-arrow {
+
+    position: absolute;
+
+    top: 50%;
+    right: 16px;
+
+    transform: translateY(-50%);
+
+    color: var(--enrol-muted);
+
+    font-size: 11px;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+}
+
+
+/* =====================================================
+   15. TEXT INPUTS AND SELECT FIELDS
+===================================================== */
+
+#appLayout #page-content
+.enrolment-page .enrolment-input-wrapper input,
+
+#appLayout #page-content
+.enrolment-page .enrolment-input-wrapper select {
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 50px;
+
+    margin: 0;
+
+    padding: 12px 16px 12px 44px;
+
+    background: var(--enrol-bg);
+
+    color: var(--enrol-text);
+
+    border: 1px solid var(--enrol-border);
+
+    border-radius: 9px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+
+/* SELECT DROPDOWN */
+
+#appLayout #page-content
+.enrolment-page .enrolment-input-wrapper select {
+
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    padding-right: 42px;
+
+    cursor: pointer;
+
+}
+
+
+/* SELECT OPTIONS */
+
+#appLayout #page-content
+.enrolment-page select option {
+
+    background: var(--enrol-panel);
+
+    color: var(--enrol-text);
+
+}
+
+
+/* DARK MODE NATIVE CONTROLS */
+
+html[data-theme="dark"]
+#appLayout #page-content
+.enrolment-page input,
+
+html[data-theme="dark"]
+#appLayout #page-content
+.enrolment-page select {
+
+    color-scheme: dark;
+
+}
+
+
+/* PLACEHOLDER */
+
+#appLayout #page-content
+.enrolment-page input::placeholder {
+
+    color: var(--enrol-muted);
+
+    opacity: 0.8;
+
+}
+
+
+/* =====================================================
+   16. INPUT FOCUS STATES
+===================================================== */
+
+#appLayout #page-content
+.enrolment-page .enrolment-input-wrapper input:focus,
+
+#appLayout #page-content
+.enrolment-page .enrolment-input-wrapper select:focus {
+
+    border-color: var(--enrol-blue);
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.13);
+
+}
+
+.enrolment-page
+.enrolment-input-wrapper:focus-within .field-icon {
+
+    color: var(--enrol-blue);
+
+}
+
+
+/* =====================================================
+   17. FIELD HELP TEXT
+===================================================== */
+
+.enrolment-page .enrolment-field-help {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    color: var(--enrol-muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+
+}
+
+#appLayout #page-content
+.enrolment-page .enrolment-field-help a {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    color: var(--enrol-blue);
+
+    font-weight: 600;
+
+}
+
+#appLayout #page-content
+.enrolment-page .enrolment-field-help a:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* =====================================================
+   18. EMAIL INFORMATION NOTICE
+===================================================== */
+
+.enrolment-page .enrolment-email-notice {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    margin-top: 24px;
+
+    padding: 14px 16px;
+
+    background: var(--enrol-blue-soft);
+
+    border: 1px solid rgba(37, 99, 235, 0.12);
+
+    border-radius: 9px;
+
+}
+
+.enrolment-page .enrolment-email-notice i {
+
+    flex-shrink: 0;
+
+    margin-top: 3px;
+
+    color: var(--enrol-blue);
+
+    font-size: 15px;
+
+}
+
+.enrolment-page .enrolment-email-notice p {
+
+    color: var(--enrol-muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+}
+
+
+/* =====================================================
+   19. ENROLMENT STATUS CONTROL
+===================================================== */
+
+.enrolment-page .enrolment-status-control {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 18px;
+
+    background: var(--enrol-bg);
+
+    border: 1px solid var(--enrol-border);
+
+    border-radius: 10px;
+
+}
+
+#appLayout #page-content
+.enrolment-page .enrolment-status-text label {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: var(--enrol-text);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+.enrolment-page .enrolment-status-text p {
+
+    color: var(--enrol-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+}
+
+
+/* =====================================================
+   20. ACTIVE ENROLMENT TOGGLE SWITCH
+===================================================== */
+
+#appLayout #page-content
+.enrolment-page .enrolment-switch {
+
+    position: relative;
+
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 26px;
+
+    margin: 0;
+    padding: 0;
+
+    cursor: pointer;
+
+}
+
+#appLayout #page-content
+.enrolment-page .enrolment-switch input {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 2;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+
+    opacity: 0;
+
+    cursor: pointer;
+
+}
+
+.enrolment-page .enrolment-switch-track {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: #94a3b8;
+
+    border-radius: 30px;
+
+    transition: background 0.2s ease;
+
+}
+
+.enrolment-page .enrolment-switch-track::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 3px;
+    left: 3px;
+
+    width: 20px;
+    height: 20px;
+
+    background: #ffffff;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.15);
+
+    transition: transform 0.2s ease;
+
+}
+
+.enrolment-page
+.enrolment-switch input:checked
++ .enrolment-switch-track {
+
+    background: #059669;
+
+}
+
+.enrolment-page
+.enrolment-switch input:checked
++ .enrolment-switch-track::before {
+
+    transform: translateX(22px);
+
+}
+
+.enrolment-page
+.enrolment-switch input:focus-visible
++ .enrolment-switch-track {
+
+    outline: 2px solid var(--enrol-blue);
+
+    outline-offset: 4px;
+
+}
+
+
+/* =====================================================
+   21. FORM VALIDATION AND ERRORS
+===================================================== */
+
+.enrolment-page .enrolment-form-alert {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 16px;
+
+    background: var(--enrol-danger-soft);
+
+    color: var(--enrol-danger);
+
+    border: 1px solid rgba(239, 68, 68, 0.25);
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+}
+
+.enrolment-page .enrolment-field-error {
+
+    color: var(--enrol-danger);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+.enrolment-page .errorlist {
+
+    margin: 0;
+
+    padding-left: 18px;
+
+}
+
+#appLayout #page-content
+.enrolment-page .enrolment-input-wrapper.has-error input,
+
+#appLayout #page-content
+.enrolment-page .enrolment-input-wrapper.has-error select {
+
+    border-color: var(--enrol-danger);
+
+}
+
+
+/* =====================================================
+   22. ENROLMENT GUIDELINES
+===================================================== */
+
+.enrolment-page .enrolment-guidelines {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 18px;
+
+    padding: 24px;
+
+    background: var(--enrol-blue-soft);
+
+    border: 1px solid rgba(37, 99, 235, 0.15);
+
+    border-radius: var(--enrol-radius);
+
+}
+
+.enrolment-page .enrolment-guidelines-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    background: rgba(37, 99, 235, 0.12);
+
+    color: var(--enrol-blue);
+
+    border-radius: 12px;
+
+    font-size: 21px;
+
+}
+
+.enrolment-page .enrolment-guidelines-content {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+#appLayout #page-content
+.enrolment-page .enrolment-guidelines-content h3 {
+
+    margin: 0 0 12px;
+
+    color: var(--enrol-blue);
+
+    font-size: 16px;
+    font-weight: 700;
+
+}
+
+.enrolment-page .enrolment-guidelines-content ul {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px 24px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+}
+
+.enrolment-page .enrolment-guidelines-content li {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    color: var(--enrol-muted);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+}
+
+.enrolment-page .enrolment-guidelines-content li i {
+
+    flex-shrink: 0;
+
+    margin-top: 4px;
+
+    color: var(--enrol-green);
+
+}
+
+
+/* =====================================================
+   23. FORM FOOTER AND ACTIONS
+===================================================== */
+
+.enrolment-page .enrolment-form-footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    padding: 22px 24px;
+
+    background: var(--enrol-panel);
+
+    border: 1px solid var(--enrol-border);
+
+    border-radius: var(--enrol-radius);
+
+    box-shadow: var(--enrol-shadow);
+
+}
+
+.enrolment-page .enrolment-required-notice {
+
+    color: var(--enrol-muted);
+
+    font-size: 12px;
+
+}
+
+.enrolment-page .enrolment-form-actions {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+}
+
+
+/* =====================================================
+   24. SHARED BUTTON STYLING
+===================================================== */
+
+#appLayout #page-content
+.enrolment-page .enrolment-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 44px;
+
+    padding: 12px 20px;
+
+    border: 1px solid transparent;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+
+/* =====================================================
+   25. PRIMARY SAVE BUTTON
+===================================================== */
+
+#appLayout #page-content
+.enrolment-page .enrolment-btn-primary {
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    border-color: #2563eb;
+
+    box-shadow:
+        0 3px 8px rgba(37, 99, 235, 0.2);
+
+}
+
+#appLayout #page-content
+.enrolment-page .enrolment-btn-primary:hover {
+
+    background: #1d4ed8;
+
+    border-color: #1d4ed8;
+
+    transform: translateY(-1px);
+
+}
+
+
+/* =====================================================
+   26. SECONDARY CANCEL BUTTON
+===================================================== */
+
+#appLayout #page-content
+.enrolment-page .enrolment-btn-secondary {
+
+    background: var(--enrol-panel);
+
+    color: var(--enrol-text);
+
+    border-color: var(--enrol-border);
+
+}
+
+#appLayout #page-content
+.enrolment-page .enrolment-btn-secondary:hover {
+
+    background: var(--enrol-bg);
+
+    color: var(--enrol-blue);
+
+    border-color: var(--enrol-blue);
+
+}
+
+
+/* =====================================================
+   27. KEYBOARD ACCESSIBILITY
+===================================================== */
+
+.enrolment-page a:focus-visible,
+.enrolment-page button:focus-visible {
+
+    outline: 2px solid var(--enrol-blue);
+
+    outline-offset: 4px;
+
+}
+
+
+/* =====================================================
+   28. TABLET AND NARROW WORKSPACE
+===================================================== */
+
+@container enrolment-page (max-width: 850px) {
+
+    .enrolment-page .enrolment-guidelines-content ul {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+}
+
+
+/* =====================================================
+   29. MOBILE WORKSPACE RESPONSIVENESS
+===================================================== */
+
+@container enrolment-page (max-width: 600px) {
+
+    .enrolment-page .enrolment-fields-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 20px;
+
+    }
+
+    .enrolment-page .enrolment-page-heading {
+
+        align-items: flex-start;
+
+    }
+
+    #appLayout #page-content
+    .enrolment-page .enrolment-page-heading h1 {
+
+        font-size: 24px;
+
+    }
+
+    .enrolment-page .enrolment-heading-icon {
+
+        width: 44px;
+        height: 44px;
+
+        font-size: 18px;
+
+    }
+
+    .enrolment-page .enrolment-banner {
+
+        min-height: auto;
+
+        padding: 26px 22px;
+
+    }
+
+    .enrolment-page .enrolment-banner-content {
+
+        width: 100%;
+
+    }
+
+    .enrolment-page .enrolment-banner-decoration {
+
+        opacity: 0.12;
+
+    }
+
+    .enrolment-page .enrolment-card-header {
+
+        padding: 18px;
+
+    }
+
+    .enrolment-page .enrolment-card-body {
+
+        padding: 20px 18px;
+
+    }
+
+    .enrolment-page .enrolment-guidelines {
+
+        padding: 20px 18px;
+
+        gap: 12px;
+
+    }
+
+    .enrolment-page .enrolment-form-footer {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        padding: 18px;
+
+    }
+
+    .enrolment-page .enrolment-form-actions {
+
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+
+    }
+
+    #appLayout #page-content
+    .enrolment-page .enrolment-btn {
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* =====================================================
+   30. SMALL MOBILE DEVICES
+===================================================== */
+
+@container enrolment-page (max-width: 360px) {
+
+    .enrolment-page .enrolment-heading-icon {
+
+        display: none;
+
+    }
+
+    .enrolment-page .enrolment-card-icon {
+
+        width: 38px;
+        height: 38px;
+
+        font-size: 16px;
+
+    }
+
+    #appLayout #page-content
+    .enrolment-page .enrolment-card-header h2 {
+
+        font-size: 16px;
+
+    }
+
+    .enrolment-page .enrolment-guidelines-icon {
+
+        display: none;
+
+    }
+
+}
+
+
+/* =====================================================
+   31. RESPONSIVE FALLBACK
+===================================================== */
+
+@supports not (container-type: inline-size) {
+
+    @media (max-width: 1000px) {
+
+        .enrolment-page .enrolment-fields-grid,
+
+        .enrolment-page .enrolment-guidelines-content ul {
+
+            grid-template-columns: minmax(0, 1fr);
+
+        }
+
+    }
+
+    @media (max-width: 600px) {
+
+        .enrolment-page .enrolment-banner {
+
+            padding: 24px;
+
+        }
+
+        .enrolment-page .enrolment-banner-content {
+
+            width: 100%;
+
+        }
+
+        .enrolment-page .enrolment-banner-decoration {
+
+            display: none;
+
+        }
+
+        .enrolment-page .enrolment-form-footer,
+
+        .enrolment-page .enrolment-form-actions {
+
+            flex-direction: column;
+
+            align-items: stretch;
+
+        }
+
+        #appLayout #page-content
+        .enrolment-page .enrolment-btn {
+
+            width: 100%;
+
+        }
+
+    }
+
+}
+
+
+/* =====================================================
+   32. REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .enrolment-page *,
+    .enrolment-page *::before,
+    .enrolment-page *::after {
+
+        transition: none !important;
+
+        animation: none !important;
+
+    }
+
+}
+
+
+/* =====================================================
+   END OF STUDENT_ENROLMENT.CSS
+
+   DATUS INTERNATIONAL SCHOOL
+   IB PYP REPORT DELIVERY SYSTEM
+===================================================== */

@@ -1,0 +1,1601 @@
+
+/* =========================================================
+   DATUS INTERNATIONAL SCHOOL
+   IB PYP REPORT MANAGEMENT SYSTEM
+
+   FILE: send.css
+   DESCRIPTION: Class report distribution interface
+========================================================= */
+
+
+/* =========================================================
+   01. MAIN PAGE CONTAINER
+========================================================= */
+
+#appLayout #page-content .distribution-page {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--text);
+
+}
+
+.distribution-page,
+.distribution-page * {
+
+    box-sizing: border-box;
+
+}
+
+
+/* =========================================================
+   02. BREADCRUMB NAVIGATION
+========================================================= */
+
+.distribution-page .sd-breadcrumb {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    font-size: 13px;
+
+    color: var(--muted);
+
+}
+
+.distribution-page .sd-breadcrumb a {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: var(--blue);
+
+    text-decoration: none;
+
+}
+
+.distribution-page .sd-breadcrumb > i {
+
+    font-size: 10px;
+
+}
+
+.distribution-page .sd-breadcrumb span {
+
+    color: var(--text);
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================================
+   03. DISTRIBUTION BANNER
+========================================================= */
+
+.distribution-page .sd-banner {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    padding: 30px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        #142943,
+        #23496e
+    );
+
+    border-radius: 16px;
+
+    color: #ffffff;
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+.distribution-page .sd-banner-content {
+
+    position: relative;
+
+    z-index: 1;
+
+    max-width: 750px;
+
+}
+
+.distribution-page .sd-eyebrow {
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    color: #93c5fd;
+
+}
+
+.distribution-page .sd-banner h1 {
+
+    margin: 14px 0;
+
+    font-size: clamp(24px, 3vw, 32px);
+
+    font-weight: 700;
+
+    color: #ffffff;
+
+}
+
+.distribution-page .sd-banner p {
+
+    margin: 16px 0 0;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    color: #cbd5e1;
+
+}
+
+
+/* =========================================================
+   04. BANNER CLASS AND ACADEMIC YEAR
+========================================================= */
+
+.distribution-page .sd-banner-meta {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+}
+
+.distribution-page .sd-banner-meta span {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 8px 12px;
+
+    background: rgba(255, 255, 255, 0.09);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 7px;
+
+    color: #e2e8f0;
+
+    font-size: 12px;
+
+}
+
+
+/* =========================================================
+   05. BANNER DECORATION
+========================================================= */
+
+.distribution-page .sd-banner-decoration {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 125px;
+    height: 125px;
+
+    margin-right: 25px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    color: #93c5fd;
+
+    font-size: 55px;
+
+}
+
+.distribution-page .sd-banner-decoration i {
+
+    transform: rotate(-12deg);
+
+}
+
+
+/* =========================================================
+   06. DISTRIBUTION STATISTICS GRID
+========================================================= */
+
+.distribution-page .sd-stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+.distribution-page .sd-stat-card {
+
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 22px;
+
+    min-width: 0;
+
+    background: var(--panel);
+
+    border: 1px solid var(--line);
+
+    border-radius: 14px;
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+.distribution-page .sd-stat-content {
+
+    min-width: 0;
+
+}
+
+.distribution-page .sd-stat-content > span {
+
+    font-size: 13px;
+    font-weight: 500;
+
+    color: var(--muted);
+
+}
+
+.distribution-page .sd-stat-content h2 {
+
+    margin: 7px 0;
+
+    font-size: 29px;
+
+    color: var(--text);
+
+}
+
+.distribution-page .sd-stat-content p {
+
+    margin: 0;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    color: var(--muted);
+
+}
+
+
+/* =========================================================
+   07. STATISTICS ICONS
+========================================================= */
+
+.distribution-page .sd-stat-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 54px;
+    height: 54px;
+
+    border-radius: 12px;
+
+    font-size: 23px;
+
+}
+
+.distribution-page .sd-stat-icon.blue {
+
+    background: rgba(59, 130, 246, 0.12);
+
+    color: #3b82f6;
+
+}
+
+.distribution-page .sd-stat-icon.green {
+
+    background: rgba(16, 185, 129, 0.12);
+
+    color: #10b981;
+
+}
+
+.distribution-page .sd-stat-icon.purple {
+
+    background: rgba(168, 85, 247, 0.12);
+
+    color: #a855f7;
+
+}
+
+
+/* =========================================================
+   08. DISTRIBUTION STATUS
+========================================================= */
+
+.distribution-page .sd-stat-content .sd-status-text {
+
+    font-size: 23px;
+
+}
+
+.distribution-page .sd-status-text.ready {
+
+    color: #059669;
+
+}
+
+.distribution-page .sd-status-text.waiting {
+
+    color: #b45309;
+
+}
+
+
+/* =========================================================
+   09. MAIN CONTENT PANELS
+========================================================= */
+
+.distribution-page .sd-panel {
+
+    min-width: 0;
+
+    background: var(--panel);
+
+    border: 1px solid var(--line);
+
+    border-radius: 15px;
+
+    box-shadow: var(--shadow-sm);
+
+    overflow: hidden;
+
+}
+
+.distribution-page .sd-panel-heading {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    padding: 22px 24px;
+
+    border-bottom: 1px solid var(--line);
+
+}
+
+.distribution-page .sd-heading-group {
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+}
+
+.distribution-page .sd-heading-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    background: rgba(59, 130, 246, 0.10);
+
+    border-radius: 10px;
+
+    color: #3b82f6;
+
+    font-size: 19px;
+
+}
+
+.distribution-page .sd-panel-heading h2 {
+
+    margin: 0 0 6px;
+
+    font-size: 18px;
+
+    color: var(--text);
+
+}
+
+.distribution-page .sd-panel-heading p {
+
+    margin: 0;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    color: var(--muted);
+
+}
+
+
+/* =========================================================
+   10. STUDENT COUNT
+========================================================= */
+
+.distribution-page .sd-count {
+
+    display: inline-flex;
+    align-items: center;
+
+    padding: 7px 12px;
+
+    background: var(--panel-soft);
+
+    border: 1px solid var(--line);
+
+    border-radius: 7px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 600;
+
+}
+
+
+/* =========================================================
+   11. DISTRIBUTION TABLE
+========================================================= */
+
+.distribution-page .sd-table-wrap {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+.distribution-page .sd-table {
+
+    width: 100%;
+    min-width: 760px;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+
+}
+
+.distribution-page .sd-table th {
+
+    padding: 15px 20px;
+
+    background: var(--panel-soft);
+
+    border-bottom: 1px solid var(--line);
+
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-align: left;
+
+    white-space: nowrap;
+
+}
+
+.distribution-page .sd-table td {
+
+    padding: 17px 20px;
+
+    border-bottom: 1px solid var(--line);
+
+    color: var(--text);
+
+    vertical-align: middle;
+
+}
+
+.distribution-page .sd-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+.distribution-page .sd-table tbody tr:hover {
+
+    background: var(--panel-soft);
+
+}
+
+.distribution-page .sd-row-number {
+
+    color: var(--muted);
+
+}
+
+
+/* =========================================================
+   12. STUDENT NAME AND AVATAR
+========================================================= */
+
+.distribution-page .sd-student {
+
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+}
+
+.distribution-page .sd-avatar {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    background: rgba(59, 130, 246, 0.12);
+
+    border-radius: 9px;
+
+    color: #3b82f6;
+
+    font-size: 16px;
+
+}
+
+
+/* =========================================================
+   13. PARENT EMAIL RECIPIENTS
+========================================================= */
+
+.distribution-page .sd-recipients {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+.distribution-page .sd-recipients span {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    overflow-wrap: anywhere;
+
+    font-size: 12px;
+
+    color: var(--text);
+
+}
+
+.distribution-page .sd-recipients i {
+
+    color: var(--muted);
+
+}
+
+
+/* =========================================================
+   14. VERIFIED REPORT STATUS
+========================================================= */
+
+.distribution-page .sd-verified {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 6px 10px;
+
+    background: rgba(16, 185, 129, 0.12);
+
+    border-radius: 6px;
+
+    color: #059669;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+
+/* =========================================================
+   15. PDF PREVIEW BUTTON
+========================================================= */
+
+.distribution-page .sd-pdf-link {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 8px 11px;
+
+    background: rgba(239, 68, 68, 0.08);
+
+    border: 1px solid rgba(239, 68, 68, 0.15);
+
+    border-radius: 7px;
+
+    color: #dc2626;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+}
+
+.distribution-page .sd-pdf-link:hover {
+
+    background: rgba(239, 68, 68, 0.15);
+
+}
+
+.distribution-page .sd-pdf-link
+.fa-arrow-up-right-from-square {
+
+    font-size: 10px;
+
+}
+
+
+/* =========================================================
+   16. EMPTY DISTRIBUTION STATE
+========================================================= */
+
+.distribution-page .sd-empty {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 35px 20px;
+
+    text-align: center;
+
+}
+
+.distribution-page .sd-empty-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    background: var(--panel-soft);
+
+    border-radius: 16px;
+
+    color: var(--muted);
+
+    font-size: 28px;
+
+}
+
+.distribution-page .sd-empty h3 {
+
+    margin: 3px 0 0;
+
+    font-size: 17px;
+
+    color: var(--text);
+
+}
+
+.distribution-page .sd-empty p {
+
+    max-width: 480px;
+
+    margin: 0;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    color: var(--muted);
+
+}
+
+.distribution-page .sd-empty-actions {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 6px;
+
+}
+
+
+/* =========================================================
+   17. BUTTON STYLING
+========================================================= */
+
+.distribution-page .sd-btn {
+
+    appearance: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 42px;
+
+    padding: 11px 17px;
+
+    border: 1px solid transparent;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+
+}
+
+.distribution-page .sd-btn-primary {
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+}
+
+.distribution-page .sd-btn-primary:hover:not(:disabled) {
+
+    background: #1d4ed8;
+
+}
+
+.distribution-page .sd-btn-secondary {
+
+    background: var(--panel-soft);
+
+    border-color: var(--line);
+
+    color: var(--text);
+
+}
+
+.distribution-page .sd-btn-secondary:hover {
+
+    border-color: #64748b;
+
+}
+
+
+/* =========================================================
+   18. MAIN DISTRIBUTION FORM
+========================================================= */
+
+.distribution-page .sd-form {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+
+}
+
+.distribution-page .sd-form-body {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+
+    padding: 24px;
+
+}
+
+
+/* =========================================================
+   19. EMAIL FIELD LABELS
+========================================================= */
+
+.distribution-page .sd-field {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+}
+
+.distribution-page .sd-field label {
+
+    display: block;
+
+    margin: 0;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--text);
+
+}
+
+.distribution-page .sd-required {
+
+    color: #ef4444;
+
+}
+
+.distribution-page .sd-field small {
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+    color: var(--muted);
+
+}
+
+
+/* =========================================================
+   20. EMAIL SUBJECT INPUT
+========================================================= */
+
+.distribution-page .sd-input-wrap {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 0 14px;
+
+    background: var(--bg);
+
+    border: 1px solid var(--line);
+
+    border-radius: 9px;
+
+}
+
+.distribution-page .sd-input-wrap > i {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+}
+
+.distribution-page .sd-input-wrap input {
+
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 46px;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+
+    outline: none;
+
+    box-shadow: none;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    color: var(--text);
+
+}
+
+.distribution-page .sd-input-wrap:focus-within {
+
+    border-color: #3b82f6;
+
+    box-shadow:
+        0 0 0 3px rgba(59, 130, 246, 0.10);
+
+}
+
+
+/* =========================================================
+   21. EMAIL MESSAGE TEXTAREA
+========================================================= */
+
+.distribution-page .sd-field textarea {
+
+    display: block;
+
+    width: 100%;
+
+    min-height: 130px;
+
+    margin: 0;
+    padding: 14px;
+
+    background: var(--bg);
+
+    border: 1px solid var(--line);
+
+    border-radius: 9px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    color: var(--text);
+
+    resize: vertical;
+
+    outline: none;
+
+}
+
+.distribution-page .sd-field textarea:focus {
+
+    border-color: #3b82f6;
+
+    box-shadow:
+        0 0 0 3px rgba(59, 130, 246, 0.10);
+
+}
+
+.distribution-page .sd-field textarea::placeholder,
+.distribution-page .sd-field input::placeholder {
+
+    color: var(--muted);
+
+}
+
+
+/* =========================================================
+   22. AUTOMATIC ATTACHMENT INFORMATION
+========================================================= */
+
+.distribution-page .sd-attachment-note {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 13px;
+
+    padding: 16px;
+
+    background: var(--panel-soft);
+
+    border: 1px solid var(--line);
+
+    border-radius: 9px;
+
+}
+
+.distribution-page .sd-attachment-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+
+    background: rgba(59, 130, 246, 0.12);
+
+    border-radius: 8px;
+
+    color: #3b82f6;
+
+}
+
+.distribution-page .sd-attachment-note strong {
+
+    font-size: 13px;
+
+    color: var(--text);
+
+}
+
+.distribution-page .sd-attachment-note p {
+
+    margin: 6px 0 0;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    color: var(--muted);
+
+}
+
+
+/* =========================================================
+   23. DISTRIBUTION CONFIRMATION CHECKBOX
+========================================================= */
+
+.distribution-page .sd-confirmation {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 13px;
+
+    padding: 18px;
+
+    background: var(--bg);
+
+    border: 1px solid var(--line);
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+}
+
+.distribution-page .sd-confirmation input {
+
+    appearance: auto;
+
+    flex-shrink: 0;
+
+    width: 19px;
+    height: 19px;
+
+    margin: 2px 0 0;
+
+    accent-color: #2563eb;
+
+    cursor: pointer;
+
+}
+
+.distribution-page .sd-confirmation strong {
+
+    display: block;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1.6;
+
+    color: var(--text);
+
+}
+
+.distribution-page .sd-confirmation small {
+
+    display: block;
+
+    margin-top: 6px;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    color: var(--muted);
+
+}
+
+.distribution-page .sd-confirmation:has(input:checked) {
+
+    background: rgba(16, 185, 129, 0.05);
+
+    border-color: rgba(16, 185, 129, 0.45);
+
+}
+
+.distribution-page .sd-confirmation:has(input:disabled) {
+
+    opacity: 0.65;
+
+    cursor: not-allowed;
+
+}
+
+
+/* =========================================================
+   24. DISTRIBUTION WARNING
+========================================================= */
+
+.distribution-page .sd-warning {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+
+    padding: 17px;
+
+    background: rgba(245, 158, 11, 0.08);
+
+    border: 1px solid rgba(245, 158, 11, 0.22);
+
+    border-left: 3px solid #f59e0b;
+
+    border-radius: 8px;
+
+}
+
+.distribution-page .sd-warning > i {
+
+    margin-top: 2px;
+
+    color: #d97706;
+
+    font-size: 20px;
+
+}
+
+.distribution-page .sd-warning strong {
+
+    color: #b45309;
+
+    font-size: 13px;
+
+}
+
+.distribution-page .sd-warning p {
+
+    margin: 7px 0 0;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    color: var(--text);
+
+}
+
+
+/* =========================================================
+   25. DISTRIBUTION INFORMATION NOTICE
+========================================================= */
+
+.distribution-page .sd-information {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 11px;
+
+    padding: 14px;
+
+    background: rgba(59, 130, 246, 0.07);
+
+    border: 1px solid rgba(59, 130, 246, 0.15);
+
+    border-radius: 8px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+.distribution-page .sd-information i {
+
+    margin-top: 3px;
+
+    color: #3b82f6;
+
+}
+
+
+/* =========================================================
+   26. FORM ACTION FOOTER
+========================================================= */
+
+.distribution-page .sd-form-footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding: 20px 24px;
+
+    border-top: 1px solid var(--line);
+
+    background: var(--panel);
+
+}
+
+
+/* =========================================================
+   27. SEND BUTTON AND DISABLED STATE
+========================================================= */
+
+.distribution-page .sd-send-button {
+
+    min-width: 220px;
+
+    min-height: 45px;
+
+}
+
+.distribution-page .sd-send-button:disabled {
+
+    background: var(--panel-soft);
+
+    border-color: var(--line);
+
+    color: var(--muted);
+
+    cursor: not-allowed;
+
+    opacity: 0.75;
+
+    box-shadow: none;
+
+}
+
+
+/* =========================================================
+   28. SECURITY FOOTNOTE
+========================================================= */
+
+.distribution-page .sd-security {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 5px 10px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    text-align: center;
+
+}
+
+.distribution-page .sd-security i {
+
+    color: #10b981;
+
+}
+
+
+/* =========================================================
+   29. DARK MODE ADJUSTMENTS
+========================================================= */
+
+html[data-theme="dark"]
+.distribution-page .sd-breadcrumb a,
+
+html[data-theme="dark"]
+.distribution-page .sd-heading-icon,
+
+html[data-theme="dark"]
+.distribution-page .sd-stat-icon.blue,
+
+html[data-theme="dark"]
+.distribution-page .sd-avatar {
+
+    color: #60a5fa;
+
+}
+
+html[data-theme="dark"]
+.distribution-page .sd-stat-icon.purple {
+
+    color: #c084fc;
+
+}
+
+html[data-theme="dark"]
+.distribution-page .sd-verified,
+
+html[data-theme="dark"]
+.distribution-page .sd-status-text.ready {
+
+    color: #34d399;
+
+}
+
+html[data-theme="dark"]
+.distribution-page .sd-status-text.waiting,
+
+html[data-theme="dark"]
+.distribution-page .sd-warning strong,
+
+html[data-theme="dark"]
+.distribution-page .sd-warning > i {
+
+    color: #fbbf24;
+
+}
+
+html[data-theme="dark"]
+.distribution-page .sd-pdf-link {
+
+    color: #fca5a5;
+
+}
+
+
+/* =========================================================
+   30. TABLET RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .distribution-page .sd-stats {
+
+        gap: 12px;
+
+    }
+
+    .distribution-page .sd-stat-card {
+
+        padding: 16px;
+
+        gap: 12px;
+
+    }
+
+    .distribution-page .sd-stat-icon {
+
+        width: 45px;
+        height: 45px;
+
+        font-size: 19px;
+
+    }
+
+    .distribution-page .sd-banner-decoration {
+
+        width: 90px;
+        height: 90px;
+
+        margin-right: 0;
+
+        font-size: 40px;
+
+    }
+
+}
+
+
+/* =========================================================
+   31. MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .distribution-page .sd-stats {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .distribution-page .sd-banner {
+
+        padding: 22px;
+
+    }
+
+    .distribution-page .sd-banner-decoration {
+
+        display: none;
+
+    }
+
+    .distribution-page .sd-panel-heading {
+
+        padding: 18px;
+
+    }
+
+    .distribution-page .sd-form-body {
+
+        padding: 18px;
+
+        gap: 18px;
+
+    }
+
+    .distribution-page .sd-form-footer {
+
+        padding: 18px;
+
+    }
+
+    .distribution-page .sd-form-footer .sd-btn {
+
+        width: 100%;
+
+    }
+
+    .distribution-page .sd-send-button {
+
+        min-width: 0;
+
+    }
+
+    .distribution-page .sd-heading-icon {
+
+        width: 38px;
+        height: 38px;
+
+        font-size: 16px;
+
+    }
+
+    .distribution-page .sd-panel-heading h2 {
+
+        font-size: 16px;
+
+    }
+
+    .distribution-page .sd-table {
+
+        min-width: 680px;
+
+    }
+
+    .distribution-page .sd-table:has(.sd-empty) {
+
+        min-width: 0;
+
+    }
+
+    .distribution-page .sd-table:has(.sd-empty) thead {
+
+        display: none;
+
+    }
+
+    .distribution-page .sd-empty {
+
+        padding: 25px 10px;
+
+    }
+
+}
+
+
+/* =========================================================
+   32. KEYBOARD ACCESSIBILITY
+========================================================= */
+
+.distribution-page a:focus-visible,
+.distribution-page button:focus-visible,
+.distribution-page input[type="checkbox"]:focus-visible {
+
+    outline: 2px solid #60a5fa;
+
+    outline-offset: 3px;
+
+}
+
+
+/* =========================================================
+   33. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .distribution-page * {
+
+        transition: none !important;
+
+    }
+
+}
+
+
+/* =========================================================
+   END OF SEND.CSS
+
+   DATUS INTERNATIONAL SCHOOL
+   IB PYP REPORT MANAGEMENT SYSTEM
+========================================================= */

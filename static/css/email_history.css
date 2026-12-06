@@ -1,0 +1,1783 @@
+
+/* =====================================================
+   DATUS INTERNATIONAL SCHOOL
+   IB PYP REPORT DELIVERY SYSTEM
+
+   FILE: email_history.css
+   DESCRIPTION: Email distribution history dashboard
+===================================================== */
+
+
+/* =====================================================
+   01. PAGE VARIABLES AND CONTAINER
+===================================================== */
+
+#appLayout #page-content .email-history-page {
+
+    --email-panel: var(--panel, #ffffff);
+    --email-bg: var(--bg, #f5f7fb);
+    --email-text: var(--text, #172033);
+    --email-muted: var(--muted, #64748b);
+    --email-border: var(--line, #e2e8f0);
+
+    --email-blue: #2563eb;
+    --email-blue-soft: #eff6ff;
+
+    --email-green: #059669;
+    --email-green-soft: #ecfdf5;
+
+    --email-red: #dc2626;
+    --email-red-soft: #fef2f2;
+
+    --email-purple: #7c3aed;
+    --email-purple-soft: #f5f3ff;
+
+    --email-amber: #b45309;
+    --email-amber-soft: #fffbeb;
+
+    --email-radius: 14px;
+
+    --email-shadow:
+        0 4px 18px rgba(15, 23, 42, 0.05);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--email-text);
+
+    container-name: email-history;
+    container-type: inline-size;
+
+}
+
+
+/* =====================================================
+   02. DARK MODE
+===================================================== */
+
+html[data-theme="dark"]
+#appLayout #page-content .email-history-page {
+
+    --email-blue: #60a5fa;
+    --email-blue-soft: rgba(37, 99, 235, 0.15);
+
+    --email-green: #34d399;
+    --email-green-soft: rgba(16, 185, 129, 0.12);
+
+    --email-red: #f87171;
+    --email-red-soft: rgba(239, 68, 68, 0.12);
+
+    --email-purple: #c4b5fd;
+    --email-purple-soft: rgba(124, 58, 237, 0.15);
+
+    --email-amber: #fbbf24;
+    --email-amber-soft: rgba(245, 158, 11, 0.12);
+
+    --email-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.15);
+
+    color-scheme: dark;
+
+}
+
+
+/* =====================================================
+   03. LOCAL RESET
+===================================================== */
+
+.email-history-page,
+.email-history-page * {
+
+    box-sizing: border-box;
+
+}
+
+#appLayout #page-content .email-history-page h1,
+#appLayout #page-content .email-history-page h2,
+#appLayout #page-content .email-history-page h3,
+#appLayout #page-content .email-history-page p {
+
+    margin: 0;
+
+}
+
+#appLayout #page-content .email-history-page a {
+
+    text-decoration: none;
+
+}
+
+
+/* =====================================================
+   04. BREADCRUMB NAVIGATION
+===================================================== */
+
+.email-history-page .email-breadcrumb {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+}
+
+#appLayout #page-content
+.email-history-page .email-breadcrumb a {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--email-muted);
+
+}
+
+#appLayout #page-content
+.email-history-page .email-breadcrumb a:hover {
+
+    color: var(--email-blue);
+
+}
+
+.email-history-page .email-breadcrumb .separator {
+
+    color: var(--email-muted);
+
+    font-size: 10px;
+
+}
+
+.email-history-page .email-breadcrumb span {
+
+    color: var(--email-blue);
+
+    font-weight: 600;
+
+}
+
+
+/* =====================================================
+   05. PAGE HEADING
+===================================================== */
+
+.email-history-page .email-page-heading {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+}
+
+#appLayout #page-content
+.email-history-page .email-page-heading h1 {
+
+    margin-bottom: 8px;
+
+    color: var(--email-text);
+
+    font-size: 28px;
+    font-weight: 800;
+
+    line-height: 1.3;
+
+}
+
+#appLayout #page-content
+.email-history-page .email-page-heading p {
+
+    color: var(--email-muted);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =====================================================
+   06. PAGE BUTTONS
+===================================================== */
+
+#appLayout #page-content
+.email-history-page .email-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 44px;
+
+    padding: 12px 20px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+#appLayout #page-content
+.email-history-page .email-btn-primary {
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    border-color: #2563eb;
+
+}
+
+#appLayout #page-content
+.email-history-page .email-btn-primary:hover {
+
+    background: #1d4ed8;
+
+    border-color: #1d4ed8;
+
+}
+
+#appLayout #page-content
+.email-history-page .email-btn-secondary {
+
+    background: var(--email-panel);
+
+    color: var(--email-text);
+
+    border-color: var(--email-border);
+
+}
+
+#appLayout #page-content
+.email-history-page .email-btn-secondary:hover {
+
+    color: var(--email-blue);
+
+    border-color: var(--email-blue);
+
+}
+
+
+/* =====================================================
+   07. EMAIL DELIVERY BANNER
+===================================================== */
+
+.email-history-page .email-banner {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 190px;
+
+    padding: 32px 36px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        115deg,
+        #142943 0%,
+        #1e3a5f 60%,
+        #254e7d 100%
+    );
+
+    border-radius: 16px;
+
+    box-shadow: var(--email-shadow);
+
+}
+
+.email-history-page .email-banner-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 75%;
+    max-width: 720px;
+
+}
+
+.email-history-page .email-banner-label {
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 14px;
+
+    color: #93c5fd;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+}
+
+#appLayout #page-content
+.email-history-page .email-banner h2 {
+
+    margin-bottom: 12px;
+
+    color: #ffffff;
+
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+
+    line-height: 1.3;
+
+}
+
+#appLayout #page-content
+.email-history-page .email-banner p {
+
+    color: #dbeafe;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =====================================================
+   08. BANNER DECORATION
+===================================================== */
+
+.email-history-page .email-banner-decoration {
+
+    position: absolute;
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 28%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+
+}
+
+.email-history-page .email-banner-decoration > i {
+
+    position: relative;
+
+    z-index: 1;
+
+    color: rgba(147, 197, 253, 0.85);
+
+    font-size: 105px;
+
+    transform: rotate(-8deg);
+
+}
+
+.email-history-page .email-banner-circle {
+
+    position: absolute;
+
+    top: -70px;
+    right: -70px;
+
+    width: 270px;
+    height: 270px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 50%;
+
+}
+
+.email-history-page .email-banner-circle.second {
+
+    top: -25px;
+    right: -25px;
+
+    width: 180px;
+    height: 180px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+}
+
+
+/* =====================================================
+   09. STATISTICS GRID
+===================================================== */
+
+.email-history-page .email-stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+
+/* =====================================================
+   10. STATISTICS CARDS
+===================================================== */
+
+.email-history-page .email-stat-card {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+
+    min-width: 0;
+
+    padding: 22px;
+
+    background: var(--email-panel);
+
+    border: 1px solid var(--email-border);
+
+    border-radius: var(--email-radius);
+
+    box-shadow: var(--email-shadow);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+.email-history-page .email-stat-card:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow: var(
+        --shadow-md,
+        0 12px 30px rgba(15, 23, 42, 0.09)
+    );
+
+}
+
+.email-history-page .email-stat-top {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+}
+
+.email-history-page .email-stat-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 12px;
+
+    font-size: 21px;
+
+}
+
+.email-history-page .email-stat-icon.blue {
+
+    background: var(--email-blue-soft);
+
+    color: var(--email-blue);
+
+}
+
+.email-history-page .email-stat-icon.green {
+
+    background: var(--email-green-soft);
+
+    color: var(--email-green);
+
+}
+
+.email-history-page .email-stat-icon.purple {
+
+    background: var(--email-purple-soft);
+
+    color: var(--email-purple);
+
+}
+
+.email-history-page .email-stat-icon.red {
+
+    background: var(--email-red-soft);
+
+    color: var(--email-red);
+
+}
+
+.email-history-page .email-stat-tag {
+
+    padding: 6px 9px;
+
+    background: var(--email-bg);
+
+    color: var(--email-muted);
+
+    border: 1px solid var(--email-border);
+
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 500;
+
+}
+
+.email-history-page .email-stat-content > span {
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--email-muted);
+
+    font-size: 13px;
+    font-weight: 500;
+
+}
+
+#appLayout #page-content
+.email-history-page .email-stat-content h2 {
+
+    margin-bottom: 8px;
+
+    color: var(--email-text);
+
+    font-size: 32px;
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+
+    line-height: 1.2;
+
+}
+
+#appLayout #page-content
+.email-history-page .email-stat-content p {
+
+    color: var(--email-muted);
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+}
+
+
+/* =====================================================
+   11. SHARED CONTENT CARDS
+===================================================== */
+
+.email-history-page .email-history-card,
+.email-history-page .email-guide-card {
+
+    min-width: 0;
+
+    background: var(--email-panel);
+
+    border: 1px solid var(--email-border);
+
+    border-radius: var(--email-radius);
+
+    box-shadow: var(--email-shadow);
+
+    overflow: hidden;
+
+}
+
+.email-history-page .email-card-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    padding: 24px;
+
+    border-bottom: 1px solid var(--email-border);
+
+}
+
+.email-history-page .email-card-heading {
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+}
+
+.email-history-page .email-card-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 46px;
+    height: 46px;
+
+    background: var(--email-blue-soft);
+
+    color: var(--email-blue);
+
+    border-radius: 12px;
+
+    font-size: 19px;
+
+}
+
+#appLayout #page-content
+.email-history-page .email-card-heading h2 {
+
+    margin-bottom: 5px;
+
+    color: var(--email-text);
+
+    font-size: 17px;
+    font-weight: 700;
+
+}
+
+#appLayout #page-content
+.email-history-page .email-card-heading p {
+
+    color: var(--email-muted);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+.email-history-page .email-record-count {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px 12px;
+
+    background: var(--email-bg);
+
+    color: var(--email-muted);
+
+    border: 1px solid var(--email-border);
+
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+}
+
+
+/* =====================================================
+   12. RESPONSIVE TABLE CONTAINER
+===================================================== */
+
+.email-history-page .email-table-wrap {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        var(--email-muted)
+        transparent;
+
+}
+
+
+/* =====================================================
+   13. EMAIL HISTORY TABLE
+===================================================== */
+
+#appLayout #page-content
+.email-history-page .email-history-table {
+
+    width: 100%;
+    min-width: 850px;
+
+    border-collapse: collapse;
+    border-spacing: 0;
+
+    text-align: left;
+
+    font-size: 13px;
+
+}
+
+#appLayout #page-content
+.email-history-page .email-history-table thead {
+
+    background: var(--email-bg);
+
+}
+
+#appLayout #page-content
+.email-history-page .email-history-table th {
+
+    padding: 16px 20px;
+
+    background: var(--email-bg);
+
+    color: var(--email-muted);
+
+    border-bottom: 1px solid var(--email-border);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+
+    text-align: left;
+
+    white-space: nowrap;
+
+}
+
+.email-history-page .email-history-table th i {
+
+    margin-right: 5px;
+
+    color: var(--email-blue);
+
+}
+
+#appLayout #page-content
+.email-history-page .email-history-table td {
+
+    padding: 20px;
+
+    color: var(--email-text);
+
+    border-bottom: 1px solid var(--email-border);
+
+    vertical-align: middle;
+
+}
+
+.email-history-page .email-history-table tbody tr {
+
+    transition: background 0.2s ease;
+
+}
+
+.email-history-page .email-history-table tbody tr:hover {
+
+    background: var(--email-bg);
+
+}
+
+#appLayout #page-content
+.email-history-page .email-history-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+
+/* =====================================================
+   14. DATE AND TIME CELL
+===================================================== */
+
+.email-history-page .email-date-cell {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    white-space: nowrap;
+
+}
+
+.email-history-page .email-date-cell strong {
+
+    color: var(--email-text);
+
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+.email-history-page .email-date-cell span {
+
+    color: var(--email-muted);
+
+    font-size: 11px;
+
+}
+
+.email-history-page .email-date-cell span i {
+
+    margin-right: 4px;
+
+}
+
+
+/* =====================================================
+   15. CLASS AND ACADEMIC YEAR CELL
+===================================================== */
+
+.email-history-page .email-class-cell {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.email-history-page .email-class-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    background: var(--email-blue-soft);
+
+    color: var(--email-blue);
+
+    border-radius: 9px;
+
+    font-size: 16px;
+
+}
+
+.email-history-page .email-class-cell strong {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--email-text);
+
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+.email-history-page .email-class-cell span {
+
+    display: block;
+
+    color: var(--email-muted);
+
+    font-size: 11px;
+
+    white-space: nowrap;
+
+}
+
+
+/* =====================================================
+   16. INITIATED BY USER CELL
+===================================================== */
+
+.email-history-page .email-user-cell {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.email-history-page .email-user-avatar {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    background: var(--email-purple-soft);
+
+    color: var(--email-purple);
+
+    border-radius: 50%;
+
+    font-size: 13px;
+    font-weight: 700;
+
+}
+
+.email-history-page .email-user-cell strong {
+
+    color: var(--email-text);
+
+    font-size: 13px;
+    font-weight: 500;
+
+}
+
+
+/* =====================================================
+   17. DISTRIBUTION STATUS BADGES
+===================================================== */
+
+.email-history-page .email-status {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 11px;
+
+    background: var(--email-bg);
+
+    color: var(--email-muted);
+
+    border: 1px solid var(--email-border);
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+.email-history-page .email-status-dot {
+
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    background: currentColor;
+
+    border-radius: 50%;
+
+}
+
+
+/* 17.1 SUCCESSFUL STATUS */
+
+.email-history-page .email-status.success,
+.email-history-page .email-status.successful,
+.email-history-page .email-status.completed,
+.email-history-page .email-status.sent {
+
+    background: var(--email-green-soft);
+
+    color: var(--email-green);
+
+    border-color: rgba(16, 185, 129, 0.18);
+
+}
+
+
+/* 17.2 PARTIAL OR PENDING STATUS */
+
+.email-history-page .email-status.partial,
+.email-history-page .email-status.partial-success,
+.email-history-page .email-status.partially-sent,
+.email-history-page .email-status.pending,
+.email-history-page .email-status.processing {
+
+    background: var(--email-amber-soft);
+
+    color: var(--email-amber);
+
+    border-color: rgba(245, 158, 11, 0.18);
+
+}
+
+
+/* 17.3 FAILED STATUS */
+
+.email-history-page .email-status.failed,
+.email-history-page .email-status.error {
+
+    background: var(--email-red-soft);
+
+    color: var(--email-red);
+
+    border-color: rgba(239, 68, 68, 0.18);
+
+}
+
+
+/* =====================================================
+   18. RECIPIENT DELIVERY COUNTS
+===================================================== */
+
+.email-history-page .email-count {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 12px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+.email-history-page .email-count.sent {
+
+    background: var(--email-green-soft);
+
+    color: var(--email-green);
+
+}
+
+.email-history-page .email-count.failed {
+
+    background: var(--email-red-soft);
+
+    color: var(--email-red);
+
+}
+
+.email-history-page .email-count.neutral {
+
+    background: var(--email-bg);
+
+    color: var(--email-muted);
+
+}
+
+
+/* =====================================================
+   19. EMPTY HISTORY STATE
+===================================================== */
+
+.email-history-page .email-empty-state {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 55px 20px;
+
+    text-align: center;
+
+}
+
+.email-history-page .email-empty-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 80px;
+    height: 80px;
+
+    background: var(--email-blue-soft);
+
+    color: var(--email-blue);
+
+    border-radius: 50%;
+
+    font-size: 32px;
+
+}
+
+#appLayout #page-content
+.email-history-page .email-empty-state h3 {
+
+    color: var(--email-text);
+
+    font-size: 18px;
+    font-weight: 700;
+
+}
+
+#appLayout #page-content
+.email-history-page .email-empty-state p {
+
+    max-width: 360px;
+
+    color: var(--email-muted);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =====================================================
+   20. TABLE FOOTER
+===================================================== */
+
+.email-history-page .email-table-footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 18px 24px;
+
+    border-top: 1px solid var(--email-border);
+
+    color: var(--email-muted);
+
+    font-size: 11px;
+
+}
+
+.email-history-page .email-table-footer i {
+
+    margin-right: 5px;
+
+    color: var(--email-green);
+
+}
+
+
+/* =====================================================
+   21. DELIVERY STATUS GUIDE
+===================================================== */
+
+.email-history-page .email-guide-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    padding: 24px;
+
+}
+
+.email-history-page .email-guide-item {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 13px;
+
+    padding: 18px;
+
+    background: var(--email-bg);
+
+    border: 1px solid var(--email-border);
+
+    border-radius: 10px;
+
+}
+
+.email-history-page .email-guide-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 9px;
+
+    font-size: 17px;
+
+}
+
+.email-history-page .email-guide-icon.green {
+
+    background: var(--email-green-soft);
+
+    color: var(--email-green);
+
+}
+
+.email-history-page .email-guide-icon.amber {
+
+    background: var(--email-amber-soft);
+
+    color: var(--email-amber);
+
+}
+
+.email-history-page .email-guide-icon.red {
+
+    background: var(--email-red-soft);
+
+    color: var(--email-red);
+
+}
+
+#appLayout #page-content
+.email-history-page .email-guide-item h3 {
+
+    margin-bottom: 8px;
+
+    color: var(--email-text);
+
+    font-size: 13px;
+    font-weight: 700;
+
+}
+
+#appLayout #page-content
+.email-history-page .email-guide-item p {
+
+    color: var(--email-muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =====================================================
+   22. CONFIDENTIALITY NOTICE
+===================================================== */
+
+.email-history-page .email-privacy-notice {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 16px;
+
+    padding: 22px;
+
+    background: var(--email-green-soft);
+
+    border: 1px solid rgba(16, 185, 129, 0.18);
+
+    border-radius: var(--email-radius);
+
+}
+
+.email-history-page .email-privacy-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    background: rgba(16, 185, 129, 0.12);
+
+    color: var(--email-green);
+
+    border-radius: 10px;
+
+    font-size: 20px;
+
+}
+
+#appLayout #page-content
+.email-history-page .email-privacy-notice h3 {
+
+    margin-bottom: 8px;
+
+    color: var(--email-green);
+
+    font-size: 14px;
+    font-weight: 700;
+
+}
+
+#appLayout #page-content
+.email-history-page .email-privacy-notice p {
+
+    color: var(--email-text);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =====================================================
+   23. KEYBOARD ACCESSIBILITY
+===================================================== */
+
+.email-history-page a:focus-visible,
+.email-history-page button:focus-visible {
+
+    outline: 2px solid var(--email-blue);
+
+    outline-offset: 4px;
+
+}
+
+
+/* =====================================================
+   24. TABLET RESPONSIVENESS
+===================================================== */
+
+@container email-history (max-width: 1100px) {
+
+    .email-history-page .email-stats {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .email-history-page .email-guide-grid {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+    }
+
+}
+
+
+/* =====================================================
+   25. MOBILE RESPONSIVENESS
+===================================================== */
+
+@container email-history (max-width: 600px) {
+
+    .email-history-page .email-page-heading {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+    #appLayout #page-content
+    .email-history-page .email-page-heading h1 {
+
+        font-size: 24px;
+
+    }
+
+    .email-history-page .email-banner {
+
+        min-height: auto;
+
+        padding: 26px 22px;
+
+    }
+
+    .email-history-page .email-banner-content {
+
+        width: 100%;
+
+    }
+
+    .email-history-page .email-banner-decoration {
+
+        opacity: 0.12;
+
+    }
+
+    .email-history-page .email-stats {
+
+        gap: 12px;
+
+    }
+
+    .email-history-page .email-stat-card {
+
+        padding: 16px;
+
+        gap: 16px;
+
+    }
+
+    .email-history-page .email-stat-tag {
+
+        display: none;
+
+    }
+
+    .email-history-page .email-stat-icon {
+
+        width: 42px;
+        height: 42px;
+
+        font-size: 18px;
+
+    }
+
+    #appLayout #page-content
+    .email-history-page .email-stat-content h2 {
+
+        font-size: 27px;
+
+    }
+
+    .email-history-page .email-card-header {
+
+        padding: 18px;
+
+    }
+
+    .email-history-page .email-guide-grid {
+
+        padding: 18px;
+
+        gap: 12px;
+
+    }
+
+    .email-history-page .email-table-footer {
+
+        padding: 16px 18px;
+
+    }
+
+    .email-history-page .email-privacy-notice {
+
+        padding: 18px;
+
+    }
+
+}
+
+
+/* =====================================================
+   26. SMALL MOBILE DEVICES
+===================================================== */
+
+@container email-history (max-width: 360px) {
+
+    .email-history-page .email-stats {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+    }
+
+    .email-history-page .email-card-heading {
+
+        align-items: flex-start;
+
+    }
+
+    .email-history-page .email-breadcrumb {
+
+        font-size: 11px;
+
+    }
+
+}
+
+
+/* =====================================================
+   27. RESPONSIVE FALLBACK
+===================================================== */
+
+@supports not (container-type: inline-size) {
+
+    @media (max-width: 1200px) {
+
+        .email-history-page .email-stats {
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+        }
+
+        .email-history-page .email-guide-grid {
+
+            grid-template-columns:
+                minmax(0, 1fr);
+
+        }
+
+    }
+
+    @media (max-width: 600px) {
+
+        .email-history-page .email-page-heading {
+
+            flex-direction: column;
+
+            align-items: stretch;
+
+        }
+
+        .email-history-page .email-banner-content {
+
+            width: 100%;
+
+        }
+
+        .email-history-page .email-banner-decoration {
+
+            opacity: 0.12;
+
+        }
+
+        .email-history-page .email-stat-card {
+
+            padding: 16px;
+
+        }
+
+    }
+
+}
+
+
+/* =====================================================
+   28. REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .email-history-page *,
+    .email-history-page *::before,
+    .email-history-page *::after {
+
+        transition: none !important;
+
+        animation: none !important;
+
+    }
+
+}
+
+/* =====================================================
+   29. EMAIL HISTORY DELETE ACTION
+===================================================== */
+
+
+/* -----------------------------------------------------
+   29.1 ACTIONS COLUMN
+----------------------------------------------------- */
+
+#appLayout #page-content
+.email-history-page .email-action-column {
+
+    width: 90px;
+    min-width: 90px;
+    text-align: center;
+    vertical-align: middle;
+
+}
+
+
+/* -----------------------------------------------------
+   29.2 DELETE FORM
+----------------------------------------------------- */
+
+#appLayout #page-content
+.email-history-page .email-delete-form {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+}
+
+
+/* -----------------------------------------------------
+   29.3 MODERN DELETE ICON
+----------------------------------------------------- */
+
+#appLayout #page-content
+.email-history-page button.email-delete-btn {
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    border-radius: 8px;
+
+    color: #dc2626 !important;
+
+    font-size: 18px;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+
+/* -----------------------------------------------------
+   29.4 DELETE ICON COLOUR
+----------------------------------------------------- */
+
+#appLayout #page-content
+.email-history-page .email-delete-btn i {
+
+    color: inherit !important;
+    font-size: 18px;
+    line-height: 1;
+
+}
+
+
+/* -----------------------------------------------------
+   29.5 HOVER EFFECT
+----------------------------------------------------- */
+
+#appLayout #page-content
+.email-history-page button.email-delete-btn:hover {
+
+    background: rgba(220, 38, 38, 0.09) !important;
+    color: #b91c1c !important;
+
+    transform: translateY(-1px);
+
+}
+
+
+/* -----------------------------------------------------
+   29.6 DARK MODE
+----------------------------------------------------- */
+
+html[data-theme="dark"]
+#appLayout #page-content
+.email-history-page button.email-delete-btn {
+
+    color: #f87171 !important;
+
+}
+
+
+html[data-theme="dark"]
+#appLayout #page-content
+.email-history-page button.email-delete-btn:hover {
+
+    background: rgba(248, 113, 113, 0.12) !important;
+    color: #fca5a5 !important;
+
+}
+
+
+/* -----------------------------------------------------
+   29.7 KEYBOARD ACCESSIBILITY
+----------------------------------------------------- */
+
+#appLayout #page-content
+.email-history-page button.email-delete-btn:focus-visible {
+
+    outline: 2px solid #ef4444;
+    outline-offset: 3px;
+
+}
+
+
+/* -----------------------------------------------------
+   29.8 REDUCED MOTION
+----------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #appLayout #page-content
+    .email-history-page button.email-delete-btn {
+
+        transition: none;
+        transform: none;
+
+    }
+
+}
+
+
+/* =====================================================
+   END OF EMAIL HISTORY DELETE ACTION
+===================================================== */
+/* =====================================================
+   END OF EMAIL_HISTORY.CSS
+
+   DATUS INTERNATIONAL SCHOOL
+   IB PYP REPORT DELIVERY SYSTEM
+===================================================== */

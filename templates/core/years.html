@@ -1,1 +1,649 @@
-{% extends "base.html" %}{% block content %}<div class="page-head"><div><h1>Academic years</h1><p class="muted">Historical records remain attached to their original academic year.</p></div><a class="button" href="{% url 'year_create' %}">＋ Add academic year</a></div><div class="table-wrap"><table><thead><tr><th>Academic year</th><th>Start</th><th>End</th><th>Status</th></tr></thead><tbody>{% for y in years %}<tr><td><b>{{ y.name }}</b></td><td>{{ y.start_date|default:"—" }}</td><td>{{ y.end_date|default:"—" }}</td><td>{% if y.current %}<span class="status verified">Current</span>{% elif y.archived %}<span class="status">Archived</span>{% else %}<span class="status review">Historical</span>{% endif %}</td></tr>{% empty %}<tr><td colspan="4">No academic years created.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}
+
+{% extends "base.html" %}
+{% load static %}
+
+
+<!-- =====================================================
+     DATUS INTERNATIONAL SCHOOL
+     IB PYP REPORT DELIVERY SYSTEM
+
+     DESCRIPTION: Academic years management dashboard
+====================================================== -->
+
+
+<!-- =====================================================
+     01. PAGE TITLE
+====================================================== -->
+
+{% block title %}
+Academic Years | Datus IB PYP Report System
+{% endblock %}
+
+
+<!-- =====================================================
+     02. PAGE STYLESHEET
+====================================================== -->
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/academic_years.css' %}?v=1">
+
+{% endblock %}
+
+
+<!-- =====================================================
+     03. MAIN PAGE CONTENT
+====================================================== -->
+
+{% block content %}
+
+<div class="academic-years-page">
+
+
+    <!-- =================================================
+         04. BREADCRUMB NAVIGATION
+    ================================================== -->
+
+    <nav class="ay-breadcrumb" aria-label="Breadcrumb">
+
+        <a href="{% url 'dashboard' %}">
+
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+
+        </a>
+
+        <i class="fa-solid fa-chevron-right ay-separator"></i>
+
+        <span aria-current="page">
+
+            Academic Years
+
+        </span>
+
+    </nav>
+
+
+    <!-- =================================================
+         05. PAGE HEADING
+    ================================================== -->
+
+    <div class="ay-page-heading">
+
+        <div>
+
+            <h1>Academic Years</h1>
+
+            <p>
+                Manage academic sessions and preserve
+                historical school records.
+            </p>
+
+        </div>
+
+        <a href="{% url 'year_create' %}"
+           class="ay-btn ay-btn-primary">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add Academic Year
+
+        </a>
+
+    </div>
+
+
+    <!-- =================================================
+         06. ACADEMIC MANAGEMENT BANNER
+    ================================================== -->
+
+    <section class="ay-banner">
+
+        <div class="ay-banner-content">
+
+            <div class="ay-banner-label">
+
+                <i class="fa-solid fa-school"></i>
+
+                DATUS INTERNATIONAL SCHOOL
+
+            </div>
+
+            <h2>Academic Year Management</h2>
+
+            <p>
+                Organise academic sessions, manage school
+                records and maintain continuity across
+                academic years.
+            </p>
+
+        </div>
+
+        <div class="ay-banner-decoration"
+             aria-hidden="true">
+
+            <div class="ay-banner-circle"></div>
+
+            <div class="ay-banner-circle second"></div>
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         07. ACADEMIC YEAR STATISTICS
+    ================================================== -->
+
+    <section class="ay-stats">
+
+
+        <!-- 07.1 TOTAL ACADEMIC YEARS -->
+
+        <article class="ay-stat-card">
+
+            <div class="ay-stat-top">
+
+                <div class="ay-stat-icon blue">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                </div>
+
+                <span class="ay-stat-tag">
+
+                    Academic Sessions
+
+                </span>
+
+            </div>
+
+            <div class="ay-stat-content">
+
+                <span>Total Academic Years</span>
+
+                <h2>{{ years|length }}</h2>
+
+                <p>Registered academic sessions</p>
+
+            </div>
+
+        </article>
+
+
+        <!-- 07.2 CURRENT ACADEMIC YEAR -->
+
+        <article class="ay-stat-card">
+
+            <div class="ay-stat-top">
+
+                <div class="ay-stat-icon green">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                </div>
+
+                <span class="ay-stat-tag">
+
+                    Current Session
+
+                </span>
+
+            </div>
+
+            <div class="ay-stat-content">
+
+                <span>Current Academic Year</span>
+
+                <h2>
+
+                    {{ current_year.name|default:"Not Set" }}
+
+                </h2>
+
+                <p class="ay-current-description">
+
+                    {% if current_year %}
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    Active academic session
+
+                    {% else %}
+
+                    No current academic year selected
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- =================================================
+         08. ACADEMIC YEAR RECORDS CARD
+    ================================================== -->
+
+    <section class="ay-records-card">
+
+
+        <!-- 08.1 CARD HEADER -->
+
+        <div class="ay-card-header">
+
+            <div class="ay-card-heading">
+
+                <div class="ay-card-icon">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Academic Year Records</h2>
+
+                    <p>
+
+                        Manage registered academic sessions.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="ay-record-count">
+
+                <i class="fa-solid fa-list"></i>
+
+                {{ years|length }}
+                Record{{ years|length|pluralize }}
+
+            </div>
+
+        </div>
+
+
+        <!-- =============================================
+             09. ACADEMIC YEARS TABLE
+        ============================================== -->
+
+        <div class="ay-table-wrap">
+
+            <table class="ay-table">
+
+
+                <!-- 09.1 TABLE HEADINGS -->
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">
+
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                            Academic Year
+
+                        </th>
+
+                        <th scope="col">
+
+                            <i class="fa-regular fa-calendar"></i>
+
+                            Start Date
+
+                        </th>
+
+                        <th scope="col">
+
+                            <i class="fa-regular fa-calendar-check"></i>
+
+                            End Date
+
+                        </th>
+
+                        <th scope="col">
+
+                            Status
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <!-- 09.2 TABLE RECORDS -->
+
+                <tbody>
+
+                    {% for y in years %}
+
+                    <tr>
+
+
+                        <!-- ACADEMIC YEAR NAME -->
+
+                        <td>
+
+                            <div class="ay-year-cell">
+
+                                <div class="ay-year-icon">
+
+                                    <i class="fa-solid fa-graduation-cap"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>{{ y.name }}</strong>
+
+                                    <span>Academic Session</span>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- START DATE -->
+
+                        <td>
+
+                            <div class="ay-date-cell">
+
+                                <i class="fa-regular fa-calendar"></i>
+
+                                {{ y.start_date|date:"d M Y"|default:"—" }}
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- END DATE -->
+
+                        <td>
+
+                            <div class="ay-date-cell">
+
+                                <i class="fa-regular fa-calendar-check"></i>
+
+                                {{ y.end_date|date:"d M Y"|default:"—" }}
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- ACADEMIC YEAR STATUS -->
+
+                        <td>
+
+                            {% if y.current %}
+
+                            <span class="ay-status current">
+
+                                <span class="ay-status-dot"></span>
+
+                                Current
+
+                            </span>
+
+                            {% elif y.archived %}
+
+                            <span class="ay-status archived">
+
+                                <i class="fa-solid fa-box-archive"></i>
+
+                                Archived
+
+                            </span>
+
+                            {% else %}
+
+                            <span class="ay-status historical">
+
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                                Historical
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- =================================
+                         10. EMPTY STATE
+                    ================================== -->
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="4">
+
+                            <div class="ay-empty-state">
+
+                                <div class="ay-empty-icon">
+
+                                    <i class="fa-regular fa-calendar"></i>
+
+                                </div>
+
+                                <h3>No Academic Years Created</h3>
+
+                                <p>
+                                    Create an academic year to begin
+                                    managing student enrolments and
+                                    assessment reports.
+                                </p>
+
+                                <a href="{% url 'year_create' %}"
+                                   class="ay-btn ay-btn-primary">
+
+                                    <i class="fa-solid fa-plus"></i>
+
+                                    Add Academic Year
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- 10.1 TABLE FOOTER -->
+
+        <div class="ay-table-footer">
+
+            <span>
+
+                Showing {{ years|length }}
+                academic year{{ years|length|pluralize }}
+
+            </span>
+
+            <span>
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                Academic Records
+
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         11. ACADEMIC YEAR STATUS GUIDE
+    ================================================== -->
+
+    <section class="ay-guide-card">
+
+        <div class="ay-card-header">
+
+            <div class="ay-card-heading">
+
+                <div class="ay-card-icon">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Academic Year Status Guide</h2>
+
+                    <p>
+                        Understanding academic session statuses.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="ay-guide-grid">
+
+
+            <!-- 11.1 CURRENT -->
+
+            <article class="ay-guide-item">
+
+                <div class="ay-guide-icon green">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Current</h3>
+
+                    <p>
+                        The academic year designated
+                        as the current school session.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 11.2 HISTORICAL -->
+
+            <article class="ay-guide-item">
+
+                <div class="ay-guide-icon amber">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Historical</h3>
+
+                    <p>
+                        An academic session that is neither
+                        current nor archived.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 11.3 ARCHIVED -->
+
+            <article class="ay-guide-item">
+
+                <div class="ay-guide-icon grey">
+
+                    <i class="fa-solid fa-box-archive"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Archived</h3>
+
+                    <p>
+                        An academic session marked as archived
+                        for record-keeping purposes.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         12. RECORD PRESERVATION NOTICE
+    ================================================== -->
+
+    <section class="ay-notice">
+
+        <div class="ay-notice-icon">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+        </div>
+
+        <div>
+
+            <h3>Academic Record Preservation</h3>
+
+            <p>
+                Historical student enrolments, assessment
+                reports and email distribution records remain
+                attached to their original academic year.
+                Preserve these records when transitioning
+                to a new academic session.
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+<!-- =====================================================
+     END OF ACADEMIC YEARS TEMPLATE
+====================================================== -->

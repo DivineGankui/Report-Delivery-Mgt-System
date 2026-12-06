@@ -1,2 +1,951 @@
-{% extends "base.html" %}{% block content %}<div class="page-head"><div><h1>Review class distribution</h1><p class="muted">{{ school_class }} · {{ year }}. Only verified reports with parent emails are included.</p></div></div><div class="stats"><article><span>✓</span><b>{{ ready|length }}</b><small>Students ready to send</small></article></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Parent recipients</th><th>Verified PDF</th></tr></thead><tbody>{% for e,r in ready %}<tr><td>{{ e.student.full_name }}</td><td>{{ e.parent_email }}{% if e.second_parent_email %}<br>{{ e.second_parent_email }}{% endif %}</td><td><a class="text-link" href="{{ r.pdf.url }}" target="_blank">Preview PDF</a></td></tr>{% empty %}<tr><td colspan="3">No verified reports are ready to send.</td></tr>{% endfor %}</tbody></table></div>
-<form method="post" class="form-card">{% csrf_token %}<input type="hidden" name="year" value="{{ year.pk }}"><label>Email subject</label><input name="subject" value="{{ subject }}" required><label>Email message</label><textarea name="message" rows="5" required>{{ message }}</textarea><label class="check"><input type="checkbox" name="confirm_send" value="yes" required> I have reviewed this class list and confirm that the correct reports will be sent to the listed parent/guardian email addresses.</label><p class="warning">Sending will send each student's individual PDF as an attachment in a separate email to each parent/guardian. This action cannot be recalled.</p><button class="button primary" {% if not ready %}disabled{% endif %}>Confirm and send {{ ready|length }} reports</button></form>{% endblock %}
+
+{% extends "base.html" %}
+{% load static %}
+
+
+<!-- =====================================================
+     DATUS INTERNATIONAL SCHOOL
+     IB PYP REPORT MANAGEMENT SYSTEM
+
+     FILE: send.html
+     DESCRIPTION: Class report distribution and confirmation
+====================================================== -->
+
+
+<!-- =====================================================
+     01. PAGE TITLE
+====================================================== -->
+
+{% block title %}
+Review Class Distribution | Datus
+{% endblock %}
+
+
+<!-- =====================================================
+     02. DEDICATED PAGE STYLESHEET
+====================================================== -->
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/send.css' %}?v=1">
+
+{% endblock %}
+
+
+<!-- =====================================================
+     03. MAIN PAGE CONTENT
+====================================================== -->
+
+{% block content %}
+
+<div class="distribution-page">
+
+
+    <!-- =================================================
+         04. BREADCRUMB NAVIGATION
+    ================================================== -->
+
+    <nav class="sd-breadcrumb"
+         aria-label="Breadcrumb">
+
+        <a href="{% url 'dashboard' %}?year={{ year.pk }}">
+
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+
+        </a>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <a href="{% url 'class_detail' school_class.pk %}?year={{ year.pk }}">
+
+            {{ school_class.name }}
+
+        </a>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <span aria-current="page">
+
+            Review &amp; Send Reports
+
+        </span>
+
+    </nav>
+
+
+    <!-- =================================================
+         05. DISTRIBUTION BANNER
+    ================================================== -->
+
+    <section class="sd-banner">
+
+        <div class="sd-banner-content">
+
+            <div class="sd-eyebrow">
+
+                <i class="fa-solid fa-envelopes-bulk"></i>
+
+                REPORT DISTRIBUTION CENTRE
+
+            </div>
+
+            <h1>Review Class Distribution</h1>
+
+            <div class="sd-banner-meta">
+
+                <span>
+
+                    <i class="fa-solid fa-chalkboard-user"></i>
+
+                    {{ school_class.name }}
+
+                </span>
+
+                <span>
+
+                    <i class="fa-regular fa-calendar-days"></i>
+
+                    {{ year }}
+
+                </span>
+
+            </div>
+
+            <p>
+
+                Review verified assessment reports and confirm
+                parent or guardian email addresses before
+                distributing student reports.
+
+            </p>
+
+        </div>
+
+        <div class="sd-banner-decoration"
+             aria-hidden="true">
+
+            <i class="fa-solid fa-paper-plane"></i>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         06. DISTRIBUTION STATISTICS
+    ================================================== -->
+
+    <section class="sd-stats">
+
+
+        <!-- 06.1 STUDENTS READY -->
+
+        <article class="sd-stat-card">
+
+            <div class="sd-stat-icon blue">
+
+                <i class="fa-solid fa-user-graduate"></i>
+
+            </div>
+
+            <div class="sd-stat-content">
+
+                <span>Students Ready</span>
+
+                <h2>{{ ready|length }}</h2>
+
+                <p>Eligible for distribution</p>
+
+            </div>
+
+        </article>
+
+
+        <!-- 06.2 VERIFIED PDF REPORTS -->
+
+        <article class="sd-stat-card">
+
+            <div class="sd-stat-icon green">
+
+                <i class="fa-solid fa-file-circle-check"></i>
+
+            </div>
+
+            <div class="sd-stat-content">
+
+                <span>Verified PDF Reports</span>
+
+                <h2>{{ ready|length }}</h2>
+
+                <p>Reports selected for sending</p>
+
+            </div>
+
+        </article>
+
+
+        <!-- 06.3 DISTRIBUTION STATUS -->
+
+        <article class="sd-stat-card">
+
+            <div class="sd-stat-icon purple">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+            </div>
+
+            <div class="sd-stat-content">
+
+                <span>Distribution Status</span>
+
+                {% if ready %}
+
+                    <h2 class="sd-status-text ready">
+
+                        Ready
+
+                    </h2>
+
+                    <p>Awaiting your confirmation</p>
+
+                {% else %}
+
+                    <h2 class="sd-status-text waiting">
+
+                        Not Ready
+
+                    </h2>
+
+                    <p>No eligible reports available</p>
+
+                {% endif %}
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- =================================================
+         07. DISTRIBUTION REVIEW TABLE
+    ================================================== -->
+
+    <section class="sd-panel">
+
+
+        <!-- 07.1 PANEL HEADING -->
+
+        <div class="sd-panel-heading">
+
+            <div class="sd-heading-group">
+
+                <div class="sd-heading-icon">
+
+                    <i class="fa-solid fa-list-check"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Distribution Review</h2>
+
+                    <p>
+
+                        Review the students, recipients and
+                        verified PDF reports.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <span class="sd-count">
+
+                {{ ready|length }}
+
+                Student{{ ready|length|pluralize }}
+
+            </span>
+
+        </div>
+
+
+        <!-- 07.2 STUDENT DISTRIBUTION TABLE -->
+
+        <div class="sd-table-wrap">
+
+            <table class="sd-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>Student Name</th>
+
+                        <th>Parent / Guardian Recipients</th>
+
+                        <th>Report Status</th>
+
+                        <th>Verified PDF</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for e,r in ready %}
+
+                        <tr>
+
+
+                            <!-- ROW NUMBER -->
+
+                            <td class="sd-row-number">
+
+                                {{ forloop.counter }}
+
+                            </td>
+
+
+                            <!-- STUDENT NAME -->
+
+                            <td>
+
+                                <div class="sd-student">
+
+                                    <div class="sd-avatar">
+
+                                        <i class="fa-solid fa-user-graduate"></i>
+
+                                    </div>
+
+                                    <strong>
+
+                                        {{ e.student.full_name }}
+
+                                    </strong>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- PARENT RECIPIENTS -->
+
+                            <td>
+
+                                <div class="sd-recipients">
+
+                                    {% if e.parent_email %}
+
+                                        <span>
+
+                                            <i class="fa-regular fa-envelope"></i>
+
+                                            {{ e.parent_email }}
+
+                                        </span>
+
+                                    {% endif %}
+
+                                    {% if e.second_parent_email %}
+
+                                        <span>
+
+                                            <i class="fa-regular fa-envelope"></i>
+
+                                            {{ e.second_parent_email }}
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- REPORT STATUS -->
+
+                            <td>
+
+                                <span class="sd-verified">
+
+                                    <i class="fa-solid fa-circle-check"></i>
+
+                                    Verified
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- PDF PREVIEW -->
+
+                            <td>
+
+                                <a href="{{ r.pdf.url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="sd-pdf-link">
+
+                                    <i class="fa-solid fa-file-pdf"></i>
+
+                                    Preview PDF
+
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+
+                        <!-- 07.3 EMPTY STATE -->
+
+                        <tr>
+
+                            <td colspan="5">
+
+                                <div class="sd-empty">
+
+                                    <div class="sd-empty-icon">
+
+                                        <i class="fa-solid fa-file-circle-exclamation"></i>
+
+                                    </div>
+
+                                    <h3>No reports ready to send</h3>
+
+                                    <p>
+
+                                        There are currently no verified
+                                        reports with parent email addresses
+                                        available for this class.
+
+                                    </p>
+
+                                    <div class="sd-empty-actions">
+
+                                        <a href="{% url 'upload_reports' %}"
+                                           class="sd-btn sd-btn-primary">
+
+                                            <i class="fa-solid fa-file-arrow-up"></i>
+
+                                            Upload Reports
+
+                                        </a>
+
+                                        <a href="{% url 'reports' %}"
+                                           class="sd-btn sd-btn-secondary">
+
+                                            <i class="fa-solid fa-clipboard-check"></i>
+
+                                            Verify Reports
+
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         08. DISTRIBUTION FORM
+    ================================================== -->
+
+    <form method="POST"
+          class="sd-form"
+          id="distributionForm">
+
+        {% csrf_token %}
+
+        <input type="hidden"
+               name="year"
+               value="{{ year.pk }}">
+
+
+        <!-- =============================================
+             09. EMAIL COMPOSITION
+        ============================================== -->
+
+        <section class="sd-panel">
+
+            <div class="sd-panel-heading">
+
+                <div class="sd-heading-group">
+
+                    <div class="sd-heading-icon">
+
+                        <i class="fa-solid fa-envelope-open-text"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2>Email Composition</h2>
+
+                        <p>
+
+                            Customise the email that parents
+                            and guardians will receive.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="sd-form-body">
+
+
+                <!-- 09.1 EMAIL SUBJECT -->
+
+                <div class="sd-field">
+
+                    <label for="emailSubject">
+
+                        Email Subject
+
+                        <span class="sd-required">*</span>
+
+                    </label>
+
+                    <div class="sd-input-wrap">
+
+                        <i class="fa-solid fa-heading"></i>
+
+                        <input type="text"
+                               name="subject"
+                               id="emailSubject"
+                               value="{{ subject }}"
+                               maxlength="200"
+                               placeholder="Enter email subject"
+                               required>
+
+                    </div>
+
+                    <small>
+
+                        The subject will appear in each
+                        recipient's email inbox.
+
+                    </small>
+
+                </div>
+
+
+                <!-- 09.2 EMAIL MESSAGE -->
+
+                <div class="sd-field">
+
+                    <label for="emailMessage">
+
+                        Email Message
+
+                        <span class="sd-required">*</span>
+
+                    </label>
+
+                    <textarea name="message"
+                              id="emailMessage"
+                              rows="5"
+                              placeholder="Enter your email message"
+                              required>{{ message }}</textarea>
+
+                    <small>
+
+                        This message will accompany each
+                        student's individual PDF report.
+
+                    </small>
+
+                </div>
+
+
+                <!-- 09.3 AUTOMATIC ATTACHMENT NOTICE -->
+
+                <div class="sd-attachment-note">
+
+                    <div class="sd-attachment-icon">
+
+                        <i class="fa-solid fa-paperclip"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>Automatic PDF Attachments</strong>
+
+                        <p>
+
+                            Each student's verified assessment
+                            report will be attached automatically
+                            to their respective email.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             10. DISTRIBUTION CONFIRMATION
+        ============================================== -->
+
+        <section class="sd-panel">
+
+            <div class="sd-panel-heading">
+
+                <div class="sd-heading-group">
+
+                    <div class="sd-heading-icon">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2>Distribution Confirmation</h2>
+
+                        <p>
+
+                            Confirm the accuracy of the
+                            distribution before sending.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="sd-form-body">
+
+
+                <!-- 10.1 CONFIRMATION CHECKBOX -->
+
+                <label class="sd-confirmation"
+                       for="confirmSend">
+
+                    <input type="checkbox"
+                           name="confirm_send"
+                           id="confirmSend"
+                           value="yes"
+                           required
+                           {% if not ready %}disabled{% endif %}>
+
+                    <span>
+
+                        <strong>
+
+                            I confirm that I have reviewed
+                            the class distribution list.
+
+                        </strong>
+
+                        <small>
+
+                            I have verified that the correct
+                            student reports will be sent to
+                            the listed parent or guardian
+                            email addresses.
+
+                        </small>
+
+                    </span>
+
+                </label>
+
+
+                <!-- 10.2 DISTRIBUTION WARNING -->
+
+                <div class="sd-warning">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    <div>
+
+                        <strong>
+
+                            Important Distribution Notice
+
+                        </strong>
+
+                        <p>
+
+                            Each student's individual PDF will
+                            be sent as a separate email attachment
+                            to their respective parent or guardian.
+
+                            Once sent, emails cannot be recalled
+                            through this system.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 10.3 NO REPORTS AVAILABLE -->
+
+                {% if not ready %}
+
+                    <div class="sd-information">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        <span>
+
+                            Distribution is currently unavailable.
+                            Upload and verify reports before
+                            attempting to send emails.
+
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- =========================================
+                 11. FORM ACTIONS
+            ========================================== -->
+
+            <div class="sd-form-footer">
+
+                <a href="{% url 'class_detail' school_class.pk %}?year={{ year.pk }}"
+                   class="sd-btn sd-btn-secondary">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Back to Class
+
+                </a>
+
+                <button type="submit"
+                        class="sd-btn sd-btn-primary sd-send-button"
+                        id="sendButton"
+                        data-ready-count="{{ ready|length }}"
+                        {% if not ready %}disabled{% endif %}>
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    <span id="sendButtonText">
+
+                        Confirm &amp; Send
+                        {{ ready|length }}
+                        Report{{ ready|length|pluralize }}
+
+                    </span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </form>
+
+
+    <!-- =================================================
+         12. SECURITY FOOTNOTE
+    ================================================== -->
+
+    <div class="sd-security">
+
+        <i class="fa-solid fa-lock"></i>
+
+        <span>
+
+            Secure School Portal · Confidential student
+            assessment information
+
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     13. DISTRIBUTION FORM FUNCTIONALITY
+====================================================== -->
+
+<script>
+
+    (function () {
+
+        const form = document.getElementById(
+            "distributionForm"
+        );
+
+        const confirmation = document.getElementById(
+            "confirmSend"
+        );
+
+        const sendButton = document.getElementById(
+            "sendButton"
+        );
+
+        const sendButtonText = document.getElementById(
+            "sendButtonText"
+        );
+
+        if (!form || !confirmation || !sendButton) {
+
+            return;
+
+        }
+
+
+        // 13.1 DISTRIBUTION AVAILABILITY
+
+        const readyCount = Number(
+            sendButton.dataset.readyCount || 0
+        );
+
+        let submitting = false;
+
+
+        // 13.2 UPDATE SEND BUTTON
+
+        function updateSendButton() {
+
+            sendButton.disabled =
+
+                readyCount === 0 ||
+
+                !confirmation.checked ||
+
+                submitting;
+
+        }
+
+        confirmation.addEventListener(
+            "change",
+            updateSendButton
+        );
+
+        updateSendButton();
+
+
+        // 13.3 PREVENT ACCIDENTAL DOUBLE SUBMISSIONS
+
+        form.addEventListener("submit", function (event) {
+
+            if (
+
+                submitting ||
+
+                readyCount === 0 ||
+
+                !confirmation.checked
+
+            ) {
+
+                event.preventDefault();
+
+                return;
+
+            }
+
+            submitting = true;
+
+            sendButton.disabled = true;
+
+            if (sendButtonText) {
+
+                sendButtonText.textContent =
+                    "Sending Reports...";
+
+            }
+
+            const icon = sendButton.querySelector("i");
+
+            if (icon) {
+
+                icon.className =
+                    "fa-solid fa-spinner fa-spin";
+
+            }
+
+        });
+
+
+        // 13.4 RESTORE BUTTON AFTER BROWSER BACK NAVIGATION
+
+        window.addEventListener("pageshow", function (event) {
+
+            if (event.persisted) {
+
+                submitting = false;
+
+                if (sendButtonText) {
+
+                    sendButtonText.textContent =
+                        "Confirm & Send " +
+                        readyCount +
+                        (readyCount === 1
+                            ? " Report"
+                            : " Reports");
+
+                }
+
+                const icon = sendButton.querySelector("i");
+
+                if (icon) {
+
+                    icon.className =
+                        "fa-solid fa-paper-plane";
+
+                }
+
+                updateSendButton();
+
+            }
+
+        });
+
+    })();
+
+</script>
+
+{% endblock %}

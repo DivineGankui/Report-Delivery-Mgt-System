@@ -1,0 +1,285 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+<!-- =====================================================
+     01. PAGE TITLE
+====================================================== -->
+
+{% block title %}
+Add Academic Year | Datus IB PYP Report System
+{% endblock %}
+
+
+<!-- =====================================================
+     02. PAGE STYLESHEET
+====================================================== -->
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/add_academic_year.css' %}?v=1">
+
+{% endblock %}
+
+
+<!-- =====================================================
+     03. MAIN PAGE CONTENT
+====================================================== -->
+
+{% block content %}
+
+<div class="add-year-page">
+
+    <!-- 04. BREADCRUMB NAVIGATION -->
+
+    <nav class="ayf-breadcrumb">
+
+        <a href="{% url 'dashboard' %}">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </a>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <a href="{% url 'years' %}">
+            Academic Years
+        </a>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <span>Add Academic Year</span>
+
+    </nav>
+
+
+    <!-- 05. PAGE HEADING -->
+
+    <div class="ayf-heading">
+
+        <h1>Add Academic Year</h1>
+
+        <p>
+            Create a new academic session for student
+            enrolments and assessment reports.
+        </p>
+
+    </div>
+
+
+    <!-- 06. ACADEMIC YEAR BANNER -->
+
+    <section class="ayf-banner">
+
+        <div class="ayf-banner-content">
+
+            <span class="ayf-banner-label">
+                <i class="fa-solid fa-school"></i>
+                DATUS INTERNATIONAL SCHOOL
+            </span>
+
+            <h2>Create Academic Session</h2>
+
+            <p>
+                Define a new academic year and its
+                official session dates.
+            </p>
+
+        </div>
+
+        <i class="fa-solid fa-calendar-days ayf-banner-icon"
+           aria-hidden="true"></i>
+
+    </section>
+
+
+    <!-- 07. ACADEMIC YEAR FORM CARD -->
+
+    <section class="ayf-card">
+
+        <div class="ayf-card-header">
+
+            <div class="ayf-card-icon">
+                <i class="fa-solid fa-calendar-plus"></i>
+            </div>
+
+            <div>
+
+                <h2>Academic Year Information</h2>
+
+                <p>Enter the details of the new academic session.</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 08. REGISTRATION FORM -->
+
+        <form method="post" class="ayf-form">
+
+            {% csrf_token %}
+
+            <div class="ayf-form-body">
+
+                {% if form.non_field_errors %}
+
+                <div class="ayf-errors">
+                    {{ form.non_field_errors }}
+                </div>
+
+                {% endif %}
+
+
+                <!-- 08.1 ACADEMIC YEAR NAME -->
+
+                <div class="ayf-field">
+
+                    <label for="{{ form.name.id_for_label }}">
+
+                        Academic Year Name
+
+                        {% if form.name.field.required %}
+                        <span class="ayf-required">*</span>
+                        {% endif %}
+
+                    </label>
+
+                    <div class="ayf-input-wrap">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                        {{ form.name }}
+
+                    </div>
+
+                    <small>
+                        Enter the academic year, e.g. 2027/2028.
+                    </small>
+
+                    {{ form.name.errors }}
+
+                </div>
+
+
+                <!-- 08.2 ACADEMIC SESSION DATES -->
+
+                <div class="ayf-date-grid">
+
+                    <div class="ayf-field">
+
+                        <label for="{{ form.start_date.id_for_label }}">
+                            Start Date
+                            {% if form.start_date.field.required %}
+                            <span class="ayf-required">*</span>
+                            {% endif %}
+                        </label>
+
+                        {{ form.start_date }}
+
+                        <small>
+                            Beginning of the academic session.
+                        </small>
+
+                        {{ form.start_date.errors }}
+
+                    </div>
+
+
+                    <div class="ayf-field">
+
+                        <label for="{{ form.end_date.id_for_label }}">
+                            End Date
+                            {% if form.end_date.field.required %}
+                            <span class="ayf-required">*</span>
+                            {% endif %}
+                        </label>
+
+                        {{ form.end_date }}
+
+                        <small>
+                            End of the academic session.
+                        </small>
+
+                        {{ form.end_date.errors }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- 09. FORM ACTIONS -->
+
+            <div class="ayf-form-footer">
+
+                <div class="ayf-secure">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Secure Academic Records
+
+                </div>
+
+                <div class="ayf-actions">
+
+                    <a href="{% url 'years' %}"
+                       class="ayf-btn ayf-btn-secondary">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                        Cancel
+
+                    </a>
+
+                    <button type="submit"
+                            class="ayf-btn ayf-btn-primary">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        Save Academic Year
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- 10. RECORD PRESERVATION NOTICE -->
+
+    <section class="ayf-notice">
+
+        <div class="ayf-notice-icon">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+        </div>
+
+        <div>
+
+            <h3>Academic Record Preservation</h3>
+
+            <p>
+                Historical student enrolments, assessment
+                reports and email distribution records remain
+                attached to their original academic year.
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+<!-- =====================================================
+     END OF ADD ACADEMIC YEAR TEMPLATE
+====================================================== -->
+

@@ -1,1 +1,978 @@
-{% extends "base.html" %}{% block content %}<div class="page-head"><div><h1>Upload PDF reports</h1><p class="muted">Upload individual student assessment PDFs and match them to class records.</p></div></div><div class="form-card"><div class="hint">The system checks PDF filenames and extractable PDF text against student names. Matching is a suggestion only: review every report and mark it Verified before sending.</div><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button class="button primary">Process PDF files</button></form></div>{% if summary %}<div class="table-wrap"><table><thead><tr><th>File</th><th>Processing result</th></tr></thead><tbody>{% for name,result in summary %}<tr><td>{{ name }}</td><td>{{ result }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}{% endblock %}
+
+{% extends "base.html" %}
+{% load static %}
+
+
+<!-- =====================================================
+     DATUS INTERNATIONAL SCHOOL
+     IB PYP REPORT DELIVERY SYSTEM
+
+     FILE: upload.html
+     DESCRIPTION: Academic PDF report upload
+====================================================== -->
+
+
+<!-- =====================================================
+     01. PAGE TITLE
+====================================================== -->
+
+{% block title %}
+Upload PDF Reports | Datus IB PYP Report System
+{% endblock %}
+
+
+<!-- =====================================================
+     02. PAGE STYLESHEET
+====================================================== -->
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/upload_reports.css' %}?v=1">
+
+{% endblock %}
+
+
+<!-- =====================================================
+     03. MAIN PAGE CONTENT
+====================================================== -->
+
+{% block content %}
+
+<div class="upload-page">
+
+
+    <!-- =================================================
+         04. BREADCRUMB NAVIGATION
+    ================================================== -->
+
+    <nav class="upload-breadcrumb"
+         aria-label="Breadcrumb">
+
+        <a href="{% url 'dashboard' %}">
+
+            <i class="fa-solid fa-house"
+               aria-hidden="true"></i>
+
+            Dashboard
+
+        </a>
+
+        <i class="fa-solid fa-chevron-right breadcrumb-separator"
+           aria-hidden="true"></i>
+
+        <span aria-current="page">
+            Upload Reports
+        </span>
+
+    </nav>
+
+
+    <!-- =================================================
+         05. PAGE HEADING
+    ================================================== -->
+
+    <div class="upload-page-heading">
+
+        <div>
+
+            <h1>Upload PDF Reports</h1>
+
+            <p>
+                Upload individual student assessment reports
+                and match them to class records.
+            </p>
+
+        </div>
+
+        <div class="upload-heading-icon">
+
+            <i class="fa-solid fa-file-pdf"
+               aria-hidden="true"></i>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         06. ACADEMIC REPORT BANNER
+    ================================================== -->
+
+    <section class="upload-banner">
+
+        <div class="upload-banner-content">
+
+            <div class="upload-banner-label">
+
+                <i class="fa-solid fa-school"
+                   aria-hidden="true"></i>
+
+                DATUS INTERNATIONAL SCHOOL
+
+            </div>
+
+            <h2>Academic Report Processing</h2>
+
+            <p>
+                Upload IB PYP student assessment reports
+                and automatically suggest matches to
+                registered student records.
+            </p>
+
+        </div>
+
+        <div class="upload-banner-decoration"
+             aria-hidden="true">
+
+            <div class="upload-banner-circle"></div>
+
+            <div class="upload-banner-circle second"></div>
+
+            <i class="fa-solid fa-file-pdf"></i>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         07. REPORT PROCESSING WORKFLOW
+    ================================================== -->
+
+    <div class="upload-workflow">
+
+        <div class="upload-workflow-step">
+
+            <div class="upload-step-number">1</div>
+
+            <div>
+
+                <strong>Upload Reports</strong>
+
+                <span>Select individual PDF files</span>
+
+            </div>
+
+        </div>
+
+        <i class="fa-solid fa-chevron-right workflow-arrow"
+           aria-hidden="true"></i>
+
+        <div class="upload-workflow-step">
+
+            <div class="upload-step-number">2</div>
+
+            <div>
+
+                <strong>Match Students</strong>
+
+                <span>Identify possible student matches</span>
+
+            </div>
+
+        </div>
+
+        <i class="fa-solid fa-chevron-right workflow-arrow"
+           aria-hidden="true"></i>
+
+        <div class="upload-workflow-step">
+
+            <div class="upload-step-number">3</div>
+
+            <div>
+
+                <strong>Verify Reports</strong>
+
+                <span>Review before email delivery</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         08. REPORT UPLOAD FORM
+    ================================================== -->
+
+    <form method="post"
+          enctype="multipart/form-data"
+          class="upload-form"
+          id="reportUploadForm">
+
+        {% csrf_token %}
+
+
+        <!-- 08.1 GENERAL FORM ERRORS -->
+
+        {% if form.non_field_errors %}
+
+            <div class="upload-form-alert"
+                 role="alert">
+
+                <i class="fa-solid fa-circle-exclamation"
+                   aria-hidden="true"></i>
+
+                <div>
+                    {{ form.non_field_errors }}
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- 08.2 HIDDEN FORM FIELDS -->
+
+        {% for hidden in form.hidden_fields %}
+
+            {{ hidden }}
+
+            {% if hidden.errors %}
+
+                <div class="upload-field-error"
+                     role="alert">
+
+                    {{ hidden.errors }}
+
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+        <!-- =============================================
+             09. ACADEMIC INFORMATION CARD
+        ============================================== -->
+
+        <section class="upload-card">
+
+            <div class="upload-card-header">
+
+                <div class="upload-card-icon">
+
+                    <i class="fa-solid fa-graduation-cap"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Academic Information</h2>
+
+                    <p>
+                        Select the academic year and
+                        school class for these reports.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="upload-card-body">
+
+                <div class="upload-fields-grid">
+
+
+                    <!-- 09.1 ACADEMIC YEAR -->
+
+                    <div class="upload-form-group">
+
+                        <label for="{{ form.academic_year.id_for_label }}">
+
+                            Academic Year
+
+                            {% if form.academic_year.field.required %}
+
+                                <span class="upload-required">*</span>
+
+                            {% endif %}
+
+                        </label>
+
+                        <div class="upload-input-wrapper {% if form.academic_year.errors %}has-error{% endif %}">
+
+                            <i class="fa-solid fa-calendar-days field-icon"
+                               aria-hidden="true"></i>
+
+                            {{ form.academic_year }}
+
+                            <i class="fa-solid fa-chevron-down select-arrow"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        {% if form.academic_year.errors %}
+
+                            <div class="upload-field-error"
+                                 role="alert">
+
+                                {{ form.academic_year.errors }}
+
+                            </div>
+
+                        {% endif %}
+
+                        <p class="upload-field-help">
+                            Select the corresponding academic year.
+                        </p>
+
+                    </div>
+
+
+                    <!-- 09.2 SCHOOL CLASS -->
+
+                    <div class="upload-form-group">
+
+                        <label for="{{ form.school_class.id_for_label }}">
+
+                            School Class
+
+                            {% if form.school_class.field.required %}
+
+                                <span class="upload-required">*</span>
+
+                            {% endif %}
+
+                        </label>
+
+                        <div class="upload-input-wrapper {% if form.school_class.errors %}has-error{% endif %}">
+
+                            <i class="fa-solid fa-chalkboard-user field-icon"
+                               aria-hidden="true"></i>
+
+                            {{ form.school_class }}
+
+                            <i class="fa-solid fa-chevron-down select-arrow"
+                               aria-hidden="true"></i>
+
+                        </div>
+
+                        {% if form.school_class.errors %}
+
+                            <div class="upload-field-error"
+                                 role="alert">
+
+                                {{ form.school_class.errors }}
+
+                            </div>
+
+                        {% endif %}
+
+                        <p class="upload-field-help">
+                            Select the class receiving these reports.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             10. PDF FILE UPLOAD CARD
+        ============================================== -->
+
+        <section class="upload-card">
+
+            <div class="upload-card-header">
+
+                <div class="upload-card-icon red-icon">
+
+                    <i class="fa-solid fa-file-pdf"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Upload Student Reports</h2>
+
+                    <p>
+                        Select one or multiple individual
+                        student assessment PDFs.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="upload-card-body">
+
+
+                <!-- 10.1 DRAG AND DROP AREA -->
+
+                <div class="upload-dropzone"
+                     id="pdfDropzone">
+
+                    <div class="upload-cloud-icon">
+
+                        <i class="fa-solid fa-cloud-arrow-up"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <h3>Drag and drop PDF reports here</h3>
+
+                    <p>
+                        Or browse your computer to
+                        select student reports.
+                    </p>
+
+                    <div class="upload-file-format">
+
+                        <i class="fa-solid fa-file-pdf"
+                           aria-hidden="true"></i>
+
+                        PDF files only
+
+                        <span class="format-dot"></span>
+
+                        Multiple files supported
+
+                    </div>
+
+                    <div class="upload-native-input">
+
+                        {{ form.pdfs }}
+
+                    </div>
+
+                    <label for="{{ form.pdfs.id_for_label }}"
+                           class="upload-btn upload-btn-browse">
+
+                        <i class="fa-solid fa-folder-open"
+                           aria-hidden="true"></i>
+
+                        Browse PDF Files
+
+                    </label>
+
+                </div>
+
+
+                <!-- 10.2 DJANGO FILE VALIDATION ERRORS -->
+
+                {% if form.pdfs.errors %}
+
+                    <div class="upload-field-error"
+                         role="alert">
+
+                        {{ form.pdfs.errors }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- 10.3 FILE HELP TEXT -->
+
+                {% if form.pdfs.help_text %}
+
+                    <p class="upload-field-help upload-pdf-help">
+
+                        {{ form.pdfs.help_text }}
+
+                    </p>
+
+                {% endif %}
+
+
+                <!-- 10.4 JAVASCRIPT FILE VALIDATION -->
+
+                <div class="upload-file-error"
+                     id="pdfFileError"
+                     role="alert"
+                     hidden>
+
+                </div>
+
+
+                <!-- 10.5 EMPTY FILE STATE -->
+
+                <div class="upload-empty-files"
+                     id="emptyPdfFiles">
+
+                    <i class="fa-solid fa-folder-open"
+                       aria-hidden="true"></i>
+
+                    No PDF reports selected.
+
+                </div>
+
+
+                <!-- 10.6 SELECTED PDF FILES -->
+
+                <section class="upload-selected-files"
+                         id="selectedPdfFiles"
+                         hidden>
+
+                    <div class="upload-selected-header">
+
+                        <div>
+
+                            <h3>Selected PDF Reports</h3>
+
+                            <p id="pdfFileSummary"
+                               aria-live="polite">
+
+                                0 files selected
+
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                class="upload-btn upload-btn-clear"
+                                id="clearPdfFiles">
+
+                            <i class="fa-solid fa-trash-can"
+                               aria-hidden="true"></i>
+
+                            Clear All
+
+                        </button>
+
+                    </div>
+
+                    <div class="upload-file-list"
+                         id="pdfFileList">
+
+                        <!-- PDF file rows generated by JavaScript -->
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             11. REPORT VERIFICATION NOTICE
+        ============================================== -->
+
+        <section class="upload-verification-notice">
+
+            <div class="upload-verification-icon">
+
+                <i class="fa-solid fa-shield-halved"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <div class="upload-verification-content">
+
+                <h3>Important — Report Verification</h3>
+
+                <p>
+                    The system checks PDF filenames and
+                    extractable PDF text against student names.
+                    Automatic matching is a suggestion only.
+                </p>
+
+                <ul>
+
+                    <li>
+
+                        <i class="fa-solid fa-check"
+                           aria-hidden="true"></i>
+
+                        Confirm that each PDF belongs to
+                        the matched student.
+
+                    </li>
+
+                    <li>
+
+                        <i class="fa-solid fa-check"
+                           aria-hidden="true"></i>
+
+                        Review unmatched or incorrectly
+                        matched reports.
+
+                    </li>
+
+                    <li>
+
+                        <i class="fa-solid fa-check"
+                           aria-hidden="true"></i>
+
+                        Verify the student's parent or
+                        guardian email addresses.
+
+                    </li>
+
+                    <li>
+
+                        <i class="fa-solid fa-check"
+                           aria-hidden="true"></i>
+
+                        Mark every report as Verified
+                        before sending.
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             12. FORM ACTIONS
+        ============================================== -->
+
+        <div class="upload-form-footer">
+
+            <div class="upload-footer-information">
+
+                <i class="fa-solid fa-circle-info"
+                   aria-hidden="true"></i>
+
+                <div>
+
+                    <strong>Ready to process reports?</strong>
+
+                    <p>
+                        Select academic information
+                        and PDF files.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="upload-form-actions">
+
+                <a href="{% url 'dashboard' %}"
+                   class="upload-btn upload-btn-secondary">
+
+                    <i class="fa-solid fa-arrow-left"
+                       aria-hidden="true"></i>
+
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        class="upload-btn upload-btn-primary"
+                        id="processPdfButton">
+
+                    <i class="fa-solid fa-gears"
+                       aria-hidden="true"></i>
+
+                    <span id="processPdfButtonText">
+                        Process PDF Files
+                    </span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+
+    <!-- =================================================
+         13. REPORT PROCESSING RESULTS
+    ================================================== -->
+
+    {% if summary %}
+
+        <section class="upload-results"
+                 id="uploadResults">
+
+            <div class="upload-results-heading">
+
+                <div>
+
+                    <h2>Processing Results</h2>
+
+                    <p>
+                        Review the outcome of each
+                        submitted PDF report.
+                    </p>
+
+                </div>
+
+                <div class="upload-results-icon">
+
+                    <i class="fa-solid fa-chart-column"
+                       aria-hidden="true"></i>
+
+                </div>
+
+            </div>
+
+
+            <!-- 13.1 PROCESSING SUMMARY CARD -->
+
+            <div class="upload-summary-card">
+
+                <div class="upload-summary-icon">
+
+                    <i class="fa-solid fa-file-lines"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Reports Processed</span>
+
+                    <strong>{{ summary|length }}</strong>
+
+                    <p>
+                        Processing results returned by the system
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- 13.2 PROCESSING RESULTS TABLE -->
+
+            <section class="upload-card">
+
+                <div class="upload-card-header">
+
+                    <div class="upload-card-icon">
+
+                        <i class="fa-solid fa-list-check"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2>Report Processing Summary</h2>
+
+                        <p>
+                            Individual file processing outcomes.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="upload-card-body">
+
+                    <div class="upload-table-wrapper">
+
+                        <table class="upload-results-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">No.</th>
+
+                                    <th scope="col">PDF File</th>
+
+                                    <th scope="col">
+                                        Processing Result
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for name,result in summary %}
+
+                                    <tr>
+
+                                        <td>
+                                            {{ forloop.counter }}
+                                        </td>
+
+                                        <td>
+
+                                            <div class="upload-table-file">
+
+                                                <i class="fa-solid fa-file-pdf"
+                                                   aria-hidden="true"></i>
+
+                                                <span>{{ name }}</span>
+
+                                            </div>
+
+                                        </td>
+
+                                        <td>
+
+                                            <span class="upload-result-text">
+
+                                                {{ result }}
+
+                                            </span>
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 13.3 RESULT ACTIONS -->
+
+            <div class="upload-result-actions">
+
+                <a href="{% url 'dashboard' %}"
+                   class="upload-btn upload-btn-secondary">
+
+                    <i class="fa-solid fa-house"
+                       aria-hidden="true"></i>
+
+                    Dashboard
+
+                </a>
+
+                <a href="{% url 'upload_reports' %}"
+                   class="upload-btn upload-btn-secondary">
+
+                    <i class="fa-solid fa-cloud-arrow-up"
+                       aria-hidden="true"></i>
+
+                    Upload More Reports
+
+                </a>
+
+                <a href="{% url 'reports' %}"
+                   class="upload-btn upload-btn-primary">
+
+                    <i class="fa-solid fa-list-check"
+                       aria-hidden="true"></i>
+
+                    Review Reports
+
+                </a>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- =================================================
+         14. PDF UPLOAD GUIDELINES
+    ================================================== -->
+
+    <section class="upload-guidelines">
+
+        <div class="upload-guidelines-icon">
+
+            <i class="fa-solid fa-clipboard-check"
+               aria-hidden="true"></i>
+
+        </div>
+
+        <div class="upload-guidelines-content">
+
+            <h3>Report Upload Guidelines</h3>
+
+            <ul>
+
+                <li>
+
+                    <i class="fa-solid fa-check"
+                       aria-hidden="true"></i>
+
+                    Upload individual student PDF reports.
+
+                </li>
+
+                <li>
+
+                    <i class="fa-solid fa-check"
+                       aria-hidden="true"></i>
+
+                    Use clear filenames containing student names.
+
+                </li>
+
+                <li>
+
+                    <i class="fa-solid fa-check"
+                       aria-hidden="true"></i>
+
+                    Select the correct academic year and class.
+
+                </li>
+
+                <li>
+
+                    <i class="fa-solid fa-check"
+                       aria-hidden="true"></i>
+
+                    Ensure students are already enrolled.
+
+                </li>
+
+                <li>
+
+                    <i class="fa-solid fa-check"
+                       aria-hidden="true"></i>
+
+                    Review every suggested student match.
+
+                </li>
+
+                <li>
+
+                    <i class="fa-solid fa-check"
+                       aria-hidden="true"></i>
+
+                    Protect confidential student information.
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+<!-- =====================================================
+     15. PAGE JAVASCRIPT
+====================================================== -->
+
+{% block extra_js %}
+
+<script src="{% static 'js/upload_reports.js' %}?v=1"
+        defer></script>
+
+{% endblock %}
+
+
+<!-- =====================================================
+     END OF UPLOAD.HTML
+====================================================== -->

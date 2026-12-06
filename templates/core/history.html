@@ -1,1 +1,770 @@
-{% extends "base.html" %}{% block content %}<div class="page-head"><div><h1>Email distribution history</h1><p class="muted">Review previous class email runs and per-recipient delivery attempts.</p></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Class / Year</th><th>Initiated by</th><th>Status</th><th>Recipients sent</th><th>Failed</th></tr></thead><tbody>{% for b in batches %}<tr><td>{{ b.created_at|date:"d M Y H:i" }}</td><td>{{ b.school_class }} · {{ b.academic_year }}</td><td>{{ b.initiated_by }}</td><td>{{ b.get_status_display }}</td><td>{{ b.sent }}</td><td>{{ b.failed }}</td></tr>{% empty %}<tr><td colspan="6" class="empty">No email distributions recorded.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}
+
+{% extends "base.html" %}
+{% load static %}
+
+<!-- =====================================================
+     DATUS INTERNATIONAL SCHOOL
+     IB PYP REPORT DELIVERY SYSTEM
+
+     FILE: history.html
+     DESCRIPTION: Email distribution history dashboard
+====================================================== -->
+
+
+<!-- =====================================================
+     01. PAGE TITLE
+====================================================== -->
+
+{% block title %}
+Email History | Datus IB PYP Report System
+{% endblock %}
+
+
+<!-- =====================================================
+     02. PAGE STYLESHEET
+====================================================== -->
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/email_history.css' %}?v=3">
+
+{% endblock %}
+
+
+<!-- =====================================================
+     03. MAIN PAGE CONTENT
+====================================================== -->
+
+{% block content %}
+
+<div class="email-history-page">
+
+
+    <!-- =================================================
+         04. BREADCRUMB NAVIGATION
+    ================================================== -->
+
+    <nav class="email-breadcrumb" aria-label="Breadcrumb">
+
+        <a href="{% url 'dashboard' %}">
+
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+
+        </a>
+
+        <i class="fa-solid fa-chevron-right separator"></i>
+
+        <span aria-current="page">Email History</span>
+
+    </nav>
+
+
+    <!-- =================================================
+         05. PAGE HEADING
+    ================================================== -->
+
+    <div class="email-page-heading">
+
+        <div>
+
+            <h1>Email Distribution History</h1>
+
+            <p>
+                Monitor report distribution and review
+                previous email delivery attempts.
+            </p>
+
+        </div>
+
+        <a href="{% url 'dashboard' %}"
+           class="email-btn email-btn-secondary">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+
+    <!-- =================================================
+         06. EMAIL DELIVERY BANNER
+    ================================================== -->
+
+    <section class="email-banner">
+
+        <div class="email-banner-content">
+
+            <div class="email-banner-label">
+
+                <i class="fa-solid fa-school"></i>
+
+                DATUS INTERNATIONAL SCHOOL
+
+            </div>
+
+            <h2>Email Delivery Centre</h2>
+
+            <p>
+                Track student assessment report distribution
+                to parents and guardians, monitor successful
+                email runs and identify failed delivery attempts.
+            </p>
+
+        </div>
+
+        <div class="email-banner-decoration"
+             aria-hidden="true">
+
+            <div class="email-banner-circle"></div>
+
+            <div class="email-banner-circle second"></div>
+
+            <i class="fa-solid fa-envelopes-bulk"></i>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         07. EMAIL DISTRIBUTION STATISTICS
+    ================================================== -->
+
+    <section class="email-stats">
+
+
+        <!-- 07.1 TOTAL EMAIL RUNS -->
+
+        <article class="email-stat-card">
+
+            <div class="email-stat-top">
+
+                <div class="email-stat-icon blue">
+
+                    <i class="fa-solid fa-envelopes-bulk"></i>
+
+                </div>
+
+                <span class="email-stat-tag">
+                    Distribution
+                </span>
+
+            </div>
+
+            <div class="email-stat-content">
+
+                <span>Total Email Runs</span>
+
+                <h2>{{ total_batches|default:"0" }}</h2>
+
+                <p>Recorded distribution batches</p>
+
+            </div>
+
+        </article>
+
+
+        <!-- 07.2 SUCCESSFUL EMAIL RUNS -->
+
+        <article class="email-stat-card">
+
+            <div class="email-stat-top">
+
+                <div class="email-stat-icon green">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+                <span class="email-stat-tag">
+                    Completed
+                </span>
+
+            </div>
+
+            <div class="email-stat-content">
+
+                <span>Successful Runs</span>
+
+                <h2>{{ successful_batches|default:"0" }}</h2>
+
+                <p>Successful distribution batches</p>
+
+            </div>
+
+        </article>
+
+
+        <!-- 07.3 TOTAL RECIPIENTS SENT -->
+
+        <article class="email-stat-card">
+
+            <div class="email-stat-top">
+
+                <div class="email-stat-icon purple">
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                </div>
+
+                <span class="email-stat-tag">
+                    Sent
+                </span>
+
+            </div>
+
+            <div class="email-stat-content">
+
+                <span>Recipients Sent</span>
+
+                <h2>{{ total_sent|default:"0" }}</h2>
+
+                <p>Emails recorded as sent</p>
+
+            </div>
+
+        </article>
+
+
+        <!-- 07.4 FAILED DELIVERIES -->
+
+        <article class="email-stat-card">
+
+            <div class="email-stat-top">
+
+                <div class="email-stat-icon red">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                </div>
+
+                <span class="email-stat-tag">
+                    Attention
+                </span>
+
+            </div>
+
+            <div class="email-stat-content">
+
+                <span>Failed Deliveries</span>
+
+                <h2>{{ total_failed|default:"0" }}</h2>
+
+                <p>Unsuccessful email attempts</p>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- =================================================
+         08. DISTRIBUTION HISTORY CARD
+    ================================================== -->
+
+    <section class="email-history-card">
+
+
+        <!-- 08.1 CARD HEADER -->
+
+        <div class="email-card-header">
+
+            <div class="email-card-heading">
+
+                <div class="email-card-icon">
+
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Distribution History</h2>
+
+                    <p>
+                        Previous class report email runs
+                        and delivery results.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="email-record-count">
+
+                <i class="fa-solid fa-list"></i>
+
+                {{ batches|length }}
+                Record{{ batches|length|pluralize }}
+
+            </div>
+
+        </div>
+
+
+        <!-- =============================================
+             09. EMAIL HISTORY TABLE
+        ============================================== -->
+
+        <div class="email-table-wrap">
+
+            <table class="email-history-table">
+
+
+                <!-- 09.1 TABLE HEADINGS -->
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">
+
+                            <i class="fa-regular fa-calendar"></i>
+
+                            Date &amp; Time
+
+                        </th>
+
+                        <th scope="col">
+
+                            <i class="fa-solid fa-chalkboard"></i>
+
+                            Class / Year
+
+                        </th>
+
+                        <th scope="col">
+
+                            <i class="fa-regular fa-user"></i>
+
+                            Initiated By
+
+                        </th>
+
+                        <th scope="col">
+
+                            Status
+
+                        </th>
+
+                        <th scope="col">
+
+                            Recipients Sent
+
+                        </th>
+
+                        <th scope="col">
+
+                            Failed
+
+                        </th>
+
+
+                        <!-- ACTIONS COLUMN HEADING -->
+
+                        {% if can_delete_email_history %}
+
+                        <th scope="col"
+                            class="email-action-column">
+
+                            Actions
+
+                        </th>
+
+                        {% endif %}
+
+                    </tr>
+
+                </thead>
+
+
+                <!-- 09.2 TABLE RECORDS -->
+
+                <tbody>
+
+                    {% for b in batches %}
+
+                    <tr>
+
+
+                        <!-- 09.3 DISTRIBUTION DATE -->
+
+                        <td>
+
+                            <div class="email-date-cell">
+
+                                <strong>
+                                    {{ b.created_at|date:"d M Y" }}
+                                </strong>
+
+                                <span>
+
+                                    <i class="fa-regular fa-clock"></i>
+
+                                    {{ b.created_at|date:"H:i" }}
+
+                                </span>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- 09.4 CLASS AND ACADEMIC YEAR -->
+
+                        <td>
+
+                            <div class="email-class-cell">
+
+                                <div class="email-class-icon">
+
+                                    <i class="fa-solid fa-graduation-cap"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        {{ b.school_class }}
+                                    </strong>
+
+                                    <span>
+                                        {{ b.academic_year }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- 09.5 INITIATED BY -->
+
+                        <td>
+
+                            <div class="email-user-cell">
+
+                                <div class="email-user-avatar">
+
+                                    {{ b.initiated_by|stringformat:"s"|slice:":1"|upper }}
+
+                                </div>
+
+                                <strong>
+                                    {{ b.initiated_by }}
+                                </strong>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- 09.6 DISTRIBUTION STATUS -->
+
+                        <td>
+
+                            <span class="email-status {{ b.get_status_display|slugify }}">
+
+                                <span class="email-status-dot"></span>
+
+                                {{ b.get_status_display }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- 09.7 SUCCESSFUL RECIPIENTS -->
+
+                        <td>
+
+                            <span class="email-count sent">
+
+                                <i class="fa-solid fa-check"></i>
+
+                                {{ b.sent }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- 09.8 FAILED RECIPIENTS -->
+
+                        <td>
+
+                            <span class="email-count {% if b.failed %}failed{% else %}neutral{% endif %}">
+
+                                <i class="fa-solid fa-circle-exclamation"></i>
+
+                                {{ b.failed }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- =============================
+                             09.9 DELETE RECORD ACTION
+                        ============================== -->
+
+                        {% if can_delete_email_history %}
+
+                        <td class="email-action-column">
+
+                            <form method="post"
+                                  action="{% url 'delete_email_history' b.pk %}"
+                                  class="email-delete-form"
+                                  onsubmit="return confirm('Are you sure you want to delete this email distribution record? This action cannot be undone.');">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="email-delete-btn"
+                                        title="Delete record"
+                                        aria-label="Delete distribution record">
+
+                                    <i class="fa-solid fa-trash-can"
+                                       aria-hidden="true"></i>
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                        {% endif %}
+
+                    </tr>
+
+
+                    <!-- =================================
+                         10. EMPTY HISTORY STATE
+                    ================================== -->
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="{% if can_delete_email_history %}7{% else %}6{% endif %}">
+
+                            <div class="email-empty-state">
+
+                                <div class="email-empty-icon">
+
+                                    <i class="fa-regular fa-envelope"></i>
+
+                                </div>
+
+                                <h3>No Email Distributions Yet</h3>
+
+                                <p>
+                                    Email distribution records will
+                                    appear here after student
+                                    assessment reports are sent.
+                                </p>
+
+                                <a href="{% url 'reports' %}"
+                                   class="email-btn email-btn-primary">
+
+                                    <i class="fa-solid fa-file-lines"></i>
+
+                                    View Reports
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- 10.1 TABLE FOOTER -->
+
+        <div class="email-table-footer">
+
+            <span>
+
+                Showing {{ batches|length }}
+                distribution record{{ batches|length|pluralize }}
+
+            </span>
+
+            <span>
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                Secure Distribution History
+
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         11. DELIVERY STATUS GUIDE
+    ================================================== -->
+
+    <section class="email-guide-card">
+
+        <div class="email-card-header">
+
+            <div class="email-card-heading">
+
+                <div class="email-card-icon">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Understanding Email Delivery</h2>
+
+                    <p>
+                        Common email distribution outcomes.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="email-guide-grid">
+
+
+            <!-- 11.1 SUCCESSFUL -->
+
+            <div class="email-guide-item">
+
+                <div class="email-guide-icon green">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Successful</h3>
+
+                    <p>
+                        Emails were recorded as sent
+                        by the distribution system.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- 11.2 PARTIAL SUCCESS -->
+
+            <div class="email-guide-item">
+
+                <div class="email-guide-icon amber">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Partial Success</h3>
+
+                    <p>
+                        Some emails were sent while
+                        other delivery attempts failed.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- 11.3 FAILED -->
+
+            <div class="email-guide-item">
+
+                <div class="email-guide-icon red">
+
+                    <i class="fa-solid fa-circle-xmark"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Failed</h3>
+
+                    <p>
+                        Check recipient addresses,
+                        email configuration and
+                        mail server connectivity.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         12. CONFIDENTIALITY NOTICE
+    ================================================== -->
+
+    <section class="email-privacy-notice">
+
+        <div class="email-privacy-icon">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+        </div>
+
+        <div>
+
+            <h3>Confidential Report Distribution</h3>
+
+            <p>
+                Student assessment reports contain confidential
+                academic information. Always confirm parent
+                and guardian email addresses before distributing
+                reports.
+            </p>
+
+        </div>
+
+    </section>
+
+
+</div>
+
+{% endblock %}
+
+
+<!-- =====================================================
+     END OF HISTORY.HTML
+
+     DATUS INTERNATIONAL SCHOOL
+     IB PYP REPORT DELIVERY SYSTEM
+====================================================== -->

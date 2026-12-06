@@ -1,0 +1,2241 @@
+
+/* =====================================================
+   DATUS INTERNATIONAL SCHOOL
+   IB PYP REPORT DELIVERY SYSTEM
+
+   FILE: upload_reports.css
+   DESCRIPTION: Academic PDF report upload styling
+===================================================== */
+
+
+/* =====================================================
+   01. PAGE VARIABLES AND CONTAINER
+===================================================== */
+
+#appLayout #page-content .upload-page {
+
+    --upload-blue: #2563eb;
+    --upload-blue-soft: #eff6ff;
+
+    --upload-green: #059669;
+    --upload-green-soft: #ecfdf5;
+
+    --upload-red: #dc2626;
+    --upload-red-soft: #fef2f2;
+
+    --upload-warning: #b45309;
+    --upload-warning-soft: #fffbeb;
+
+    --upload-panel: var(--panel, #ffffff);
+    --upload-bg: var(--bg, #f5f7fb);
+
+    --upload-text: var(--text, #172033);
+    --upload-muted: var(--muted, #64748b);
+    --upload-border: var(--line, #e2e8f0);
+
+    --upload-radius: 14px;
+
+    --upload-shadow:
+        0 4px 18px rgba(15, 23, 42, 0.05);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--upload-text);
+
+    container-name: upload-page;
+    container-type: inline-size;
+
+}
+
+
+/* =====================================================
+   02. DARK MODE VARIABLES
+===================================================== */
+
+html[data-theme="dark"]
+#appLayout #page-content .upload-page {
+
+    --upload-blue: #60a5fa;
+    --upload-blue-soft: rgba(37, 99, 235, 0.15);
+
+    --upload-green: #34d399;
+    --upload-green-soft: rgba(16, 185, 129, 0.12);
+
+    --upload-red: #f87171;
+    --upload-red-soft: rgba(239, 68, 68, 0.12);
+
+    --upload-warning: #fbbf24;
+    --upload-warning-soft: rgba(245, 158, 11, 0.10);
+
+    --upload-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.15);
+
+    color-scheme: dark;
+
+}
+
+
+/* =====================================================
+   03. LOCAL RESET
+===================================================== */
+
+.upload-page,
+.upload-page * {
+
+    box-sizing: border-box;
+
+}
+
+.upload-page h1,
+.upload-page h2,
+.upload-page h3,
+.upload-page p {
+
+    margin: 0;
+
+}
+
+#appLayout #page-content .upload-page a {
+
+    text-decoration: none;
+
+}
+
+#appLayout #page-content .upload-page [hidden] {
+
+    display: none !important;
+
+}
+
+
+/* =====================================================
+   04. BREADCRUMB NAVIGATION
+===================================================== */
+
+.upload-page .upload-breadcrumb {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+}
+
+#appLayout #page-content
+.upload-page .upload-breadcrumb a {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--upload-muted);
+
+}
+
+#appLayout #page-content
+.upload-page .upload-breadcrumb a:hover {
+
+    color: var(--upload-blue);
+
+}
+
+.upload-page .breadcrumb-separator {
+
+    color: var(--upload-muted);
+
+    font-size: 10px;
+
+}
+
+.upload-page .upload-breadcrumb span {
+
+    color: var(--upload-blue);
+
+    font-weight: 600;
+
+}
+
+
+/* =====================================================
+   05. PAGE HEADING
+===================================================== */
+
+.upload-page .upload-page-heading {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+}
+
+#appLayout #page-content
+.upload-page .upload-page-heading h1 {
+
+    margin: 0 0 8px;
+
+    color: var(--upload-text);
+
+    font-size: 28px;
+    font-weight: 800;
+
+    line-height: 1.25;
+
+}
+
+.upload-page .upload-page-heading p {
+
+    color: var(--upload-muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+}
+
+.upload-page .upload-heading-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 54px;
+    height: 54px;
+
+    background: var(--upload-red-soft);
+
+    color: var(--upload-red);
+
+    border-radius: 14px;
+
+    font-size: 25px;
+
+}
+
+
+/* =====================================================
+   06. ACADEMIC REPORT BANNER
+===================================================== */
+
+.upload-page .upload-banner {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 190px;
+
+    padding: 32px 36px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        115deg,
+        #142943 0%,
+        #1e3a5f 60%,
+        #254e7d 100%
+    );
+
+    border-radius: 16px;
+
+    box-shadow: var(--upload-shadow);
+
+}
+
+.upload-page .upload-banner-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 75%;
+    max-width: 720px;
+
+}
+
+.upload-page .upload-banner-label {
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 14px;
+
+    color: #93c5fd;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.1px;
+
+}
+
+#appLayout #page-content
+.upload-page .upload-banner-content h2 {
+
+    margin: 0 0 12px;
+
+    color: #ffffff;
+
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+
+    line-height: 1.25;
+
+}
+
+.upload-page .upload-banner-content p {
+
+    color: #dbeafe;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+}
+
+
+/* =====================================================
+   07. BANNER DECORATION
+===================================================== */
+
+.upload-page .upload-banner-decoration {
+
+    position: absolute;
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 28%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+
+}
+
+.upload-page .upload-banner-decoration > i {
+
+    position: relative;
+
+    z-index: 1;
+
+    color: rgba(254, 202, 202, 0.80);
+
+    font-size: 105px;
+
+    transform: rotate(-8deg);
+
+}
+
+.upload-page .upload-banner-circle {
+
+    position: absolute;
+
+    top: -70px;
+    right: -70px;
+
+    width: 270px;
+    height: 270px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 50%;
+
+}
+
+.upload-page .upload-banner-circle.second {
+
+    top: -25px;
+    right: -25px;
+
+    width: 180px;
+    height: 180px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+}
+
+
+/* =====================================================
+   08. REPORT PROCESSING WORKFLOW
+===================================================== */
+
+.upload-page .upload-workflow {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 22px 24px;
+
+    background: var(--upload-panel);
+
+    border: 1px solid var(--upload-border);
+
+    border-radius: var(--upload-radius);
+
+    box-shadow: var(--upload-shadow);
+
+}
+
+.upload-page .upload-workflow-step {
+
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+
+    min-width: 0;
+
+    gap: 12px;
+
+}
+
+.upload-page .upload-step-number {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+
+    background: var(--upload-blue-soft);
+
+    color: var(--upload-blue);
+
+    border-radius: 50%;
+
+    font-size: 15px;
+    font-weight: 800;
+
+}
+
+.upload-page .upload-workflow-step strong {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--upload-text);
+
+    font-size: 14px;
+
+}
+
+.upload-page .upload-workflow-step span {
+
+    display: block;
+
+    color: var(--upload-muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+
+}
+
+.upload-page .workflow-arrow {
+
+    color: var(--upload-muted);
+
+    font-size: 12px;
+
+}
+
+
+/* =====================================================
+   09. MAIN UPLOAD FORM
+===================================================== */
+
+#appLayout #page-content
+.upload-page .upload-form {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+
+}
+
+
+/* =====================================================
+   10. UPLOAD CARDS
+===================================================== */
+
+.upload-page .upload-card {
+
+    min-width: 0;
+
+    background: var(--upload-panel);
+
+    border: 1px solid var(--upload-border);
+
+    border-radius: var(--upload-radius);
+
+    box-shadow: var(--upload-shadow);
+
+    overflow: hidden;
+
+}
+
+
+/* =====================================================
+   11. CARD HEADERS
+===================================================== */
+
+.upload-page .upload-card-header {
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 24px;
+
+    border-bottom: 1px solid var(--upload-border);
+
+}
+
+.upload-page .upload-card-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 46px;
+    height: 46px;
+
+    background: var(--upload-blue-soft);
+
+    color: var(--upload-blue);
+
+    border-radius: 12px;
+
+    font-size: 19px;
+
+}
+
+.upload-page .upload-card-icon.red-icon {
+
+    background: var(--upload-red-soft);
+
+    color: var(--upload-red);
+
+}
+
+#appLayout #page-content
+.upload-page .upload-card-header h2 {
+
+    margin: 0 0 5px;
+
+    color: var(--upload-text);
+
+    font-size: 18px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+}
+
+.upload-page .upload-card-header p {
+
+    color: var(--upload-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+}
+
+
+/* =====================================================
+   12. CARD BODY AND FIELD GRID
+===================================================== */
+
+.upload-page .upload-card-body {
+
+    padding: 24px;
+
+}
+
+.upload-page .upload-fields-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+
+}
+
+.upload-page .upload-form-group {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    min-width: 0;
+
+}
+
+
+/* =====================================================
+   13. FORM LABELS
+===================================================== */
+
+#appLayout #page-content
+.upload-page .upload-form-group label {
+
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    color: var(--upload-text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+}
+
+.upload-page .upload-required {
+
+    color: var(--upload-red);
+
+    font-weight: 700;
+
+}
+
+.upload-page .upload-field-help {
+
+    color: var(--upload-muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+
+}
+
+.upload-page .upload-pdf-help {
+
+    margin-top: 12px;
+
+}
+
+
+/* =====================================================
+   14. INPUT WRAPPERS AND FIELD ICONS
+===================================================== */
+
+.upload-page .upload-input-wrapper {
+
+    position: relative;
+
+    width: 100%;
+
+}
+
+.upload-page .upload-input-wrapper .field-icon {
+
+    position: absolute;
+
+    top: 50%;
+    left: 16px;
+
+    transform: translateY(-50%);
+
+    color: var(--upload-muted);
+
+    font-size: 15px;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+}
+
+.upload-page .upload-input-wrapper .select-arrow {
+
+    position: absolute;
+
+    top: 50%;
+    right: 16px;
+
+    transform: translateY(-50%);
+
+    color: var(--upload-muted);
+
+    font-size: 11px;
+
+    pointer-events: none;
+
+}
+
+
+/* =====================================================
+   15. ACADEMIC SELECT FIELDS
+===================================================== */
+
+#appLayout #page-content
+.upload-page .upload-input-wrapper select {
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 50px;
+
+    margin: 0;
+
+    padding: 12px 42px 12px 44px;
+
+    background: var(--upload-bg);
+
+    color: var(--upload-text);
+
+    border: 1px solid var(--upload-border);
+
+    border-radius: 9px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+#appLayout #page-content
+.upload-page .upload-input-wrapper select option {
+
+    background: var(--upload-panel);
+
+    color: var(--upload-text);
+
+}
+
+#appLayout #page-content
+.upload-page .upload-input-wrapper select:focus {
+
+    border-color: var(--upload-blue);
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.13);
+
+}
+
+.upload-page
+.upload-input-wrapper:focus-within .field-icon {
+
+    color: var(--upload-blue);
+
+}
+
+
+/* =====================================================
+   16. PDF DRAG AND DROP AREA
+===================================================== */
+
+.upload-page .upload-dropzone {
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    min-height: 300px;
+
+    padding: 36px 24px;
+
+    background: var(--upload-bg);
+
+    border: 2px dashed var(--upload-border);
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+
+}
+
+.upload-page .upload-dropzone:hover,
+
+.upload-page .upload-dropzone.is-dragging {
+
+    background: var(--upload-blue-soft);
+
+    border-color: var(--upload-blue);
+
+}
+
+.upload-page .upload-dropzone.has-files {
+
+    border-color: var(--upload-green);
+
+}
+
+.upload-page .upload-cloud-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 76px;
+    height: 76px;
+
+    margin-bottom: 5px;
+
+    background: var(--upload-blue-soft);
+
+    color: var(--upload-blue);
+
+    border-radius: 20px;
+
+    font-size: 34px;
+
+}
+
+#appLayout #page-content
+.upload-page .upload-dropzone h3 {
+
+    color: var(--upload-text);
+
+    font-size: 19px;
+    font-weight: 700;
+
+}
+
+.upload-page .upload-dropzone p {
+
+    color: var(--upload-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+}
+
+.upload-page .upload-file-format {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    color: var(--upload-muted);
+
+    font-size: 12px;
+
+}
+
+.upload-page .upload-file-format i {
+
+    color: var(--upload-red);
+
+}
+
+.upload-page .format-dot {
+
+    width: 4px;
+    height: 4px;
+
+    background: var(--upload-muted);
+
+    border-radius: 50%;
+
+}
+
+
+/* =====================================================
+   17. ACCESSIBLE PDF FILE INPUT
+===================================================== */
+
+/* Native input remains visible if JavaScript is unavailable. */
+
+#appLayout #page-content
+.upload-page .upload-native-input input[type="file"] {
+
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    color: var(--upload-text);
+
+    font-family: inherit;
+    font-size: 13px;
+
+}
+
+/* Enhanced file input is visually hidden, not removed. */
+
+#appLayout #page-content
+.upload-page .upload-enhanced .upload-native-input {
+
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+
+}
+
+.upload-page .upload-native-input:focus-within
++ .upload-btn-browse {
+
+    outline: 2px solid var(--upload-blue);
+
+    outline-offset: 4px;
+
+}
+
+
+/* =====================================================
+   18. SHARED BUTTON STYLING
+===================================================== */
+
+#appLayout #page-content
+.upload-page .upload-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 44px;
+
+    padding: 12px 20px;
+
+    border: 1px solid transparent;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+#appLayout #page-content
+.upload-page .upload-btn-primary {
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    border-color: #2563eb;
+
+}
+
+#appLayout #page-content
+.upload-page .upload-btn-primary:hover {
+
+    background: #1d4ed8;
+
+    border-color: #1d4ed8;
+
+    transform: translateY(-1px);
+
+}
+
+#appLayout #page-content
+.upload-page .upload-btn-secondary {
+
+    background: var(--upload-panel);
+
+    color: var(--upload-text);
+
+    border-color: var(--upload-border);
+
+}
+
+#appLayout #page-content
+.upload-page .upload-btn-secondary:hover {
+
+    color: var(--upload-blue);
+
+    border-color: var(--upload-blue);
+
+}
+
+#appLayout #page-content
+.upload-page .upload-btn-browse {
+
+    margin-top: 5px;
+
+    background: var(--upload-panel);
+
+    color: var(--upload-blue);
+
+    border-color: var(--upload-border);
+
+}
+
+#appLayout #page-content
+.upload-page .upload-btn-browse:hover {
+
+    background: var(--upload-blue-soft);
+
+    border-color: var(--upload-blue);
+
+}
+
+#appLayout #page-content
+.upload-page .upload-btn-clear {
+
+    min-height: 36px;
+
+    padding: 8px 14px;
+
+    background: var(--upload-red-soft);
+
+    color: var(--upload-red);
+
+    font-size: 12px;
+
+}
+
+#appLayout #page-content
+.upload-page .upload-btn:disabled {
+
+    opacity: 0.65;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+}
+
+
+/* =====================================================
+   19. EMPTY PDF FILE STATE
+===================================================== */
+
+.upload-page .upload-empty-files {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    margin-top: 20px;
+
+    padding: 16px;
+
+    color: var(--upload-muted);
+
+    font-size: 13px;
+
+}
+
+.upload-page .upload-empty-files i {
+
+    font-size: 16px;
+
+}
+
+
+/* =====================================================
+   20. SELECTED PDF FILES SECTION
+===================================================== */
+
+.upload-page .upload-selected-files {
+
+    margin-top: 24px;
+
+}
+
+.upload-page .upload-selected-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 16px;
+
+}
+
+#appLayout #page-content
+.upload-page .upload-selected-header h3 {
+
+    margin-bottom: 6px;
+
+    color: var(--upload-text);
+
+    font-size: 16px;
+    font-weight: 700;
+
+}
+
+.upload-page .upload-selected-header p {
+
+    color: var(--upload-muted);
+
+    font-size: 12px;
+
+}
+
+.upload-page .upload-file-list {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    max-height: 420px;
+
+    overflow-y: auto;
+
+    padding: 2px;
+
+}
+
+
+/* =====================================================
+   21. INDIVIDUAL PDF FILE ROW
+===================================================== */
+
+.upload-page .upload-file-row {
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    min-width: 0;
+
+    padding: 15px;
+
+    background: var(--upload-bg);
+
+    border: 1px solid var(--upload-border);
+
+    border-radius: 10px;
+
+}
+
+.upload-page .upload-file-row-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 48px;
+
+    background: var(--upload-red-soft);
+
+    color: var(--upload-red);
+
+    border-radius: 9px;
+
+    font-size: 24px;
+
+}
+
+.upload-page .upload-file-details {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.upload-page .upload-file-details strong {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--upload-text);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
+}
+
+.upload-page .upload-file-details span {
+
+    color: var(--upload-muted);
+
+    font-size: 12px;
+
+}
+
+.upload-page .upload-file-ready {
+
+    flex-shrink: 0;
+
+    color: var(--upload-green);
+
+    font-size: 17px;
+
+}
+
+
+/* =====================================================
+   22. REMOVE INDIVIDUAL PDF BUTTON
+===================================================== */
+
+#appLayout #page-content
+.upload-page .upload-remove-file {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    background: var(--upload-panel);
+
+    color: var(--upload-muted);
+
+    border: 1px solid var(--upload-border);
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+}
+
+#appLayout #page-content
+.upload-page .upload-remove-file:hover {
+
+    background: var(--upload-red-soft);
+
+    color: var(--upload-red);
+
+    border-color: var(--upload-red);
+
+}
+
+.upload-page .upload-remove-file:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+}
+
+
+/* =====================================================
+   23. FORM VALIDATION AND ERRORS
+===================================================== */
+
+.upload-page .upload-form-alert,
+
+.upload-page .upload-file-error {
+
+    padding: 15px 18px;
+
+    background: var(--upload-red-soft);
+
+    color: var(--upload-red);
+
+    border: 1px solid rgba(239, 68, 68, 0.25);
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+}
+
+.upload-page .upload-form-alert {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+}
+
+.upload-page .upload-file-error {
+
+    margin-top: 16px;
+
+}
+
+.upload-page .upload-field-error {
+
+    margin-top: 6px;
+
+    color: var(--upload-red);
+
+    font-size: 12px;
+    line-height: 1.7;
+
+}
+
+.upload-page .errorlist {
+
+    margin: 0;
+
+    padding-left: 18px;
+
+}
+
+#appLayout #page-content
+.upload-page .upload-input-wrapper.has-error select {
+
+    border-color: var(--upload-red);
+
+}
+
+
+/* =====================================================
+   24. REPORT VERIFICATION NOTICE
+===================================================== */
+
+.upload-page .upload-verification-notice {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 18px;
+
+    padding: 24px;
+
+    background: var(--upload-warning-soft);
+
+    border: 1px solid rgba(245, 158, 11, 0.22);
+
+    border-radius: var(--upload-radius);
+
+}
+
+.upload-page .upload-verification-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    background: rgba(245, 158, 11, 0.12);
+
+    color: var(--upload-warning);
+
+    border-radius: 12px;
+
+    font-size: 22px;
+
+}
+
+.upload-page .upload-verification-content {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+#appLayout #page-content
+.upload-page .upload-verification-content h3 {
+
+    margin-bottom: 10px;
+
+    color: var(--upload-warning);
+
+    font-size: 16px;
+    font-weight: 700;
+
+}
+
+.upload-page .upload-verification-content p {
+
+    color: var(--upload-text);
+
+    font-size: 13px;
+    line-height: 1.8;
+
+}
+
+.upload-page .upload-verification-content ul {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px 24px;
+
+    margin: 18px 0 0;
+    padding: 0;
+
+    list-style: none;
+
+}
+
+.upload-page .upload-verification-content li {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    color: var(--upload-muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+}
+
+.upload-page .upload-verification-content li i {
+
+    flex-shrink: 0;
+
+    margin-top: 4px;
+
+    color: var(--upload-warning);
+
+}
+
+
+/* =====================================================
+   25. FORM FOOTER AND ACTIONS
+===================================================== */
+
+.upload-page .upload-form-footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    padding: 22px 24px;
+
+    background: var(--upload-panel);
+
+    border: 1px solid var(--upload-border);
+
+    border-radius: var(--upload-radius);
+
+    box-shadow: var(--upload-shadow);
+
+}
+
+.upload-page .upload-footer-information {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.upload-page .upload-footer-information > i {
+
+    color: var(--upload-blue);
+
+    font-size: 20px;
+
+}
+
+.upload-page .upload-footer-information strong {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--upload-text);
+
+    font-size: 13px;
+
+}
+
+.upload-page .upload-footer-information p {
+
+    color: var(--upload-muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+
+}
+
+.upload-page .upload-form-actions,
+
+.upload-page .upload-result-actions {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+}
+
+
+/* =====================================================
+   26. PROCESSING RESULTS SECTION
+===================================================== */
+
+.upload-page .upload-results {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+
+    scroll-margin-top: 24px;
+
+}
+
+.upload-page .upload-results-heading {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+}
+
+#appLayout #page-content
+.upload-page .upload-results-heading h2 {
+
+    margin: 0 0 7px;
+
+    color: var(--upload-text);
+
+    font-size: 22px;
+    font-weight: 800;
+
+}
+
+.upload-page .upload-results-heading p {
+
+    color: var(--upload-muted);
+
+    font-size: 13px;
+
+}
+
+.upload-page .upload-results-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    background: var(--upload-blue-soft);
+
+    color: var(--upload-blue);
+
+    border-radius: 12px;
+
+    font-size: 19px;
+
+}
+
+
+/* =====================================================
+   27. PROCESSING SUMMARY CARD
+===================================================== */
+
+.upload-page .upload-summary-card {
+
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 24px;
+
+    background: var(--upload-panel);
+
+    border: 1px solid var(--upload-border);
+
+    border-radius: var(--upload-radius);
+
+    box-shadow: var(--upload-shadow);
+
+}
+
+.upload-page .upload-summary-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 64px;
+    height: 64px;
+
+    background: var(--upload-blue-soft);
+
+    color: var(--upload-blue);
+
+    border-radius: 15px;
+
+    font-size: 27px;
+
+}
+
+.upload-page .upload-summary-card span {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--upload-muted);
+
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+.upload-page .upload-summary-card strong {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--upload-blue);
+
+    font-size: 34px;
+    font-weight: 800;
+
+    line-height: 1;
+
+}
+
+.upload-page .upload-summary-card p {
+
+    color: var(--upload-muted);
+
+    font-size: 12px;
+
+}
+
+
+/* =====================================================
+   28. PROCESSING RESULTS TABLE
+===================================================== */
+
+.upload-page .upload-table-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--upload-border);
+
+    border-radius: 10px;
+
+}
+
+#appLayout #page-content
+.upload-page .upload-results-table {
+
+    width: 100%;
+    min-width: 560px;
+
+    border-collapse: collapse;
+
+    text-align: left;
+
+    font-size: 13px;
+
+}
+
+.upload-page .upload-results-table thead {
+
+    background: var(--upload-bg);
+
+}
+
+#appLayout #page-content
+.upload-page .upload-results-table th {
+
+    padding: 16px;
+
+    color: var(--upload-text);
+
+    border-bottom: 1px solid var(--upload-border);
+
+    font-size: 12px;
+    font-weight: 700;
+
+}
+
+#appLayout #page-content
+.upload-page .upload-results-table td {
+
+    padding: 17px 16px;
+
+    color: var(--upload-muted);
+
+    border-bottom: 1px solid var(--upload-border);
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+}
+
+.upload-page .upload-results-table tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+.upload-page .upload-results-table tbody tr:hover {
+
+    background: var(--upload-bg);
+
+}
+
+.upload-page .upload-table-file {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: var(--upload-text);
+
+    font-weight: 500;
+
+}
+
+.upload-page .upload-table-file i {
+
+    flex-shrink: 0;
+
+    color: var(--upload-red);
+
+    font-size: 19px;
+
+}
+
+.upload-page .upload-result-text {
+
+    display: inline-block;
+
+    padding: 6px 10px;
+
+    background: var(--upload-bg);
+
+    color: var(--upload-text);
+
+    border: 1px solid var(--upload-border);
+
+    border-radius: 6px;
+
+    font-size: 12px;
+
+}
+
+
+/* =====================================================
+   29. REPORT UPLOAD GUIDELINES
+===================================================== */
+
+.upload-page .upload-guidelines {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 18px;
+
+    padding: 24px;
+
+    background: var(--upload-blue-soft);
+
+    border: 1px solid rgba(37, 99, 235, 0.15);
+
+    border-radius: var(--upload-radius);
+
+}
+
+.upload-page .upload-guidelines-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    background: rgba(37, 99, 235, 0.12);
+
+    color: var(--upload-blue);
+
+    border-radius: 12px;
+
+    font-size: 21px;
+
+}
+
+.upload-page .upload-guidelines-content {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+#appLayout #page-content
+.upload-page .upload-guidelines-content h3 {
+
+    margin-bottom: 14px;
+
+    color: var(--upload-blue);
+
+    font-size: 16px;
+    font-weight: 700;
+
+}
+
+.upload-page .upload-guidelines-content ul {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px 24px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+}
+
+.upload-page .upload-guidelines-content li {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    color: var(--upload-muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+}
+
+.upload-page .upload-guidelines-content li i {
+
+    flex-shrink: 0;
+
+    margin-top: 4px;
+
+    color: var(--upload-green);
+
+}
+
+
+/* =====================================================
+   30. KEYBOARD ACCESSIBILITY
+===================================================== */
+
+.upload-page a:focus-visible,
+
+.upload-page button:focus-visible {
+
+    outline: 2px solid var(--upload-blue);
+
+    outline-offset: 4px;
+
+}
+
+
+/* =====================================================
+   31. TABLET RESPONSIVENESS
+===================================================== */
+
+@container upload-page (max-width: 850px) {
+
+    .upload-page .upload-workflow {
+
+        gap: 12px;
+
+        padding: 18px;
+
+    }
+
+    .upload-page .upload-guidelines-content ul,
+
+    .upload-page .upload-verification-content ul {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+}
+
+
+/* =====================================================
+   32. MOBILE RESPONSIVENESS
+===================================================== */
+
+@container upload-page (max-width: 600px) {
+
+    .upload-page .upload-fields-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 20px;
+
+    }
+
+    .upload-page .upload-page-heading {
+
+        align-items: flex-start;
+
+    }
+
+    #appLayout #page-content
+    .upload-page .upload-page-heading h1 {
+
+        font-size: 24px;
+
+    }
+
+    .upload-page .upload-heading-icon {
+
+        width: 44px;
+        height: 44px;
+
+        font-size: 19px;
+
+    }
+
+    .upload-page .upload-banner {
+
+        min-height: auto;
+
+        padding: 26px 22px;
+
+    }
+
+    .upload-page .upload-banner-content {
+
+        width: 100%;
+
+    }
+
+    .upload-page .upload-banner-decoration {
+
+        opacity: 0.12;
+
+    }
+
+    .upload-page .upload-workflow {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 18px;
+
+    }
+
+    .upload-page .workflow-arrow {
+
+        display: none;
+
+    }
+
+    .upload-page .upload-card-header,
+
+    .upload-page .upload-card-body {
+
+        padding: 18px;
+
+    }
+
+    .upload-page .upload-dropzone {
+
+        min-height: 260px;
+
+        padding: 26px 16px;
+
+    }
+
+    .upload-page .upload-selected-header {
+
+        align-items: flex-start;
+
+        flex-wrap: wrap;
+
+    }
+
+    .upload-page .upload-file-row {
+
+        gap: 10px;
+
+        padding: 12px;
+
+    }
+
+    .upload-page .upload-file-ready {
+
+        display: none;
+
+    }
+
+    .upload-page .upload-verification-notice,
+
+    .upload-page .upload-guidelines {
+
+        padding: 18px;
+
+        gap: 12px;
+
+    }
+
+    .upload-page .upload-form-footer {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        padding: 18px;
+
+    }
+
+    .upload-page .upload-form-actions,
+
+    .upload-page .upload-result-actions {
+
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+
+    }
+
+    #appLayout #page-content
+    .upload-page .upload-form-actions .upload-btn,
+
+    #appLayout #page-content
+    .upload-page .upload-result-actions .upload-btn {
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* =====================================================
+   33. SMALL MOBILE DEVICES
+===================================================== */
+
+@container upload-page (max-width: 360px) {
+
+    .upload-page .upload-heading-icon,
+
+    .upload-page .upload-guidelines-icon,
+
+    .upload-page .upload-verification-icon {
+
+        display: none;
+
+    }
+
+    .upload-page .upload-card-icon {
+
+        width: 38px;
+        height: 38px;
+
+        font-size: 16px;
+
+    }
+
+    #appLayout #page-content
+    .upload-page .upload-card-header h2 {
+
+        font-size: 16px;
+
+    }
+
+}
+
+
+/* =====================================================
+   34. RESPONSIVE FALLBACK
+===================================================== */
+
+@supports not (container-type: inline-size) {
+
+    @media (max-width: 1000px) {
+
+        .upload-page .upload-workflow {
+
+            flex-wrap: wrap;
+
+        }
+
+        .upload-page .upload-fields-grid,
+
+        .upload-page .upload-guidelines-content ul,
+
+        .upload-page .upload-verification-content ul {
+
+            grid-template-columns: minmax(0, 1fr);
+
+        }
+
+    }
+
+    @media (max-width: 600px) {
+
+        .upload-page .upload-banner-content {
+
+            width: 100%;
+
+        }
+
+        .upload-page .upload-banner-decoration,
+
+        .upload-page .workflow-arrow {
+
+            display: none;
+
+        }
+
+        .upload-page .upload-workflow,
+
+        .upload-page .upload-form-footer,
+
+        .upload-page .upload-form-actions,
+
+        .upload-page .upload-result-actions {
+
+            flex-direction: column;
+
+            align-items: stretch;
+
+        }
+
+    }
+
+}
+
+
+/* =====================================================
+   35. REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .upload-page *,
+    .upload-page *::before,
+    .upload-page *::after {
+
+        transition: none !important;
+
+        animation: none !important;
+
+    }
+
+}
+
+
+/* =====================================================
+   END OF UPLOAD_REPORTS.CSS
+
+   DATUS INTERNATIONAL SCHOOL
+   IB PYP REPORT DELIVERY SYSTEM
+===================================================== */

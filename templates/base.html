@@ -1,767 +1,800 @@
 
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 
->>>>>>> 347d811 (first commit)
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+<!-- =====================================================
+     DATUS INTERNATIONAL SCHOOL
+     IB PYP REPORT DELIVERY SYSTEM
+
+     FILE: base.html
+     DESCRIPTION: Main application layout
+====================================================== -->
+
 <head>
+
+    <!-- =================================================
+         01. PAGE METADATA
+    ================================================== -->
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-    <title>{% block title %}Datus IB PYP Report System{% endblock %}</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="{% static 'css/app.css' %}">
 
-    <script src="{% static 'js/app.js' %}" defer></script>
-=======
+    <!-- =================================================
+         02. PAGE TITLE
+    ================================================== -->
+
     <title>
         {% block title %}
-            Datus IB PYP Report System
+            Datus IB PYP Report Management System
         {% endblock %}
     </title>
 
-    <link rel="stylesheet" href="{% static 'css/app.css' %}">
 
-    <!-- Apply saved theme before page rendering -->
+    <!-- =================================================
+         03. THEME INITIALIZATION
+    ================================================== -->
+
     <script>
         (function () {
+
+            let theme = "light";
+
             try {
-                const savedTheme = localStorage.getItem("datus-theme") || "light";
-                document.documentElement.setAttribute("data-theme", savedTheme);
+
+                const savedTheme =
+                    localStorage.getItem("datus-theme");
+
+                if (
+                    savedTheme === "light" ||
+                    savedTheme === "dark"
+                ) {
+                    theme = savedTheme;
+                }
+
             } catch (error) {
-                document.documentElement.setAttribute("data-theme", "light");
+                // Use the default theme if storage is unavailable.
             }
+
+            document.documentElement.setAttribute(
+                "data-theme",
+                theme
+            );
+
         })();
     </script>
->>>>>>> 347d811 (first commit)
-=======
-    <title>{% block title %}Datus IB PYP Report System{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'css/app.css' %}">
 
-    <script src="{% static 'js/app.js' %}" defer></script>
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+    <!-- =================================================
+         04. GOOGLE FONTS - ROBOTO
+    ================================================== -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <!-- =================================================
+         05. FONT AWESOME ICONS
+    ================================================== -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- =================================================
+         06. GLOBAL APPLICATION STYLESHEET
+
+         Global variables
+         Typography
+         Shared components
+         Forms and buttons
+         Light and dark themes
+    ================================================== -->
+
+    <link rel="stylesheet"
+          href="{% static 'css/app.css' %}?v=3">
+
+
+
+
+    <!-- =================================================
+         08. PAGE-SPECIFIC STYLESHEETS
+
+         Page-specific stylesheets must load after
+         the global application stylesheets.
+
+         Dashboard
+         Add Student
+         Student Enrolment
+         Import Students
+         Upload Reports
+         Reports
+         Email History
+         Academic Years
+         Classes
+         Class Details
+         User Management
+    ================================================== -->
+
+    {% block extra_css %}
+    {% endblock %}
+
 </head>
+
+
+<!-- =====================================================
+     09. APPLICATION BODY
+====================================================== -->
 
 <body>
 
 {% if request.user.is_authenticated %}
 
-<div class="layout">
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
+<!-- =====================================================
+     10. MAIN APPLICATION LAYOUT
+====================================================== -->
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-        <!-- SCHOOL BRANDING -->
-        <a class="brand" href="{% url 'dashboard' %}">
+<div class="layout" id="appLayout">
 
-            <div class="brand-logos">
-=======
-        <!-- School Branding -->
-        <a class="brand" href="{% url 'dashboard' %}">
 
-            <div class="brand-logos">
+    <!-- =================================================
+         10.1 MOBILE SIDEBAR OVERLAY
+    ================================================== -->
 
->>>>>>> 347d811 (first commit)
-=======
-        <!-- SCHOOL BRANDING -->
-        <a class="brand" href="{% url 'dashboard' %}">
+    <div class="sidebar-overlay"
+         id="sidebarOverlay">
+    </div>
 
-            <div class="brand-logos">
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
-                <img src="{% static 'images/Datus-logo.png' %}"
-                     alt="Datus International School Logo"
-                     class="school-logo">
 
-                <img src="{% static 'images/ib logo.png' %}"
-                     alt="IB Primary Years Programme Logo"
-                     class="ib-logo">
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
+    <!-- =================================================
+         11. APPLICATION SIDEBAR
+    ================================================== -->
 
->>>>>>> 347d811 (first commit)
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+    <aside class="sidebar" id="appSidebar">
+
+
+        <!-- =============================================
+             11.1 SIDEBAR SCHOOL BRANDING
+        ============================================== -->
+
+        <a href="{% url 'dashboard' %}"
+           class="sidebar-brand">
+
+
+            <!-- SCHOOL AND IB LOGOS -->
+
+            <div class="sidebar-logos">
+
+                <img
+                    src="{% static 'images/Datus-logo.png' %}"
+                    alt="Datus International School"
+                    class="sidebar-logo"
+                >
+
+                <img
+                    src="{% static 'images/ib logo.png' %}"
+                    alt="IB PYP"
+                    class="sidebar-logo ib-logo"
+                >
+
             </div>
 
-            <div class="brand-text">
-                <b>DATUS IB PYP</b>
-                <small>REPORT SYSTEM</small>
+
+            <!-- SCHOOL BRAND TEXT -->
+
+            <div class="sidebar-brand-text">
+
+                <h2>Datus International</h2>
+
+                <p>REPORT DELIVERY SYSTEM</p>
+
             </div>
 
         </a>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-        <!-- NAVIGATION -->
-=======
-        <!-- Navigation -->
->>>>>>> 347d811 (first commit)
-=======
-        <!-- NAVIGATION -->
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
-        <nav>
 
-            <a href="{% url 'dashboard' %}">▦ Dashboard</a>
-            <a href="{% url 'import_students' %}">⇧ Excel import</a>
-            <a href="{% url 'student_create' %}">＋ Add student</a>
-            <a href="{% url 'student_enrol' %}">♙ Enrol student</a>
-            <a href="{% url 'upload_reports' %}">▧ Upload PDF reports</a>
-            <a href="{% url 'reports' %}">▤ Report review</a>
-            <a href="{% url 'email_history' %}">✉ Email history</a>
+        <!-- =============================================
+             12. SIDEBAR NAVIGATION
+        ============================================== -->
 
-            {% if request.user.is_superuser or request.user.role == 'ADMIN' %}
+        <nav class="sidebar-nav"
+             aria-label="Main navigation">
 
-                <div class="nav-label">ADMINISTRATION</div>
 
-                <a href="{% url 'years' %}">◷ Academic years</a>
-                <a href="{% url 'users' %}">♧ Users & teachers</a>
-                <a href="{% url 'class_create' %}">＋ Add class</a>
-                <a href="/admin/">⚙ Django administration</a>
+            <!-- =========================================
+                 12.1 MAIN MENU
+            ========================================== -->
 
-            {% endif %}
+            <span class="nav-section-label">
+                MAIN MENU
+            </span>
 
+
+            <!-- DASHBOARD -->
+
+            <a href="{% url 'dashboard' %}"
+               title="Dashboard"
+               class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+
+                <i class="fa-solid fa-house"
+                   aria-hidden="true"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <!-- ADD STUDENT -->
+
+            <a href="{% url 'student_create' %}"
+               title="Add Student"
+               class="nav-link {% if request.resolver_match.url_name == 'student_create' %}active{% endif %}">
+
+                <i class="fa-solid fa-user-plus"
+                   aria-hidden="true"></i>
+
+                <span>Add Student</span>
+
+            </a>
+
+
+            <!-- STUDENT ENROLMENT -->
+
+            <a href="{% url 'student_enrol' %}"
+               title="Student Enrolment"
+               class="nav-link {% if request.resolver_match.url_name == 'student_enrol' %}active{% endif %}">
+
+                <i class="fa-solid fa-user-graduate"
+                   aria-hidden="true"></i>
+
+                <span>Student Enrolment</span>
+
+            </a>
+
+
+            <!-- IMPORT STUDENTS -->
+
+            <a href="{% url 'import_students' %}"
+               title="Import Students"
+               class="nav-link {% if request.resolver_match.url_name == 'import_students' %}active{% endif %}">
+
+                <i class="fa-solid fa-file-import"
+                   aria-hidden="true"></i>
+
+                <span>Import Students</span>
+
+            </a>
+
+
+            <!-- UPLOAD REPORTS -->
+
+            <a href="{% url 'upload_reports' %}"
+               title="Upload Reports"
+               class="nav-link {% if request.resolver_match.url_name == 'upload_reports' %}active{% endif %}">
+
+                <i class="fa-solid fa-cloud-arrow-up"
+                   aria-hidden="true"></i>
+
+                <span>Upload Reports</span>
+
+            </a>
+
+
+            <!-- REPORTS -->
+
+            <a href="{% url 'reports' %}"
+               title="Reports"
+               class="nav-link {% if request.resolver_match.url_name == 'reports' %}active{% endif %}">
+
+                <i class="fa-solid fa-file-pdf"
+                   aria-hidden="true"></i>
+
+                <span>Reports</span>
+
+            </a>
+
+
+            <!-- EMAIL HISTORY -->
+
+            <a href="{% url 'email_history' %}"
+               title="Email History"
+               class="nav-link {% if request.resolver_match.url_name == 'email_history' %}active{% endif %}">
+
+                <i class="fa-solid fa-envelope"
+                   aria-hidden="true"></i>
+
+                <span>Email History</span>
+
+            </a>
+
+
+            <!-- =========================================
+                 12.2 MANAGEMENT MENU
+            ========================================== -->
+
+            <span class="nav-section-label">
+                MANAGEMENT
+            </span>
+
+
+            <!-- ACADEMIC YEARS -->
+
+            <a href="{% url 'years' %}"
+               title="Academic Years"
+               class="nav-link {% if request.resolver_match.url_name == 'years' %}active{% endif %}">
+
+                <i class="fa-solid fa-calendar-days"
+                   aria-hidden="true"></i>
+
+                <span>Academic Years</span>
+
+            </a>
         </nav>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-        <!-- SIDEBAR FOOTER -->
-=======
-        <!-- Sidebar User Information -->
->>>>>>> 347d811 (first commit)
-=======
-        <!-- SIDEBAR FOOTER -->
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+
+        <!-- =============================================
+             13. SIDEBAR FOOTER
+        ============================================== -->
+
         <div class="sidebar-foot">
 
-            <div class="user-info">
 
-                <div class="user-avatar">
+            <!-- 13.1 SIDEBAR USER PROFILE -->
+
+            <div class="sidebar-user">
+
+                <div class="user-avatar"
+                     aria-hidden="true">
+
                     {{ request.user.username|first|upper }}
+
                 </div>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-                <div class="user-details">
-=======
-                <div>
->>>>>>> 347d811 (first commit)
-=======
-                <div class="user-details">
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+                <div class="sidebar-user-info">
+
                     <strong>
                         {{ request.user.get_full_name|default:request.user.username }}
                     </strong>
 
-                    <small>
-                        {{ request.user.get_role_display|default:"Administrator" }}
-                    </small>
+                    <span>
+                        {{ request.user.get_role_display|default:"Staff" }}
+                    </span>
+
                 </div>
 
             </div>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
-            <form method="post" action="{% url 'logout' %}">
-                {% csrf_token %}
 
-                <button type="submit" class="logout">
+<!-- 13.2 LOGOUT -->
 
-                    <svg viewBox="0 0 24 24"
-                         width="18"
-                         height="18"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="2">
+<form method="post"
+      action="{% url 'logout' %}"
+      class="logout-form">
 
-                        <path d="M10 17l5-5-5-5"/>
-                        <path d="M15 12H3"/>
-                        <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
+    {% csrf_token %}
 
-                    </svg>
+    <button type="submit"
+            class="nav-link logout-link"
+            title="Logout">
 
-                    <span>Sign out</span>
+        <i class="fa-solid fa-right-from-bracket"
+           aria-hidden="true"></i>
 
-                </button>
-            </form>
+        <span>Logout</span>
 
-<<<<<<< HEAD
-=======
->>>>>>> 347d811 (first commit)
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+    </button>
+
+</form>
+
+
         </div>
 
     </aside>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-    <!-- MAIN APPLICATION -->
-=======
-    <!-- MAIN CONTENT -->
->>>>>>> 347d811 (first commit)
-=======
-    <!-- MAIN APPLICATION -->
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+
+    <!-- =================================================
+         END OF APPLICATION SIDEBAR
+    ================================================== -->
+
+
+    <!-- =================================================
+         14. MAIN APPLICATION WORKSPACE
+    ================================================== -->
+
     <main class="main">
 
-        <!-- TOP HEADER -->
+
+        <!-- =============================================
+             15. APPLICATION TOP HEADER
+        ============================================== -->
+
         <header class="top-header">
 
+
+            <!-- =========================================
+                 15.1 HEADER LEFT SECTION
+            ========================================== -->
+
             <div class="header-left">
-<<<<<<< HEAD
-<<<<<<< HEAD
-                <span class="header-title">Datus IB PYP</span>
-                <small>School Report Management</small>
-            </div>
 
-            <!-- HEADER ACTIONS -->
-            <div class="header-actions">
 
-                <!-- NOTIFICATIONS -->
-                <div class="notification-wrapper">
+                <!-- SIDEBAR TOGGLE BUTTON -->
 
-                    <button class="header-icon"
-                            id="notificationButton"
-                            type="button"
-                            aria-label="Notifications"
-                            aria-expanded="false"
-                            title="Notifications">
+                <button
+                    type="button"
+                    class="sidebar-toggle"
+                    id="sidebarToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="true"
+                    aria-controls="appSidebar"
+                >
 
-                        <svg viewBox="0 0 24 24"
-                             width="21"
-                             height="21"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="1.8">
-
-                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-                            <path d="M10 21h4"/>
-
-                        </svg>
-
-                        <span class="notification-dot"></span>
-
-                    </button>
-
-                    <!-- NOTIFICATION DROPDOWN -->
-                    <div class="notification-panel" id="notificationPanel" hidden>
-
-                        <div class="notification-heading">
-                            <strong>Notifications</strong>
-                            <span>Updates</span>
-                        </div>
-
-                        <div class="notification-empty">
-                            <span class="notification-empty-icon">♧</span>
-                            <strong>You're all caught up!</strong>
-                            <small>New notifications will appear here.</small>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- THEME SWITCH -->
-                <button class="header-icon"
-                        id="themeToggle"
-                        type="button"
-                        aria-label="Switch theme"
-                        title="Switch theme">
-=======
-
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
-                <span class="header-title">Datus IB PYP</span>
-                <small>School Report Management</small>
-            </div>
-
-            <!-- HEADER ACTIONS -->
-            <div class="header-actions">
-
-                <!-- NOTIFICATIONS -->
-                <div class="notification-wrapper">
-
-                    <button class="header-icon"
-                            id="notificationButton"
-                            type="button"
-                            aria-label="Notifications"
-                            aria-expanded="false"
-                            title="Notifications">
-
-                        <svg viewBox="0 0 24 24"
-                             width="21"
-                             height="21"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="1.8">
-
-                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-                            <path d="M10 21h4"/>
-
-                        </svg>
-
-                        <span class="notification-dot"></span>
-
-                    </button>
-
-                    <!-- NOTIFICATION DROPDOWN -->
-                    <div class="notification-panel" id="notificationPanel" hidden>
-
-                        <div class="notification-heading">
-                            <strong>Notifications</strong>
-                            <span>Updates</span>
-                        </div>
-
-                        <div class="notification-empty">
-                            <span class="notification-empty-icon">♧</span>
-                            <strong>You're all caught up!</strong>
-                            <small>New notifications will appear here.</small>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- THEME SWITCH -->
-                <button class="header-icon"
-                        id="themeToggle"
-                        type="button"
-<<<<<<< HEAD
-                        title="Switch theme"
-                        aria-label="Switch theme">
->>>>>>> 347d811 (first commit)
-=======
-                        aria-label="Switch theme"
-                        title="Switch theme">
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
-
-                    <svg id="themeIcon"
-                         viewBox="0 0 24 24"
-                         width="21"
-                         height="21"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.8">
-
-                        <circle cx="12" cy="12" r="4"/>
-<<<<<<< HEAD
-<<<<<<< HEAD
-                        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
-=======
-
-                        <path d="M12 2v2m0 16v2
-                                 M4.93 4.93l1.42 1.42
-                                 m11.3 11.3 1.42 1.42
-                                 M2 12h2m16 0h2
-                                 M4.93 19.07l1.42-1.42
-                                 m11.3-11.3 1.42-1.42"/>
->>>>>>> 347d811 (first commit)
-=======
-                        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
-
-                    </svg>
+                    <i class="fa-solid fa-bars"
+                       aria-hidden="true"></i>
 
                 </button>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
-                <!-- HEADER USER PROFILE -->
-                <a href="{% url 'profile' %}"
-                   class="header-profile"
-                   title="My Profile">
-<<<<<<< HEAD
-=======
 
-                <!-- Logged-in User -->
-                <div class="header-user">
->>>>>>> 347d811 (first commit)
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+                <!-- APPLICATION HEADER TITLE -->
 
-                    <span class="profile-avatar">
-                        {{ request.user.username|first|upper }}
+                <div class="header-heading">
+
+                    <span class="header-eyebrow">
+                        DATUS SCHOOLS COMPLEX
                     </span>
 
-                    <span class="profile-name">
-                        {{ request.user.first_name|default:request.user.username }}
-                    </span>
+                    <h1>Report Management</h1>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-                </a>
-=======
                 </div>
 
+            </div>
 
-                <!-- Sign Out -->
-                <form method="post" action="{% url 'logout' %}" class="header-logout">
 
-                    {% csrf_token %}
+            <!-- =========================================
+                 15.2 HEADER ACTIONS
+            ========================================== -->
 
-                    <button type="submit" class="logout-button">
+            <div class="header-actions">
 
-                        <svg viewBox="0 0 24 24"
-                             width="18"
-                             height="18"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="2">
 
-                            <path d="M10 17l5-5-5-5"/>
-                            <path d="M15 12H3"/>
-                            <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
+                <!-- =====================================
+                     15.3 NOTIFICATIONS
+                ====================================== -->
 
-                        </svg>
+                <div class="notification-wrapper">
 
-                        <span>Sign Out</span>
+
+                    <!-- NOTIFICATION BUTTON -->
+
+                    <button
+                        type="button"
+                        class="header-action-btn"
+                        id="notificationToggle"
+                        aria-label="Notifications"
+                        aria-expanded="false"
+                        aria-controls="notificationPanel"
+                        title="Notifications"
+                    >
+
+                        <i class="fa-regular fa-bell"
+                           aria-hidden="true"></i>
+
+                        <span class="notification-indicator"
+                              hidden>
+                        </span>
 
                     </button>
 
-                </form>
->>>>>>> 347d811 (first commit)
-=======
-                </a>
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+
+                    <!-- NOTIFICATION DROPDOWN PANEL -->
+
+                    <div
+                        class="notification-panel"
+                        id="notificationPanel"
+                        hidden
+                    >
+
+                        <div class="notification-heading">
+
+                            <strong>Notifications</strong>
+
+                            <span>Recent activity</span>
+
+                        </div>
+
+
+                        <!-- EMPTY NOTIFICATION STATE -->
+
+                        <div class="notification-empty">
+
+                            <i class="fa-regular fa-bell notification-empty-icon"
+                               aria-hidden="true"></i>
+
+                            <strong>
+                                You're all caught up!
+                            </strong>
+
+                            <small>
+                                New system notifications
+                                will appear here.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+                     15.4 DARK AND LIGHT MODE TOGGLE
+                ====================================== -->
+
+                <button
+                    type="button"
+                    class="header-action-btn theme-toggle"
+                    id="themeToggle"
+                    aria-label="Switch theme"
+                    title="Switch theme"
+                >
+
+                    <i class="fa-solid fa-moon"
+                       aria-hidden="true"></i>
+
+                </button>
+
+
+                <!-- =====================================
+                     15.5 HEADER USER PROFILE
+                ====================================== -->
+
+                <div class="header-user">
+
+
+                    <!-- USER NAME AND ROLE -->
+
+                    <div class="header-user-details">
+
+                        <strong>
+                            {{ request.user.get_full_name|default:request.user.username }}
+                        </strong>
+
+                        <span>
+                            {{ request.user.get_role_display|default:"Staff" }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- USER AVATAR -->
+
+                    <div class="user-avatar header-avatar"
+                         aria-hidden="true">
+
+                        {{ request.user.username|first|upper }}
+
+                    </div>
+
+                </div>
 
             </div>
 
         </header>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 
->>>>>>> 347d811 (first commit)
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+        <!-- =============================================
+             END OF APPLICATION TOP HEADER
+        ============================================== -->
+
+
+        <!-- =============================================
+             16. DJANGO SYSTEM MESSAGES
+        ============================================== -->
+
+        {% if messages %}
+
+            <div class="messages">
+
+                {% for message in messages %}
+
+                    <div class="message {{ message.tags }}"
+                         role="status">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- =============================================
+             17. AUTHENTICATED PAGE CONTENT CONTAINER
+        ============================================== -->
+
+        <div id="page-content">
+
+
 {% else %}
 
-    <!-- AUTHENTICATION PAGES -->
-    <main class="auth-main">
-
-{% endif %}
-
-<<<<<<< HEAD
-<<<<<<< HEAD
-        <!-- DJANGO MESSAGES -->
-        {% if messages %}
-
-            <div class="messages">
-
-                {% for message in messages %}
-
-                    <div class="message {{ message.tags }}">
-                        {{ message }}
-                    </div>
-
-                {% endfor %}
-
-            </div>
-
-        {% endif %}
-
-        <!-- PAGE CONTENT -->
-        {% block content %}
-        {% endblock %}
-
-        <!-- FOOTER -->
-        <footer class="site-footer">
-
-            <div class="footer-content">
-
-                <div class="footer-bottom">
-
-                    <span>
-                        &copy; {% now "Y" %} Datus Complex School IB PYP.
-                        All rights reserved.
-                    </span>
-
-                    <span>
-                        Powered by Datus Digital Systems
-                    </span>
-
-                </div>
-
-            </div>
-
-        </footer>
-
-    </main>
-=======
-=======
-        <!-- DJANGO MESSAGES -->
-        {% if messages %}
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
-
-            <div class="messages">
-
-                {% for message in messages %}
-
-                    <div class="message {{ message.tags }}">
-                        {{ message }}
-                    </div>
-
-                {% endfor %}
-
-            </div>
-
-        {% endif %}
-
-        <!-- PAGE CONTENT -->
-        {% block content %}
-        {% endblock %}
-
-        <!-- FOOTER -->
-        <footer class="site-footer">
-
-            <div class="footer-content">
-
-<<<<<<< HEAD
->>>>>>> 347d811 (first commit)
-=======
-                <div class="footer-bottom">
-
-                    <span>
-                        &copy; {% now "Y" %} Datus Complex School IB PYP.
-                        All rights reserved.
-                    </span>
-
-                    <span>
-                        Powered by Datus Digital Systems
-                    </span>
-
-                </div>
-
-            </div>
-
-        </footer>
-
-    </main>
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
-
-{% if request.user.is_authenticated %}
-</div>
-{% endif %}
-
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 
 <!-- =====================================================
-     JAVASCRIPT FUNCTIONALITY
-===================================================== -->
+     18. UNAUTHENTICATED APPLICATION LAYOUT
 
-<script>
+     Login and other authentication pages.
+====================================================== -->
 
-document.addEventListener("DOMContentLoaded", function () {
+<main class="auth-main">
 
-    /* ==========================================
-       1. DARK / LIGHT THEME
-    ========================================== */
 
-    const themeToggle = document.getElementById("themeToggle");
-    const themeIcon = document.getElementById("themeIcon");
+    <!-- 18.1 AUTHENTICATION MESSAGES -->
 
-    function updateThemeIcon(theme) {
+    {% if messages %}
 
-        if (!themeIcon) return;
+        <div class="messages">
 
-        if (theme === "dark") {
+            {% for message in messages %}
 
-            // Moon icon
-            themeIcon.innerHTML = `
-                <path d="M20.9 13A9 9 0 0 1 11 3.1
-                         9 9 0 1 0 20.9 13z"/>
-            `;
+                <div class="message {{ message.tags }}"
+                     role="status">
 
-        } else {
+                    {{ message }}
 
-            // Sun icon
-            themeIcon.innerHTML = `
-                <circle cx="12" cy="12" r="4"/>
-                <path d="M12 2v2m0 16v2
-                         M4.93 4.93l1.42 1.42
-                         m11.3 11.3 1.42 1.42
-                         M2 12h2m16 0h2
-                         M4.93 19.07l1.42-1.42
-                         m11.3-11.3 1.42-1.42"/>
-            `;
+                </div>
 
-        }
-    }
+            {% endfor %}
 
-    let currentTheme =
-        document.documentElement.getAttribute("data-theme") || "light";
+        </div>
 
-    updateThemeIcon(currentTheme);
+    {% endif %}
 
-    themeToggle?.addEventListener("click", function () {
 
-        currentTheme = currentTheme === "light" ? "dark" : "light";
+{% endif %}
 
-        document.documentElement.setAttribute("data-theme", currentTheme);
 
-        try {
-            localStorage.setItem("datus-theme", currentTheme);
-        } catch (error) {
-            console.warn("Could not save theme preference.");
-        }
+<!-- =====================================================
+     19. MAIN DJANGO CONTENT BLOCK
 
-        updateThemeIcon(currentTheme);
+     Dashboard and all other application pages
+     are rendered inside this block.
 
-    });
+     IMPORTANT:
+     Maintain only one content block in base.html.
+====================================================== -->
 
+{% block content %}
+{% endblock %}
 
-    /* ==========================================
-       2. NOTIFICATION SOUND PREFERENCE
-    ========================================== */
 
-    const soundToggle = document.getElementById("soundToggle");
-    const soundIcon = document.getElementById("soundIcon");
+<!-- =====================================================
+     20. CLOSE AUTHENTICATED APPLICATION CONTENT
+====================================================== -->
 
-    let soundEnabled = true;
+{% if request.user.is_authenticated %}
 
-    try {
-        soundEnabled = localStorage.getItem("datus-sound") !== "false";
-    } catch (error) {
-        soundEnabled = true;
-    }
+        </div>
 
-    function updateSoundIcon() {
 
-        if (!soundIcon) return;
+        <!-- =============================================
+             21. APPLICATION FOOTER
+        ============================================== -->
 
-        if (soundEnabled) {
+        <footer class="app-footer">
 
-            soundIcon.innerHTML = `
-                <path d="M11 5 6 9H3v6h3l5 4z"/>
-                <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
-                <path d="M19 5a10 10 0 0 1 0 14"/>
-            `;
+            <div class="footer-bottom">
 
-        } else {
 
-            soundIcon.innerHTML = `
-                <path d="M11 5 6 9H3v6h3l5 4z"/>
-                <path d="m17 9 5 6m0-6-5 6"/>
-            `;
+                <!-- 21.1 COPYRIGHT INFORMATION -->
 
-        }
+                <div class="footer-copyright">
 
-        soundToggle?.classList.toggle("active", soundEnabled);
+                    <span>
 
-        soundToggle?.setAttribute(
-            "aria-label",
-            soundEnabled ? "Turn notification sound off" : "Turn notification sound on"
-        );
+                        &copy; {% now "Y" %}
+                        Datus International School.
 
-        soundToggle?.setAttribute(
-            "title",
-            soundEnabled ? "Notification sound on" : "Notification sound off"
-        );
+                    </span>
 
-    }
+                    <span>All rights reserved.</span>
 
-    updateSoundIcon();
+                </div>
 
-    soundToggle?.addEventListener("click", function () {
 
-        soundEnabled = !soundEnabled;
+                <!-- 21.2 FOOTER NAVIGATION -->
 
-        try {
-            localStorage.setItem("datus-sound", String(soundEnabled));
-        } catch (error) {
-            console.warn("Could not save sound preference.");
-        }
+                <nav class="footer-navigation"
+                     aria-label="Footer navigation">
 
-        updateSoundIcon();
+                    <a href="#">Privacy</a>
 
-    });
+                    <a href="#">Security</a>
 
+                    <a href="#">Help</a>
 
-    /* ==========================================
-       3. NOTIFICATIONS
-    ========================================== */
 
-    const notificationButton =
-        document.getElementById("notificationButton");
+                    <!-- SECURE PORTAL INDICATOR -->
 
-    notificationButton?.addEventListener("click", function () {
+                    <span class="footer-secure">
 
-        alert("Your notifications will appear here.");
+                        <i class="fa-solid fa-shield-halved"
+                           aria-hidden="true"></i>
 
-    });
+                        Secure School Portal
 
+                    </span>
 
-    /* ==========================================
-       4. AUTOMATIC MESSAGE DISMISSAL
-    ========================================== */
+                </nav>
 
-    const messages = document.querySelectorAll(
-        ".messages .message, .messages .alert"
-    );
+            </div>
 
-    messages.forEach(function (message) {
+        </footer>
 
-        setTimeout(function () {
 
-            message.style.transition = "opacity 0.4s ease";
-            message.style.opacity = "0";
+        <!-- END OF APPLICATION FOOTER -->
 
-            setTimeout(function () {
-                message.remove();
-            }, 400);
 
-        }, 6000);
+    </main>
 
-    });
+</div>
 
 
-    /* ==========================================
-       5. CONFIRM LOGOUT
-    ========================================== */
+{% else %}
 
-    const logoutForms = document.querySelectorAll(".header-logout");
 
-    logoutForms.forEach(function (form) {
+<!-- =====================================================
+     22. CLOSE AUTHENTICATION LAYOUT
+====================================================== -->
 
-        form.addEventListener("submit", function (event) {
+</main>
 
-            const confirmed = confirm(
-                "Are you sure you want to sign out?"
-            );
 
-            if (!confirmed) {
-                event.preventDefault();
-            }
+{% endif %}
 
-        });
 
-    });
+<!-- =====================================================
+     23. GLOBAL APPLICATION JAVASCRIPT
 
-});
+     Sidebar toggle
+     Mobile sidebar
+     Theme switching
+     Notifications
+     Shared application interactions
+====================================================== -->
 
+<script
+    src="{% static 'js/app.js' %}"
+    defer>
 </script>
 
->>>>>>> 347d811 (first commit)
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+
+<!-- =====================================================
+     24. PAGE-SPECIFIC JAVASCRIPT
+====================================================== -->
+
+{% block extra_js %}
+{% endblock %}
+
+
+<!-- =====================================================
+     END OF BASE.HTML
+     DATUS INTERNATIONAL SCHOOL
+     IB PYP REPORT DELIVERY SYSTEM
+====================================================== -->
+
 </body>
+
 </html>

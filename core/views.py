@@ -1,9 +1,19 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
+
+# =========================================================
+# DATUS INTERNATIONAL SCHOOL
+# IB PYP REPORT DELIVERY SYSTEM
+#
+# FILE: core/views.py
+# DESCRIPTION: Application views and business logic
+# =========================================================
+
+
+# =========================================================
+# 01. IMPORTS
+# =========================================================
 
 from datetime import datetime
-from io import BytesIO
-
+from openpyxl import load_workbook, Workbook
 from django import forms
 from django.conf import settings
 from django.contrib import messages
@@ -11,34 +21,19 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.mail import EmailMessage
 from django.core.validators import validate_email
-=======
-=======
-
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
-from datetime import datetime
-from io import BytesIO
-
-from django import forms
-from django.conf import settings
-from django.contrib import messages
-from django.contrib.auth.decorators import login_required
-from django.core.exceptions import ValidationError
-from django.core.mail import EmailMessage
-<<<<<<< HEAD
->>>>>>> 347d811 (first commit)
-=======
-from django.core.validators import validate_email
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 from django.db import transaction
 from django.db.models import Count, Q
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
-<<<<<<< HEAD
-<<<<<<< HEAD
+from django.db import transaction
+from django.db.models.deletion import ProtectedError, RestrictedError
 
-from openpyxl import load_workbook, Workbook
+
+# =========================================================
+# 02. MODEL IMPORTS
+# =========================================================
 
 from .models import (
     User,
@@ -53,6 +48,11 @@ from .models import (
     AuditEvent,
 )
 
+
+# =========================================================
+# 03. FORM IMPORTS
+# =========================================================
+
 from .forms import (
     StudentForm,
     EnrollmentForm,
@@ -63,26 +63,50 @@ from .forms import (
     ReportReviewForm,
 )
 
+
+# =========================================================
+# 04. DECORATORS AND UTILITIES
+# =========================================================
+
 from .decorators import admin_required
 from .utils import extract_pdf_text, find_student_match
 
 
 # =========================================================
-# HELPER FUNCTIONS
+# 05. HELPER FUNCTIONS
 # =========================================================
 
+
+# ---------------------------------------------------------
+# 05.1 CHECK ADMINISTRATOR ACCESS
+# ---------------------------------------------------------
+
 def is_admin(user):
+
     return user.is_superuser or user.role == "ADMIN"
 
 
+# ---------------------------------------------------------
+# 05.2 GET TEACHER CLASS ASSIGNMENTS
+# ---------------------------------------------------------
+
 def teacher_class_ids(user, year):
+
     return TeacherAssignment.objects.filter(
         teacher=user,
         academic_year=year
-    ).values_list("school_class_id", flat=True)
+    ).values_list(
+        "school_class_id",
+        flat=True
+    )
 
+
+# ---------------------------------------------------------
+# 05.3 CHECK TEACHER ACCESS
+# ---------------------------------------------------------
 
 def teacher_has_access(user, school_class, year):
+
     if is_admin(user):
         return True
 
@@ -93,16 +117,35 @@ def teacher_has_access(user, school_class, year):
     ).exists()
 
 
+# ---------------------------------------------------------
+# 05.4 GET SELECTED ACADEMIC YEAR
+# ---------------------------------------------------------
+
 def get_selected_year(request):
-    year_id = request.GET.get("year") or request.POST.get("year")
+
+    year_id = (
+        request.GET.get("year")
+        or request.POST.get("year")
+    )
 
     if year_id:
-        return get_object_or_404(AcademicYear, pk=year_id)
 
-    return AcademicYear.objects.filter(current=True).first()
+        return get_object_or_404(
+            AcademicYear,
+            pk=year_id
+        )
 
+    return AcademicYear.objects.filter(
+        current=True
+    ).first()
+
+
+# ---------------------------------------------------------
+# 05.5 CREATE AUDIT EVENT
+# ---------------------------------------------------------
 
 def create_audit(request, action, details=""):
+
     AuditEvent.objects.create(
         actor=request.user,
         action=action,
@@ -110,7 +153,12 @@ def create_audit(request, action, details=""):
     )
 
 
+# ---------------------------------------------------------
+# 05.6 GET ACCESSIBLE REPORTS
+# ---------------------------------------------------------
+
 def get_accessible_reports(user):
+
     reports = AcademicReport.objects.select_related(
         "enrollment__student",
         "enrollment__school_class",
@@ -119,15 +167,20 @@ def get_accessible_reports(user):
     )
 
     if is_admin(user):
+
         return reports
 
     assignments = TeacherAssignment.objects.filter(
         teacher=user
-    ).values_list("school_class_id", "academic_year_id")
+    ).values_list(
+        "school_class_id",
+        "academic_year_id"
+    )
 
     permission_filter = Q(pk__in=[])
 
     for class_id, year_id in assignments:
+
         permission_filter |= Q(
             enrollment__school_class_id=class_id,
             enrollment__academic_year_id=year_id
@@ -136,143 +189,255 @@ def get_accessible_reports(user):
     return reports.filter(permission_filter)
 
 
-def valid_pdf(uploaded_file, max_size=20 * 1024 * 1024):
+# ---------------------------------------------------------
+# 05.7 VALIDATE PDF FILES
+# ---------------------------------------------------------
+
+def valid_pdf(
+    uploaded_file,
+    max_size=20 * 1024 * 1024
+):
+
     """
-    Check PDF extension, file size and PDF signature.
-    Maximum file size: 20 MB.
+    Validate PDF extension, file size and file signature.
+    Maximum permitted file size: 20 MB.
     """
 
     if not uploaded_file:
+
         return False
 
     if not uploaded_file.name.lower().endswith(".pdf"):
+
         return False
 
     if uploaded_file.size > max_size:
+
         return False
 
     try:
+
         uploaded_file.seek(0)
+
         signature = uploaded_file.read(5)
+
         uploaded_file.seek(0)
 
         return signature == b"%PDF-"
 
     except Exception:
+
         return False
 
 
+# ---------------------------------------------------------
+# 05.8 VALIDATE EMAIL RECIPIENTS
+# ---------------------------------------------------------
+
 def clean_email_addresses(*addresses):
+
     """
-    Remove blank and duplicate addresses and validate the remaining ones.
+    Remove blank and duplicate email addresses.
+    Validate each recipient before sending reports.
     """
 
     recipients = []
     seen = set()
 
     for address in addresses:
+
         address = (address or "").strip()
 
         if not address:
+
             continue
 
         key = address.casefold()
 
         if key in seen:
+
             continue
 
         validate_email(address)
 
         seen.add(key)
+
         recipients.append(address)
 
     return recipients
 
 
 # =========================================================
-# PROFILE
+# 06. USER PROFILE
 # =========================================================
 
 @login_required
 def profile(request):
-    return render(request, "core/profile.html")
+
+    return render(
+        request,
+        "core/profile.html"
+    )
 
 
 # =========================================================
-# DASHBOARD
+# 07. MAIN DASHBOARD
 # =========================================================
 
 @login_required
 def dashboard(request):
 
+    # -----------------------------------------------------
+    # 07.1 ACADEMIC YEAR
+    # -----------------------------------------------------
+
     years = AcademicYear.objects.all()
+
     year = get_selected_year(request)
 
-    classes = SchoolClass.objects.filter(active=True)
+
+    # -----------------------------------------------------
+    # 07.2 ACTIVE SCHOOL CLASSES
+    # -----------------------------------------------------
+
+    classes = SchoolClass.objects.filter(
+        active=True
+    )
 
     if year and not is_admin(request.user):
+
         classes = classes.filter(
-            id__in=teacher_class_ids(request.user, year)
+            id__in=teacher_class_ids(
+                request.user,
+                year
+            )
         )
 
     rows = []
 
+
+    # -----------------------------------------------------
+    # 07.3 DASHBOARD STATISTICS
+    # -----------------------------------------------------
+
     if year:
 
-        class_ids = list(classes.values_list("id", flat=True))
-
-        enrollment_counts = dict(
-            Enrollment.objects.filter(
-                academic_year=year,
-                school_class_id__in=class_ids
-            ).values_list("school_class_id").annotate(
-                total=Count("id")
+        class_ids = list(
+            classes.values_list(
+                "id",
+                flat=True
             )
         )
 
-        report_counts = dict(
-            AcademicReport.objects.filter(
+
+        # STUDENT ENROLMENT COUNTS
+
+        enrollment_counts = {
+
+            item["school_class_id"]: item["total"]
+
+            for item in Enrollment.objects.filter(
+                academic_year=year,
+                school_class_id__in=class_ids
+            ).values(
+                "school_class_id"
+            ).annotate(
+                total=Count("id")
+            )
+
+        }
+
+
+        # UPLOADED REPORT COUNTS
+
+        report_counts = {
+
+            item["enrollment__school_class_id"]:
+                item["total"]
+
+            for item in AcademicReport.objects.filter(
                 enrollment__academic_year=year,
                 enrollment__school_class_id__in=class_ids
-            ).values_list(
+            ).values(
                 "enrollment__school_class_id"
-            ).annotate(total=Count("id"))
-        )
+            ).annotate(
+                total=Count("id")
+            )
 
-        sent_counts = dict(
-            EmailLog.objects.filter(
+        }
+
+
+        # SENT EMAIL COUNTS
+
+        sent_counts = {
+
+            item["batch__school_class_id"]:
+                item["total"]
+
+            for item in EmailLog.objects.filter(
                 batch__academic_year=year,
                 batch__school_class_id__in=class_ids,
                 status=EmailLog.Status.SENT
-            ).values_list(
+            ).values(
                 "batch__school_class_id"
-            ).annotate(total=Count("id"))
-        )
+            ).annotate(
+                total=Count("id")
+            )
+
+        }
+
+
+        # -------------------------------------------------
+        # 07.4 CLASS MANAGEMENT CARDS
+        # -------------------------------------------------
 
         for school_class in classes:
 
             rows.append({
+
                 "class": school_class,
+
                 "students": enrollment_counts.get(
-                    school_class.id, 0
+                    school_class.id,
+                    0
                 ),
+
                 "reports": report_counts.get(
-                    school_class.id, 0
+                    school_class.id,
+                    0
                 ),
+
                 "sent": sent_counts.get(
-                    school_class.id, 0
-                )
+                    school_class.id,
+                    0
+                ),
+
             })
+
+
+        # -------------------------------------------------
+        # 07.5 TOTAL STUDENTS
+        # -------------------------------------------------
 
         students = Enrollment.objects.filter(
             academic_year=year,
             school_class_id__in=class_ids
         ).count()
 
+
+        # -------------------------------------------------
+        # 07.6 TOTAL REPORTS
+        # -------------------------------------------------
+
         reports = AcademicReport.objects.filter(
             enrollment__academic_year=year,
             enrollment__school_class_id__in=class_ids
         ).count()
+
+
+        # -------------------------------------------------
+        # 07.7 TOTAL EMAILS SENT
+        # -------------------------------------------------
 
         sent = EmailLog.objects.filter(
             batch__academic_year=year,
@@ -281,9 +446,18 @@ def dashboard(request):
         ).count()
 
     else:
-        students = reports = sent = 0
+
+        students = 0
+        reports = 0
+        sent = 0
+
+
+    # -----------------------------------------------------
+    # 07.8 DASHBOARD CONTEXT
+    # -----------------------------------------------------
 
     context = {
+
         "years": years,
         "year": year,
         "rows": rows,
@@ -291,13 +465,23 @@ def dashboard(request):
         "reports": reports,
         "sent": sent,
         "is_admin": is_admin(request.user),
+
     }
 
-    return render(request, "core/dashboard.html", context)
+
+    # -----------------------------------------------------
+    # 07.9 RENDER DASHBOARD
+    # -----------------------------------------------------
+
+    return render(
+        request,
+        "core/dashboard.html",
+        context
+    )
 
 
 # =========================================================
-# CLASS DETAILS
+# 08. CLASS DETAILS
 # =========================================================
 
 @login_required
@@ -310,392 +494,115 @@ def class_detail(request, pk):
 
     year = get_selected_year(request)
 
+
+    # -----------------------------------------------------
+    # 08.1 VALIDATE ACADEMIC YEAR
+    # -----------------------------------------------------
+
     if not year:
+
         messages.warning(
             request,
             "Create an academic year first."
         )
+
         return redirect("dashboard")
 
-    if not teacher_has_access(request.user, school_class, year):
+
+    # -----------------------------------------------------
+    # 08.2 VALIDATE CLASS ACCESS
+    # -----------------------------------------------------
+
+    if not teacher_has_access(
+        request.user,
+        school_class,
+        year
+    ):
+
         messages.error(
             request,
-            "You are not assigned to this class for the selected academic year."
-        )
-        return redirect("dashboard")
-
-    enrollments = Enrollment.objects.filter(
-        school_class=school_class,
-        academic_year=year
-    ).select_related("student", "school_class", "academic_year")
-
-    query = request.GET.get("q", "").strip()
-
-    if query:
-        enrollments = enrollments.filter(
-            student__full_name__icontains=query
-        )
-
-    context = {
-        "school_class": school_class,
-        "year": year,
-        "enrollments": enrollments,
-        "q": query,
-        "is_admin": is_admin(request.user),
-    }
-
-    return render(request, "core/class_detail.html", context)
-
-
-# =========================================================
-# STUDENT MANAGEMENT
-# =========================================================
-=======
-=======
-
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
-from openpyxl import load_workbook, Workbook
-
-from .models import (
-    User,
-    SchoolClass,
-    AcademicYear,
-    Student,
-    Enrollment,
-    TeacherAssignment,
-    AcademicReport,
-    EmailBatch,
-    EmailLog,
-    AuditEvent,
-)
-
-from .forms import (
-    StudentForm,
-    EnrollmentForm,
-    AcademicYearForm,
-    UserCreateForm,
-    TeacherAssignmentForm,
-    ReportUploadForm,
-    ReportReviewForm,
-)
-
-from .decorators import admin_required
-from .utils import extract_pdf_text, find_student_match
-
-
-# =========================================================
-# HELPER FUNCTIONS
-# =========================================================
-
-def is_admin(user):
-    return user.is_superuser or user.role == "ADMIN"
-
-
-def teacher_class_ids(user, year):
-    return TeacherAssignment.objects.filter(
-        teacher=user,
-        academic_year=year
-    ).values_list("school_class_id", flat=True)
-
-
-def teacher_has_access(user, school_class, year):
-    if is_admin(user):
-        return True
-
-    return TeacherAssignment.objects.filter(
-        teacher=user,
-        school_class=school_class,
-        academic_year=year
-    ).exists()
-
-
-def get_selected_year(request):
-    year_id = request.GET.get("year") or request.POST.get("year")
-
-    if year_id:
-        return get_object_or_404(AcademicYear, pk=year_id)
-
-    return AcademicYear.objects.filter(current=True).first()
-
-
-def create_audit(request, action, details=""):
-    AuditEvent.objects.create(
-        actor=request.user,
-        action=action,
-        details=str(details)
-    )
-
-
-def get_accessible_reports(user):
-    reports = AcademicReport.objects.select_related(
-        "enrollment__student",
-        "enrollment__school_class",
-        "enrollment__academic_year",
-        "uploaded_by"
-    )
-
-    if is_admin(user):
-        return reports
-
-    assignments = TeacherAssignment.objects.filter(
-        teacher=user
-    ).values_list("school_class_id", "academic_year_id")
-
-    permission_filter = Q(pk__in=[])
-
-    for class_id, year_id in assignments:
-        permission_filter |= Q(
-            enrollment__school_class_id=class_id,
-            enrollment__academic_year_id=year_id
-        )
-
-    return reports.filter(permission_filter)
-
-
-def valid_pdf(uploaded_file, max_size=20 * 1024 * 1024):
-    """
-    Check PDF extension, file size and PDF signature.
-    Maximum file size: 20 MB.
-    """
-
-    if not uploaded_file:
-        return False
-
-    if not uploaded_file.name.lower().endswith(".pdf"):
-        return False
-
-    if uploaded_file.size > max_size:
-        return False
-
-    try:
-        uploaded_file.seek(0)
-        signature = uploaded_file.read(5)
-        uploaded_file.seek(0)
-
-        return signature == b"%PDF-"
-
-    except Exception:
-        return False
-
-
-def clean_email_addresses(*addresses):
-    """
-    Remove blank and duplicate addresses and validate the remaining ones.
-    """
-
-    recipients = []
-    seen = set()
-
-    for address in addresses:
-        address = (address or "").strip()
-
-        if not address:
-            continue
-
-        key = address.casefold()
-
-        if key in seen:
-            continue
-
-        validate_email(address)
-
-        seen.add(key)
-        recipients.append(address)
-
-    return recipients
-
-
-# =========================================================
-# PROFILE
-# =========================================================
-
-@login_required
-def profile(request):
-    return render(request, "core/profile.html")
-
-
-# =========================================================
-# DASHBOARD
-# =========================================================
-
-@login_required
-def dashboard(request):
-
-    years = AcademicYear.objects.all()
-    year = get_selected_year(request)
-
-    classes = SchoolClass.objects.filter(active=True)
-
-    if year and not is_admin(request.user):
-        classes = classes.filter(
-            id__in=teacher_class_ids(request.user, year)
-        )
-
-    rows = []
-
-    if year:
-
-        class_ids = list(classes.values_list("id", flat=True))
-
-        enrollment_counts = dict(
-            Enrollment.objects.filter(
-                academic_year=year,
-                school_class_id__in=class_ids
-            ).values_list("school_class_id").annotate(
-                total=Count("id")
+            (
+                "You are not assigned to this class "
+                "for the selected academic year."
             )
         )
 
-        report_counts = dict(
-            AcademicReport.objects.filter(
-                enrollment__academic_year=year,
-                enrollment__school_class_id__in=class_ids
-            ).values_list(
-                "enrollment__school_class_id"
-            ).annotate(total=Count("id"))
-        )
-
-        sent_counts = dict(
-            EmailLog.objects.filter(
-                batch__academic_year=year,
-                batch__school_class_id__in=class_ids,
-                status=EmailLog.Status.SENT
-            ).values_list(
-                "batch__school_class_id"
-            ).annotate(total=Count("id"))
-        )
-
-        for school_class in classes:
-
-            rows.append({
-                "class": school_class,
-                "students": enrollment_counts.get(
-                    school_class.id, 0
-                ),
-                "reports": report_counts.get(
-                    school_class.id, 0
-                ),
-                "sent": sent_counts.get(
-                    school_class.id, 0
-                )
-            })
-
-        students = Enrollment.objects.filter(
-            academic_year=year,
-            school_class_id__in=class_ids
-        ).count()
-
-        reports = AcademicReport.objects.filter(
-            enrollment__academic_year=year,
-            enrollment__school_class_id__in=class_ids
-        ).count()
-
-        sent = EmailLog.objects.filter(
-            batch__academic_year=year,
-            batch__school_class_id__in=class_ids,
-            status=EmailLog.Status.SENT
-        ).count()
-
-    else:
-        students = reports = sent = 0
-
-    context = {
-        "years": years,
-        "year": year,
-        "rows": rows,
-        "students": students,
-        "reports": reports,
-        "sent": sent,
-        "is_admin": is_admin(request.user),
-    }
-
-    return render(request, "core/dashboard.html", context)
-
-
-# =========================================================
-# CLASS DETAILS
-# =========================================================
-
-@login_required
-<<<<<<< HEAD
-def class_detail(request,pk):
-    school_class=get_object_or_404(SchoolClass,pk=pk)
-    year=get_object_or_404(AcademicYear,pk=request.GET.get("year")) if request.GET.get("year") else AcademicYear.objects.filter(current=True).first()
-    if not year: messages.warning(request,"Create an academic year first."); return redirect("dashboard")
-    if not is_admin(request.user) and not TeacherAssignment.objects.filter(teacher=request.user,school_class=school_class,academic_year=year).exists():
-        messages.error(request,"You are not assigned to this class for the selected academic year."); return redirect("dashboard")
-    enrollments=Enrollment.objects.filter(school_class=school_class,academic_year=year).select_related("student")
-    q=request.GET.get("q","").strip()
-    if q: enrollments=enrollments.filter(student__full_name__icontains=q)
-    return render(request,"core/class_detail.html",{"school_class":school_class,"year":year,"enrollments":enrollments,"q":q,"is_admin":is_admin(request.user)})
->>>>>>> 347d811 (first commit)
-=======
-def class_detail(request, pk):
-
-    school_class = get_object_or_404(
-        SchoolClass,
-        pk=pk
-    )
-
-    year = get_selected_year(request)
-
-    if not year:
-        messages.warning(
-            request,
-            "Create an academic year first."
-        )
         return redirect("dashboard")
 
-    if not teacher_has_access(request.user, school_class, year):
-        messages.error(
-            request,
-            "You are not assigned to this class for the selected academic year."
-        )
-        return redirect("dashboard")
+
+    # -----------------------------------------------------
+    # 08.3 RETRIEVE CLASS ENROLMENTS
+    # -----------------------------------------------------
 
     enrollments = Enrollment.objects.filter(
         school_class=school_class,
         academic_year=year
-    ).select_related("student", "school_class", "academic_year")
+    ).select_related(
+        "student",
+        "school_class",
+        "academic_year"
+    )
 
-    query = request.GET.get("q", "").strip()
+
+    # -----------------------------------------------------
+    # 08.4 STUDENT SEARCH
+    # -----------------------------------------------------
+
+    query = request.GET.get(
+        "q",
+        ""
+    ).strip()
 
     if query:
+
         enrollments = enrollments.filter(
             student__full_name__icontains=query
         )
 
+
+    # -----------------------------------------------------
+    # 08.5 CLASS DETAILS CONTEXT
+    # -----------------------------------------------------
+
     context = {
+
         "school_class": school_class,
         "year": year,
         "enrollments": enrollments,
         "q": query,
         "is_admin": is_admin(request.user),
+
     }
 
-    return render(request, "core/class_detail.html", context)
+    return render(
+        request,
+        "core/class_detail.html",
+        context
+    )
 
 
 # =========================================================
-# STUDENT MANAGEMENT
+# 09. ADD STUDENT
 # =========================================================
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 
 @login_required
 @admin_required
 def student_create(request):
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+
+    # -----------------------------------------------------
+    # 09.1 PROCESS STUDENT REGISTRATION
+    # -----------------------------------------------------
 
     if request.method == "POST":
+
         form = StudentForm(request.POST)
 
-<<<<<<< HEAD
         if form.is_valid():
 
             student = form.save()
+
+
+            # CREATE AUDIT RECORD
 
             create_audit(
                 request,
@@ -703,75 +610,78 @@ def student_create(request):
                 student.full_name
             )
 
-            messages.success(
-                request,
-                "Student record created successfully."
-            )
 
-            return redirect("student_enrol")
-
-    else:
-        form = StudentForm()
-
-    return render(request, "core/form.html", {
-        "form": form,
-        "title": "Add student",
-        "subtitle": "Create a student identity record."
-    })
-
-=======
-    if request.method=="POST":
-        form=StudentForm(request.POST)
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
-        if form.is_valid():
-
-            student = form.save()
-
-            create_audit(
-                request,
-                "STUDENT_CREATED",
-                student.full_name
-            )
+            # SUCCESS NOTIFICATION
 
             messages.success(
                 request,
                 "Student record created successfully."
             )
 
+
+            # REDIRECT TO STUDENT ENROLMENT
+
             return redirect("student_enrol")
-<<<<<<< HEAD
-    else: form=StudentForm()
-    return render(request,"core/form.html",{"form":form,"title":"Add student","subtitle":"Create a student identity record."})
->>>>>>> 347d811 (first commit)
-=======
 
     else:
+
         form = StudentForm()
 
-    return render(request, "core/form.html", {
-        "form": form,
-        "title": "Add student",
-        "subtitle": "Create a student identity record."
-    })
 
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+    # -----------------------------------------------------
+    # 09.2 ADD STUDENT CONTEXT
+    # -----------------------------------------------------
+
+    context = {
+
+        "form": form,
+
+        "title": "Add Student",
+
+        "subtitle": (
+            "Create a student identity record."
+        ),
+
+    }
+
+
+    # -----------------------------------------------------
+    # 09.3 RENDER DEDICATED ADD STUDENT TEMPLATE
+    #
+    # IMPORTANT:
+    # This view must render core/add_student.html
+    # instead of the old generic core/form.html.
+    # -----------------------------------------------------
+
+    return render(
+        request,
+        "core/add_student.html",
+        context
+    )
+
+
+# =========================================================
+# 10. STUDENT ENROLMENT
+# =========================================================
 
 @login_required
 @admin_required
 def student_enrol(request):
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+
+    # -----------------------------------------------------
+    # 10.1 PROCESS STUDENT ENROLMENT
+    # -----------------------------------------------------
 
     if request.method == "POST":
+
         form = EnrollmentForm(request.POST)
 
-<<<<<<< HEAD
         if form.is_valid():
 
             enrollment = form.save()
+
+
+            # CREATE AUDIT RECORD
 
             create_audit(
                 request,
@@ -779,10 +689,16 @@ def student_enrol(request):
                 enrollment
             )
 
+
+            # SUCCESS NOTIFICATION
+
             messages.success(
                 request,
                 "Student enrolled successfully."
             )
+
+
+            # REDIRECT TO CLASS DETAILS
 
             return redirect(
                 "class_detail",
@@ -790,96 +706,127 @@ def student_enrol(request):
             )
 
     else:
+
         form = EnrollmentForm()
 
-    return render(request, "core/form.html", {
+
+    # -----------------------------------------------------
+    # 10.2 STUDENT ENROLMENT CONTEXT
+    # -----------------------------------------------------
+
+    context = {
+
         "form": form,
-        "title": "Enrol student",
-        "subtitle": "Add class and parent contact details for an academic year."
-    })
+
+        "title": "Student Enrolment",
+
+        "subtitle": (
+            "Manage academic placement and "
+            "parent contact information."
+        ),
+
+    }
+
+
+    # -----------------------------------------------------
+    # 10.3 RENDER DEDICATED ENROLMENT TEMPLATE
+    #
+    # IMPORTANT:
+    # This view must render core/student_enrolment.html
+    # instead of the old generic core/form.html.
+    # -----------------------------------------------------
+
+    return render(
+        request,
+        "core/student_enrolment.html",
+        context
+    )
 
 
 # =========================================================
-# ACADEMIC YEARS
+# 11. ACADEMIC YEAR MANAGEMENT
 # =========================================================
-=======
-    if request.method=="POST":
-        form=EnrollmentForm(request.POST)
-        if form.is_valid():
-            enrollment=form.save()
-            AuditEvent.objects.create(actor=request.user,action="ENROLLMENT_CREATED",details=str(enrollment))
-            messages.success(request,"Student enrolled for the selected academic year.")
-            return redirect("class_detail",pk=enrollment.school_class_id)
-    else: form=EnrollmentForm()
-    return render(request,"core/form.html",{"form":form,"title":"Enrol student","subtitle":"Add class and parent contact details for an academic year."})
->>>>>>> 347d811 (first commit)
-=======
-        if form.is_valid():
-
-            enrollment = form.save()
-
-            create_audit(
-                request,
-                "ENROLLMENT_CREATED",
-                enrollment
-            )
-
-            messages.success(
-                request,
-                "Student enrolled successfully."
-            )
-
-            return redirect(
-                "class_detail",
-                pk=enrollment.school_class_id
-            )
-
-    else:
-        form = EnrollmentForm()
-
-    return render(request, "core/form.html", {
-        "form": form,
-        "title": "Enrol student",
-        "subtitle": "Add class and parent contact details for an academic year."
-    })
 
 
-# =========================================================
-# ACADEMIC YEARS
-# =========================================================
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+
+# ---------------------------------------------------------
+# 11.1 ACADEMIC YEAR LIST
+# ---------------------------------------------------------
 
 @login_required
 @admin_required
 def academic_years(request):
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+
+    # -----------------------------------------------------
+    # 11.1.1 RETRIEVE ALL ACADEMIC YEARS
+    # -----------------------------------------------------
 
     years = AcademicYear.objects.all()
 
-    return render(request, "core/years.html", {
-        "years": years
-    })
 
-<<<<<<< HEAD
-=======
-    years=AcademicYear.objects.all()
-    return render(request,"core/years.html",{"years":years})
->>>>>>> 347d811 (first commit)
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+    # -----------------------------------------------------
+    # 11.1.2 IDENTIFY CURRENT ACADEMIC YEAR
+    # -----------------------------------------------------
+
+    current_year = AcademicYear.objects.filter(
+        current=True,
+        archived=False
+    ).first()
+
+
+    # -----------------------------------------------------
+    # 11.1.3 AUTOMATIC DATE-BASED DETECTION
+    # -----------------------------------------------------
+
+    if current_year is None:
+
+        today = timezone.localdate()
+
+        current_year = AcademicYear.objects.filter(
+            start_date__lte=today,
+            end_date__gte=today,
+            archived=False
+        ).order_by("-start_date", "-pk").first()
+
+
+    # -----------------------------------------------------
+    # 11.1.4 ACADEMIC YEAR CONTEXT
+    # -----------------------------------------------------
+
+    context = {
+
+        "years": years,
+
+        "current_year": current_year,
+
+        "total_years": years.count(),
+
+    }
+
+
+    # -----------------------------------------------------
+    # 11.1.5 RENDER ACADEMIC YEARS PAGE
+    # -----------------------------------------------------
+
+    return render(
+        request,
+        "core/years.html",
+        context
+    )
+
+
+
+# ---------------------------------------------------------
+# 11.2 CREATE ACADEMIC YEAR
+# ---------------------------------------------------------
 
 @login_required
 @admin_required
 def year_create(request):
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 
-    form = AcademicYearForm(request.POST or None)
+    form = AcademicYearForm(
+        request.POST or None
+    )
 
     if request.method == "POST" and form.is_valid():
 
@@ -898,48 +845,57 @@ def year_create(request):
 
         return redirect("years")
 
-    return render(request, "core/form.html", {
+    context = {
+
         "form": form,
-        "title": "Add academic year",
-        "subtitle": "Historical records remain attached to their original year."
-    })
+
+        "title": "Add Academic Year",
+
+        "subtitle": (
+            "Historical records remain attached "
+            "to their original year."
+        ),
+
+    }
+
+    return render(
+        request,
+        "core/form.html",
+        context
+    )
 
 
 # =========================================================
-# USER MANAGEMENT
+# 12. USER MANAGEMENT
 # =========================================================
-<<<<<<< HEAD
-=======
-    form=AcademicYearForm(request.POST or None)
-    if request.method=="POST" and form.is_valid():
-        form.save(); messages.success(request,"Academic year saved."); return redirect("years")
-    return render(request,"core/form.html",{"form":form,"title":"Add academic year","subtitle":"Historical records remain attached to their original year."})
->>>>>>> 347d811 (first commit)
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 
 @login_required
 @admin_required
 def users(request):
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+
+    # -----------------------------------------------------
+    # 12.1 CREATE USER ACCOUNT
+    # -----------------------------------------------------
 
     if request.method == "POST":
 
         form = UserCreateForm(request.POST)
 
-<<<<<<< HEAD
         if form.is_valid():
 
             user = form.save()
+
+
+            # CREATE AUDIT RECORD
 
             create_audit(
                 request,
                 "USER_CREATED",
                 f"{user.username} ({user.role})"
             )
+
+
+            # SUCCESS NOTIFICATION
 
             messages.success(
                 request,
@@ -949,63 +905,65 @@ def users(request):
             return redirect("users")
 
     else:
+
         form = UserCreateForm()
 
-    all_users = User.objects.all().order_by("username")
 
-    return render(request, "core/users.html", {
+    # -----------------------------------------------------
+    # 12.2 RETRIEVE SYSTEM USERS
+    # -----------------------------------------------------
+
+    all_users = User.objects.all().order_by(
+        "username"
+    )
+
+
+    # -----------------------------------------------------
+    # 12.3 USER MANAGEMENT CONTEXT
+    # -----------------------------------------------------
+
+    context = {
+
+        "form": form,
+
         "users": all_users,
-        "form": form
-    })
 
-=======
-    if request.method=="POST":
-        form=UserCreateForm(request.POST)
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
-        if form.is_valid():
+        "all_users": all_users,
 
-            user = form.save()
+        "title": "User Management",
 
-            create_audit(
-                request,
-                "USER_CREATED",
-                f"{user.username} ({user.role})"
-            )
+        "subtitle": (
+            "Manage system users and access permissions."
+        ),
 
-            messages.success(
-                request,
-                "Account created successfully."
-            )
+    }
 
-            return redirect("users")
-<<<<<<< HEAD
-    else: form=UserCreateForm()
-    return render(request,"core/users.html",{"users":User.objects.all().order_by("username"),"form":form})
->>>>>>> 347d811 (first commit)
-=======
 
-    else:
-        form = UserCreateForm()
+    # -----------------------------------------------------
+    # 12.4 RENDER USER MANAGEMENT TEMPLATE
+    #
+    # IMPORTANT:
+    # This view must not render add_student.html.
+    # -----------------------------------------------------
 
-    all_users = User.objects.all().order_by("username")
+    return render(
+        request,
+        "core/users.html",
+        context
+    )
 
-    return render(request, "core/users.html", {
-        "users": all_users,
-        "form": form
-    })
 
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+# =========================================================
+# 13. TEACHER ASSIGNMENT
+# =========================================================
 
 @login_required
 @admin_required
 def assign_teacher(request):
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 
-    form = TeacherAssignmentForm(request.POST or None)
+    form = TeacherAssignmentForm(
+        request.POST or None
+    )
 
     if request.method == "POST" and form.is_valid():
 
@@ -1024,49 +982,74 @@ def assign_teacher(request):
 
         return redirect("users")
 
-    return render(request, "core/form.html", {
+    context = {
+
         "form": form,
-        "title": "Assign class teacher",
-        "subtitle": "Teacher access is limited to assigned class and academic year."
-    })
+
+        "title": "Assign Class Teacher",
+
+        "subtitle": (
+            "Teacher access is limited to assigned "
+            "class and academic year."
+        ),
+
+    }
+
+    return render(
+        request,
+        "core/form.html",
+        context
+    )
 
 
 # =========================================================
-# EXCEL STUDENT IMPORT
+# 14. EXCEL STUDENT IMPORT
 # =========================================================
-<<<<<<< HEAD
-=======
-    form=TeacherAssignmentForm(request.POST or None)
-    if request.method=="POST" and form.is_valid():
-        form.save(); messages.success(request,"Teacher assignment saved."); return redirect("users")
-    return render(request,"core/form.html",{"form":form,"title":"Assign class teacher","subtitle":"Teacher access is limited to assigned class and academic year."})
->>>>>>> 347d811 (first commit)
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 
 @login_required
 @admin_required
 def import_students(request):
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 
     result = None
 
     if request.method == "POST":
 
-        workbook_file = request.FILES.get("workbook")
+        workbook_file = request.FILES.get(
+            "workbook"
+        )
+
+
+        # -------------------------------------------------
+        # 14.1 VALIDATE WORKBOOK
+        # -------------------------------------------------
 
         if not workbook_file:
-            messages.error(request, "Please select an Excel workbook.")
 
-        elif not workbook_file.name.lower().endswith((".xlsx", ".xlsm")):
-            messages.error(request, "Please upload an Excel .xlsx or .xlsm file.")
+            messages.error(
+                request,
+                "Please select an Excel workbook."
+            )
+
+        elif not workbook_file.name.lower().endswith(
+            (".xlsx", ".xlsm")
+        ):
+
+            messages.error(
+                request,
+                "Please upload an Excel .xlsx or .xlsm file."
+            )
 
         else:
 
+            workbook = None
+
             try:
+
+
+                # -----------------------------------------
+                # 14.2 LOAD EXCEL WORKBOOK
+                # -----------------------------------------
+
                 workbook = load_workbook(
                     workbook_file,
                     data_only=True,
@@ -1076,78 +1059,185 @@ def import_students(request):
                 worksheet = workbook.active
 
                 if worksheet.max_row < 2:
-                    raise ValueError("The workbook contains no student records.")
+
+                    raise ValueError(
+                        "The workbook contains no student records."
+                    )
+
+
+                # -----------------------------------------
+                # 14.3 READ COLUMN HEADERS
+                # -----------------------------------------
 
                 headers = {
+
                     str(cell.value).strip().lower(): index
-                    for index, cell in enumerate(worksheet[1])
+
+                    for index, cell in enumerate(
+                        worksheet[1]
+                    )
+
                     if cell.value
+
                 }
 
+
+                # -----------------------------------------
+                # 14.4 REQUIRED EXCEL COLUMNS
+                # -----------------------------------------
+
                 required = [
+
                     "full name",
                     "class",
                     "parent/ guardian email",
-                    "academic year"
+                    "academic year",
+
                 ]
 
                 missing = [
-                    header for header in required
+
+                    header
+
+                    for header in required
+
                     if header not in headers
+
                 ]
 
                 if missing:
+
                     raise ValueError(
-                        "Missing columns: " + ", ".join(missing)
+                        "Missing columns: "
+                        + ", ".join(missing)
                     )
+
+
+                # -----------------------------------------
+                # 14.5 IMPORT COUNTERS
+                # -----------------------------------------
 
                 created = 0
                 updated = 0
                 skipped = 0
+
                 errors = []
 
-                second_email_header = "second parent/guardian email"
+                second_email_header = (
+                    "second parent/guardian email"
+                )
+
+
+                # -----------------------------------------
+                # 14.6 PROCESS STUDENT ROWS
+                # -----------------------------------------
 
                 for row_number, row in enumerate(
-                    worksheet.iter_rows(min_row=2, values_only=True),
+
+                    worksheet.iter_rows(
+                        min_row=2,
+                        values_only=True
+                    ),
+
                     start=2
+
                 ):
 
                     try:
 
-                        name = row[headers["full name"]]
-                        class_name = row[headers["class"]]
-                        parent = row[headers["parent/ guardian email"]]
-                        year_name = row[headers["academic year"]]
+                        name = row[
+                            headers["full name"]
+                        ]
 
-                        if not all([name, class_name, parent, year_name]):
+                        class_name = row[
+                            headers["class"]
+                        ]
+
+                        parent = row[
+                            headers["parent/ guardian email"]
+                        ]
+
+                        year_name = row[
+                            headers["academic year"]
+                        ]
+
+
+                        # VALIDATE REQUIRED VALUES
+
+                        if not all([
+
+                            name,
+                            class_name,
+                            parent,
+                            year_name
+
+                        ]):
+
                             skipped += 1
+
                             continue
 
+
+                        # CLEAN EXCEL VALUES
+
                         name = str(name).strip()
-                        class_name = str(class_name).strip()
+
+                        class_name = str(
+                            class_name
+                        ).strip()
+
                         parent = str(parent).strip()
-                        year_name = str(year_name).strip()
+
+                        year_name = str(
+                            year_name
+                        ).strip()
+
+
+                        # VALIDATE PARENT EMAIL
 
                         validate_email(parent)
 
                         second_parent = ""
 
+
+                        # OPTIONAL SECOND PARENT EMAIL
+
                         if second_email_header in headers:
+
                             second_parent = str(
-                                row[headers[second_email_header]] or ""
+
+                                row[
+                                    headers[
+                                        second_email_header
+                                    ]
+                                ] or ""
+
                             ).strip()
 
                             if second_parent:
-                                validate_email(second_parent)
+
+                                validate_email(
+                                    second_parent
+                                )
+
+
+                        # RETRIEVE CLASS
 
                         school_class = SchoolClass.objects.get(
                             name__iexact=class_name
                         )
 
+
+                        # RETRIEVE ACADEMIC YEAR
+
                         year = AcademicYear.objects.get(
                             name=year_name
                         )
+
+
+                        # ---------------------------------
+                        # 14.7 SAVE STUDENT AND ENROLMENT
+                        # ---------------------------------
 
                         with transaction.atomic():
 
@@ -1159,54 +1249,98 @@ def import_students(request):
 
                             enrollment, enrollment_created = (
                                 Enrollment.objects.update_or_create(
+
                                     student=student,
+
                                     academic_year=year,
+
                                     defaults={
-                                        "school_class": school_class,
-                                        "parent_email": parent,
-                                        "second_parent_email": second_parent,
+
+                                        "school_class":
+                                            school_class,
+
+                                        "parent_email":
+                                            parent,
+
+                                        "second_parent_email":
+                                            second_parent,
+
                                     }
+
                                 )
                             )
 
                         if enrollment_created:
+
                             created += 1
+
                         else:
+
                             updated += 1
 
+
+                    # -------------------------------------
+                    # 14.8 HANDLE ROW ERRORS
+                    # -------------------------------------
+
                     except (
+
                         SchoolClass.DoesNotExist,
                         AcademicYear.DoesNotExist,
                         ValidationError,
                         IndexError,
                         TypeError,
                         ValueError
+
                     ) as exc:
 
                         skipped += 1
+
                         errors.append(
                             f"Row {row_number}: {str(exc)}"
                         )
 
-                workbook.close()
+
+                # -----------------------------------------
+                # 14.9 RECORD IMPORT AUDIT
+                # -----------------------------------------
 
                 create_audit(
                     request,
                     "EXCEL_IMPORT",
-                    f"Created {created}; updated {updated}; skipped {skipped}"
+                    (
+                        f"Created {created}; "
+                        f"updated {updated}; "
+                        f"skipped {skipped}"
+                    )
                 )
 
+
+                # -----------------------------------------
+                # 14.10 IMPORT RESULTS
+                # -----------------------------------------
+
                 result = {
+
                     "created": created,
+
                     "updated": updated,
+
                     "skipped": skipped,
+
                     "errors": errors[:20],
+
                 }
 
                 messages.success(
                     request,
                     "Excel import processing completed."
                 )
+
+
+            # ---------------------------------------------
+            # 14.11 HANDLE WORKBOOK ERRORS
+            # ---------------------------------------------
 
             except Exception as exc:
 
@@ -1215,192 +1349,475 @@ def import_students(request):
                     f"Import failed: {exc}"
                 )
 
-    return render(request, "core/import.html", {
-        "result": result
-    })
+
+            # ---------------------------------------------
+            # 14.12 CLOSE WORKBOOK
+            # ---------------------------------------------
+
+            finally:
+
+                if workbook is not None:
+
+                    workbook.close()
+
+
+    # -----------------------------------------------------
+    # 14.13 RENDER IMPORT PAGE
+    # -----------------------------------------------------
+
+    context = {
+
+        "result": result,
+
+    }
+
+    return render(
+        request,
+        "core/import.html",
+        context
+    )
 
 
 # =========================================================
-# PDF REPORT UPLOAD
+# 15. PDF REPORT UPLOAD
 # =========================================================
-<<<<<<< HEAD
 
 @login_required
 def upload_reports(request):
 
     form = ReportUploadForm(
+
         request.POST or None,
+
         request.FILES or None
+
     )
 
     summary = []
 
+
+    # -----------------------------------------------------
+    # 15.1 PROCESS REPORT UPLOAD
+    # -----------------------------------------------------
+
     if request.method == "POST" and form.is_valid():
 
-        year = form.cleaned_data["academic_year"]
-        school_class = form.cleaned_data["school_class"]
+        year = form.cleaned_data[
+            "academic_year"
+        ]
 
-        if not teacher_has_access(request.user, school_class, year):
+        school_class = form.cleaned_data[
+            "school_class"
+        ]
+
+
+        # -------------------------------------------------
+        # 15.2 VALIDATE TEACHER ACCESS
+        # -------------------------------------------------
+
+        if not teacher_has_access(
+            request.user,
+            school_class,
+            year
+        ):
 
             messages.error(
                 request,
-                "You are not assigned to this class and academic year."
+                (
+                    "You are not assigned to this "
+                    "class and academic year."
+                )
             )
 
             return redirect("dashboard")
 
+
+        # -------------------------------------------------
+        # 15.3 RETRIEVE ACTIVE STUDENT ENROLMENTS
+        # -------------------------------------------------
+
         enrollments = list(
+
             Enrollment.objects.filter(
+
                 academic_year=year,
+
                 school_class=school_class,
+
                 active=True
-            ).select_related("student")
+
+            ).select_related(
+                "student"
+            )
+
         )
 
-        files = request.FILES.getlist("pdfs")
+
+        # -------------------------------------------------
+        # 15.4 RETRIEVE UPLOADED PDF FILES
+        # -------------------------------------------------
+
+        files = request.FILES.getlist(
+            "pdfs"
+        )
 
         if not files:
-            messages.warning(request, "Please select at least one PDF file.")
+
+            messages.warning(
+                request,
+                "Please select at least one PDF file."
+            )
 
         else:
+
+
+            # ---------------------------------------------
+            # 15.5 PROCESS INDIVIDUAL PDF FILES
+            # ---------------------------------------------
 
             for uploaded_file in files:
 
                 try:
 
+
+                    # VALIDATE PDF
+
                     if not valid_pdf(uploaded_file):
+
                         summary.append((
+
                             uploaded_file.name,
-                            "Skipped: invalid PDF or file exceeds 20 MB."
+
+                            (
+                                "Skipped: invalid PDF "
+                                "or file exceeds 20 MB."
+                            )
+
                         ))
+
                         continue
 
+
+                    # EXTRACT PDF TEXT
+
                     uploaded_file.seek(0)
 
-                    extracted_text = extract_pdf_text(uploaded_file)
+                    extracted_text = extract_pdf_text(
+                        uploaded_file
+                    )
 
                     uploaded_file.seek(0)
+
+
+                    # MATCH STUDENT NAME
 
                     matches = find_student_match(
+
                         uploaded_file.name,
+
                         extracted_text,
+
                         enrollments
+
                     )
+
+
+                    # -------------------------------------
+                    # 15.6 SINGLE CONFIDENT MATCH
+                    # -------------------------------------
 
                     if len(matches) == 1:
 
                         enrollment = matches[0]
 
-                        report = AcademicReport.objects.create(
+                        AcademicReport.objects.create(
+
                             enrollment=enrollment,
+
                             pdf=uploaded_file,
-                            original_filename=uploaded_file.name[:255],
-                            extracted_name=enrollment.student.full_name,
-                            status=AcademicReport.Status.REVIEW,
+
+                            original_filename=(
+                                uploaded_file.name[:255]
+                            ),
+
+                            extracted_name=(
+                                enrollment.student.full_name
+                            ),
+
+                            status=(
+                                AcademicReport.Status.REVIEW
+                            ),
+
                             uploaded_by=request.user
+
                         )
 
                         summary.append((
+
                             uploaded_file.name,
-                            f"Matched to {enrollment.student.full_name} — pending verification."
+
+                            (
+                                f"Matched to "
+                                f"{enrollment.student.full_name} "
+                                "— pending verification."
+                            )
+
                         ))
+
+
+                    # -------------------------------------
+                    # 15.7 AMBIGUOUS MATCH
+                    # -------------------------------------
 
                     elif len(matches) > 1:
 
                         summary.append((
+
                             uploaded_file.name,
-                            "Ambiguous student name — match manually in reports."
+
+                            (
+                                "Ambiguous student name — "
+                                "match manually in reports."
+                            )
+
                         ))
+
+
+                    # -------------------------------------
+                    # 15.8 NO CONFIDENT MATCH
+                    # -------------------------------------
 
                     else:
 
                         summary.append((
+
                             uploaded_file.name,
-                            "No confident match — check filename/PDF text and match manually."
+
+                            (
+                                "No confident match — "
+                                "check filename/PDF text "
+                                "and match manually."
+                            )
+
                         ))
+
+
+                # -----------------------------------------
+                # 15.9 HANDLE PDF PROCESSING ERRORS
+                # -----------------------------------------
 
                 except Exception as exc:
 
                     summary.append((
+
                         uploaded_file.name,
+
                         f"Processing failed: {str(exc)}"
+
                     ))
 
+
+            # ---------------------------------------------
+            # 15.10 CREATE UPLOAD AUDIT
+            # ---------------------------------------------
+
             create_audit(
+
                 request,
+
                 "REPORT_UPLOAD",
-                f"{len(files)} files processed for {school_class} {year}"
+
+                (
+                    f"{len(files)} files processed "
+                    f"for {school_class} {year}"
+                )
+
             )
 
             messages.success(
+
                 request,
-                "PDF processing completed. Verify every match before sending."
+
+                (
+                    "PDF processing completed. "
+                    "Verify every match before sending."
+                )
+
             )
 
-    return render(request, "core/upload.html", {
+
+    # -----------------------------------------------------
+    # 15.11 RENDER UPLOAD REPORTS PAGE
+    # -----------------------------------------------------
+
+    context = {
+
         "form": form,
-        "summary": summary
-    })
+
+        "summary": summary,
+
+    }
+
+    return render(
+        request,
+        "core/upload.html",
+        context
+    )
 
 
 # =========================================================
-# REPORT LIST
+# 16. REPORT LIST
 # =========================================================
 
 @login_required
 def reports_list(request):
 
-    reports = get_accessible_reports(request.user)
+    reports = get_accessible_reports(
+        request.user
+    )
 
-    status = request.GET.get("status", "").strip()
-    query = request.GET.get("q", "").strip()
+
+    # -----------------------------------------------------
+    # 16.1 FILTER PARAMETERS
+    # -----------------------------------------------------
+
+    status = request.GET.get(
+        "status",
+        ""
+    ).strip()
+
+    query = request.GET.get(
+        "q",
+        ""
+    ).strip()
+
+
+    # -----------------------------------------------------
+    # 16.2 FILTER REPORT STATUS
+    # -----------------------------------------------------
 
     if status:
+
         valid_statuses = [
-            choice[0] for choice in AcademicReport.Status.choices
+
+            choice[0]
+
+            for choice in AcademicReport.Status.choices
+
         ]
 
         if status in valid_statuses:
-            reports = reports.filter(status=status)
+
+            reports = reports.filter(
+                status=status
+            )
+
+
+    # -----------------------------------------------------
+    # 16.3 SEARCH STUDENT REPORTS
+    # -----------------------------------------------------
 
     if query:
+
         reports = reports.filter(
             enrollment__student__full_name__icontains=query
         )
 
-    return render(request, "core/reports.html", {
+
+    # -----------------------------------------------------
+    # 16.4 REPORT LIST CONTEXT
+    # -----------------------------------------------------
+
+    context = {
+
         "reports": reports,
+
         "statuses": AcademicReport.Status.choices,
+
         "q": query,
-        "selected_status": status
-    })
+
+        "selected_status": status,
+
+    }
+
+    return render(
+        request,
+        "core/reports.html",
+        context
+    )
 
 
 # =========================================================
-# REPORT REVIEW
+# 17. REPORT REVIEW AND VERIFICATION
 # =========================================================
 
 @login_required
 def report_review(request, pk):
+
+    # -----------------------------------------------------
+    # 17.1 RETRIEVE ACCESSIBLE REPORT
+    # -----------------------------------------------------
+
+    report = get_object_or_404(
+
+        get_accessible_reports(
+            request.user
+        ),
+
+        pk=pk
+
+    )
+
+
+# =========================================================
+# 17. REPORT REVIEW AND VERIFICATION
+# =========================================================
+
+@login_required
+def report_review(request, pk):
+
+    # -----------------------------------------------------
+    # 17.1 RETRIEVE ACCESSIBLE REPORT
+    # -----------------------------------------------------
 
     report = get_object_or_404(
         get_accessible_reports(request.user),
         pk=pk
     )
 
+
+    # -----------------------------------------------------
+    # 17.2 INITIALISE REPORT REVIEW FORM
+    # -----------------------------------------------------
+
     form = ReportReviewForm(
-        request.POST or None,
+        request.POST if request.method == "POST" else None,
         instance=report
     )
+
+
+    # -----------------------------------------------------
+    # 17.3 SAVE REPORT REVIEW
+    # -----------------------------------------------------
 
     if request.method == "POST" and form.is_valid():
 
         reviewed_report = form.save()
 
+        if reviewed_report.enrollment:
+            student_name = str(
+                reviewed_report.enrollment.student
+            )
+        else:
+            student_name = "Unmatched student"
+
         create_audit(
             request,
             "REPORT_REVIEWED",
-            f"{reviewed_report.enrollment.student}: {reviewed_report.status}"
+            (
+                f"{student_name}: "
+                f"{reviewed_report.status}"
+            )
         )
 
         messages.success(
@@ -1410,822 +1827,872 @@ def report_review(request, pk):
 
         return redirect("reports")
 
-    return render(request, "core/form.html", {
-        "form": form,
-        "title": "Review report",
-        "subtitle": (
+
+    # -----------------------------------------------------
+    # 17.4 PREPARE STUDENT INFORMATION
+    # -----------------------------------------------------
+
+    if report.enrollment:
+
+        subtitle = (
             f"{report.enrollment.student} · "
             f"{report.enrollment.academic_year}"
-        ),
-        "report": report
-    })
+        )
+
+    else:
+
+        subtitle = (
+            "Unmatched student report — "
+            "manual verification required."
+        )
+
+
+    # -----------------------------------------------------
+    # 17.5 REPORT REVIEW CONTEXT
+    # -----------------------------------------------------
+
+    context = {
+
+        "form": form,
+
+        "title": "Review Report",
+
+        "subtitle": subtitle,
+
+        "report": report,
+
+    }
+
+
+    # -----------------------------------------------------
+    # 17.6 RENDER DEDICATED REVIEW TEMPLATE
+    # -----------------------------------------------------
+
+    return render(
+        request,
+        "core/report_review.html",
+        context
+    )
 
 
 # =========================================================
-# SEND CLASS REPORTS
+# 18. SEND CLASS REPORTS
 # =========================================================
 
 @login_required
 def send_class_reports(request, pk):
 
+    # -----------------------------------------------------
+    # 18.1 RETRIEVE CLASS AND ACADEMIC YEAR
+    # -----------------------------------------------------
+
     school_class = get_object_or_404(
+
         SchoolClass,
+
         pk=pk
+
     )
 
     year = get_selected_year(request)
 
     if not year:
-        messages.error(request, "Select an academic year first.")
-        return redirect("dashboard")
-
-    if not teacher_has_access(request.user, school_class, year):
 
         messages.error(
+
             request,
-            "You are not assigned to this class."
+
+            "Select an academic year first."
+
         )
 
         return redirect("dashboard")
 
+
+    # -----------------------------------------------------
+    # 18.2 VALIDATE TEACHER ACCESS
+    # -----------------------------------------------------
+
+    if not teacher_has_access(
+
+        request.user,
+
+        school_class,
+
+        year
+
+    ):
+
+        messages.error(
+
+            request,
+
+            "You are not assigned to this class."
+
+        )
+
+        return redirect("dashboard")
+
+
+    # -----------------------------------------------------
+    # 18.3 RETRIEVE ACTIVE ENROLMENTS
+    # -----------------------------------------------------
+
     enrollments = Enrollment.objects.filter(
+
         school_class=school_class,
+
         academic_year=year,
+
         active=True
-    ).select_related("student").prefetch_related("reports")
+
+    ).select_related(
+
+        "student"
+
+    ).prefetch_related(
+
+        "reports"
+
+    )
+
+
+    # -----------------------------------------------------
+    # 18.4 PREPARE VERIFIED REPORTS
+    # -----------------------------------------------------
 
     ready = []
 
     for enrollment in enrollments:
 
         report = enrollment.reports.filter(
+
             status=AcademicReport.Status.VERIFIED
+
         ).first()
 
         if report and (
-            enrollment.parent_email or enrollment.second_parent_email
+
+            enrollment.parent_email
+
+            or enrollment.second_parent_email
+
         ):
-            ready.append((enrollment, report))
+
+            ready.append((
+
+                enrollment,
+
+                report
+
+            ))
+
+
+    # -----------------------------------------------------
+    # 18.5 PROCESS EMAIL DELIVERY REQUEST
+    # -----------------------------------------------------
 
     if request.method == "POST":
 
         subject = request.POST.get(
+
             "subject",
+
             "Academic Assessment Report"
+
         ).strip()
 
         email_message = request.POST.get(
+
             "message",
-            "Please find attached your child's academic assessment report."
+
+            (
+                "Please find attached your child's "
+                "academic assessment report."
+            )
+
         ).strip()
+
+
+        # -------------------------------------------------
+        # 18.6 CONFIRM EMAIL DELIVERY
+        # -------------------------------------------------
 
         if not request.POST.get("confirm_send"):
 
             messages.error(
+
                 request,
+
                 "Tick the confirmation box before sending."
+
             )
 
-            return redirect(f"{request.path}?year={year.pk}")
+            return redirect(
 
-        if not subject or len(subject) > 200 or not email_message:
+                f"{request.path}?year={year.pk}"
+
+            )
+
+
+        # -------------------------------------------------
+        # 18.7 VALIDATE EMAIL SUBJECT AND MESSAGE
+        # -------------------------------------------------
+
+        if (
+
+            not subject
+
+            or len(subject) > 200
+
+            or not email_message
+
+        ):
 
             messages.error(
+
                 request,
+
                 "Enter a valid subject and email message."
+
             )
 
-            return redirect(f"{request.path}?year={year.pk}")
+            return redirect(
+
+                f"{request.path}?year={year.pk}"
+
+            )
+
+
+        # -------------------------------------------------
+        # 18.8 VERIFY REPORTS ARE READY
+        # -------------------------------------------------
 
         if not ready:
 
             messages.error(
+
                 request,
-                "There are no verified reports with parent email addresses ready to send."
+
+                (
+                    "There are no verified reports with "
+                    "parent email addresses ready to send."
+                )
+
             )
 
             return redirect(
+
                 f"{request.path}?year={year.pk}"
+
             )
 
+
+        # -------------------------------------------------
+        # 18.9 CREATE EMAIL BATCH
+        # -------------------------------------------------
+
         batch = EmailBatch.objects.create(
+
             academic_year=year,
+
             school_class=school_class,
+
             initiated_by=request.user,
+
             subject=subject,
+
             message=email_message,
+
             status=EmailBatch.Status.SENDING
+
         )
 
         success = 0
+
         failed = 0
+
+
+        # -------------------------------------------------
+        # 18.10 PROCESS STUDENT REPORTS
+        # -------------------------------------------------
 
         for enrollment, report in ready:
 
             try:
 
                 recipients = clean_email_addresses(
+
                     enrollment.parent_email,
+
                     enrollment.second_parent_email
+
                 )
+
+
+            # INVALID EMAIL ADDRESS
 
             except ValidationError:
 
                 recipients = []
 
                 EmailLog.objects.create(
+
                     batch=batch,
+
                     report=report,
-                    student_name=enrollment.student.full_name,
-                    recipient=(
-                        enrollment.parent_email
-                        or enrollment.second_parent_email
+
+                    student_name=(
+                        enrollment.student.full_name
                     ),
+
+                    recipient=(
+
+                        enrollment.parent_email
+
+                        or enrollment.second_parent_email
+
+                    ),
+
                     status=EmailLog.Status.FAILED,
+
                     error="Invalid parent email address."
+
                 )
 
                 failed += 1
+
                 continue
+
+
+            # ---------------------------------------------
+            # 18.11 SEND EMAIL TO EACH RECIPIENT
+            # ---------------------------------------------
 
             for recipient in recipients:
 
                 log = EmailLog.objects.create(
+
                     batch=batch,
+
                     report=report,
-                    student_name=enrollment.student.full_name,
+
+                    student_name=(
+                        enrollment.student.full_name
+                    ),
+
                     recipient=recipient,
+
                     status=EmailLog.Status.PENDING
+
                 )
 
                 try:
 
+
+                    # READ PDF ATTACHMENT
+
                     with report.pdf.open("rb") as pdf_file:
+
                         pdf_content = pdf_file.read()
 
+
+                    # CREATE EMAIL MESSAGE
+
                     email = EmailMessage(
+
                         subject=subject,
+
                         body=email_message,
+
                         from_email=getattr(
+
                             settings,
+
                             "DEFAULT_FROM_EMAIL",
+
                             None
+
                         ),
+
                         to=[recipient]
+
                     )
+
+
+                    # ATTACH STUDENT REPORT
 
                     email.attach(
-                        report.original_filename or "assessment_report.pdf",
+
+                        report.original_filename
+
+                        or "assessment_report.pdf",
+
                         pdf_content,
+
                         "application/pdf"
+
                     )
 
-                    email.send(fail_silently=False)
+
+                    # SEND EMAIL
+
+                    email.send(
+                        fail_silently=False
+                    )
+
+
+                    # UPDATE SUCCESSFUL EMAIL LOG
 
                     log.status = EmailLog.Status.SENT
+
                     log.sent_at = timezone.now()
-                    log.save(update_fields=["status", "sent_at"])
+
+                    log.save(
+
+                        update_fields=[
+
+                            "status",
+
+                            "sent_at"
+
+                        ]
+
+                    )
 
                     success += 1
+
+
+                # -----------------------------------------
+                # 18.12 HANDLE EMAIL DELIVERY FAILURE
+                # -----------------------------------------
 
                 except Exception as exc:
 
                     log.status = EmailLog.Status.FAILED
+
                     log.error = str(exc)
-                    log.save(update_fields=["status", "error"])
+
+                    log.save(
+
+                        update_fields=[
+
+                            "status",
+
+                            "error"
+
+                        ]
+
+                    )
 
                     failed += 1
 
+
+        # -------------------------------------------------
+        # 18.13 UPDATE EMAIL BATCH STATUS
+        # -------------------------------------------------
+
         if failed == 0:
+
             batch.status = EmailBatch.Status.COMPLETE
 
         elif success > 0:
+
             batch.status = EmailBatch.Status.PARTIAL
 
         else:
+
             batch.status = EmailBatch.Status.FAILED
 
         batch.completed_at = timezone.now()
 
-        batch.save(update_fields=[
-            "status",
-            "completed_at"
-        ])
+        batch.save(
 
-        create_audit(
-            request,
-            "EMAIL_BATCH_SENT",
-            f"{school_class} {year}: {success} sent, {failed} failed"
+            update_fields=[
+
+                "status",
+
+                "completed_at"
+
+            ]
+
         )
 
-        messages.success(
+
+        # -------------------------------------------------
+        # 18.14 CREATE EMAIL DELIVERY AUDIT
+        # -------------------------------------------------
+
+        create_audit(
+
             request,
-            f"Email run finished: {success} sent, {failed} failed. Check email history for details."
+
+            "EMAIL_BATCH_SENT",
+
+            (
+                f"{school_class} {year}: "
+                f"{success} sent, {failed} failed"
+            )
+
+        )
+
+
+        # -------------------------------------------------
+        # 18.15 EMAIL DELIVERY NOTIFICATION
+        # -------------------------------------------------
+
+        messages.success(
+
+            request,
+
+            (
+                f"Email run finished: {success} sent, "
+                f"{failed} failed. Check email history "
+                "for details."
+            )
+
         )
 
         return redirect("email_history")
 
-    return render(request, "core/send.html", {
-        "school_class": school_class,
-        "year": year,
-        "ready": ready,
-        "subject": "Academic Assessment Report",
-        "message": "Please find attached your child's academic assessment report."
-    })
 
+    # -----------------------------------------------------
+    # 18.16 RENDER SEND REPORTS PAGE
+    # -----------------------------------------------------
+
+    context = {
+
+        "school_class": school_class,
+
+        "year": year,
+
+        "ready": ready,
+
+        "subject": "Academic Assessment Report",
+
+        "message": (
+            "Please find attached your child's "
+            "academic assessment report."
+        ),
+
+    }
+
+    return render(
+
+        request,
+
+        "core/send.html",
+
+        context
+
+    )
 
 # =========================================================
-# EMAIL HISTORY
+# 19. EMAIL HISTORY
 # =========================================================
 
 @login_required
 def email_history(request):
 
+    # -----------------------------------------------------
+    # 19.1 RETRIEVE EMAIL BATCHES
+    # -----------------------------------------------------
+
     batches = EmailBatch.objects.select_related(
+
         "school_class",
         "academic_year",
         "initiated_by"
+
     ).annotate(
+
         total=Count("logs"),
+
         sent=Count(
             "logs",
-            filter=Q(logs__status=EmailLog.Status.SENT)
+            filter=Q(
+                logs__status=EmailLog.Status.SENT
+            )
         ),
+
         failed=Count(
             "logs",
-            filter=Q(logs__status=EmailLog.Status.FAILED)
+            filter=Q(
+                logs__status=EmailLog.Status.FAILED
+            )
         )
-    )
 
-    if not is_admin(request.user):
+    ).order_by("-created_at")
+
+
+    # -----------------------------------------------------
+    # 19.2 RESTRICT TEACHER ACCESS
+    # -----------------------------------------------------
+
+    can_delete = is_admin(request.user)
+
+    if not can_delete:
 
         assignments = TeacherAssignment.objects.filter(
+
             teacher=request.user
+
         ).values_list(
+
             "school_class_id",
             "academic_year_id"
+
         )
 
         permission_filter = Q(pk__in=[])
 
         for class_id, year_id in assignments:
+
             permission_filter |= Q(
+
                 school_class_id=class_id,
                 academic_year_id=year_id
+
             )
 
-        batches = batches.filter(permission_filter)
-
-    return render(request, "core/history.html", {
-        "batches": batches
-    })
-
-
-# =========================================================
-# EXCEL TEMPLATE DOWNLOAD
-# =========================================================
-=======
-    result=None
-    if request.method=="POST" and request.FILES.get("workbook"):
-        try:
-            wb=load_workbook(request.FILES["workbook"],data_only=True)
-            ws=wb.active
-            headers={str(c.value).strip().lower():i for i,c in enumerate(ws[1]) if c.value}
-            required=["full name","class","parent/ guardian email","academic year"]
-            missing=[h for h in required if h not in headers]
-            if missing: raise ValueError("Missing columns: "+", ".join(missing))
-            created=updated=skipped=0
-            for row in ws.iter_rows(min_row=2,values_only=True):
-                name=row[headers["full name"]]
-                class_name=row[headers["class"]]
-                parent=row[headers["parent/ guardian email"]]
-                year_name=row[headers["academic year"]]
-                if not name or not class_name or not parent or not year_name: skipped+=1; continue
-                try:
-                    school_class=SchoolClass.objects.get(name__iexact=str(class_name).strip())
-                    year=AcademicYear.objects.get(name=str(year_name).strip())
-                except (SchoolClass.DoesNotExist,AcademicYear.DoesNotExist):
-                    skipped+=1; continue
-                second=row[headers["second parent/guardian email"]] if "second parent/guardian email" in headers else ""
-                student,was_created=Student.objects.get_or_create(full_name=str(name).strip())
-                if was_created: created+=1
-                enrollment,was_updated=Enrollment.objects.update_or_create(student=student,academic_year=year,defaults={"school_class":school_class,"parent_email":str(parent).strip(),"second_parent_email":str(second or "").strip()})
-                if was_updated: updated+=1
-            AuditEvent.objects.create(actor=request.user,action="EXCEL_IMPORT",details=f"Created {created}; updated {updated}; skipped {skipped}")
-            result={"created":created,"updated":updated,"skipped":skipped}
-        except Exception as exc: messages.error(request,f"Import failed: {exc}")
-    return render(request,"core/import.html",{"result":result})
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
-
-@login_required
-def upload_reports(request):
-
-    form = ReportUploadForm(
-        request.POST or None,
-        request.FILES or None
-    )
-
-    summary = []
-
-    if request.method == "POST" and form.is_valid():
-
-        year = form.cleaned_data["academic_year"]
-        school_class = form.cleaned_data["school_class"]
-
-        if not teacher_has_access(request.user, school_class, year):
-
-            messages.error(
-                request,
-                "You are not assigned to this class and academic year."
-            )
-
-            return redirect("dashboard")
-
-        enrollments = list(
-            Enrollment.objects.filter(
-                academic_year=year,
-                school_class=school_class,
-                active=True
-            ).select_related("student")
+        batches = batches.filter(
+            permission_filter
         )
 
-        files = request.FILES.getlist("pdfs")
 
-        if not files:
-            messages.warning(request, "Please select at least one PDF file.")
+    # -----------------------------------------------------
+    # 19.3 EMAIL DISTRIBUTION STATISTICS
+    # -----------------------------------------------------
 
-        else:
+    batches = list(batches)
 
-            for uploaded_file in files:
+    total_batches = len(batches)
 
-                try:
+    successful_batches = sum(
 
-                    if not valid_pdf(uploaded_file):
-                        summary.append((
-                            uploaded_file.name,
-                            "Skipped: invalid PDF or file exceeds 20 MB."
-                        ))
-                        continue
+        1 for batch in batches
 
-                    uploaded_file.seek(0)
+        if batch.total > 0
+        and batch.sent == batch.total
+        and batch.failed == 0
 
-                    extracted_text = extract_pdf_text(uploaded_file)
+    )
 
-                    uploaded_file.seek(0)
+    total_sent = sum(
+        batch.sent for batch in batches
+    )
 
-                    matches = find_student_match(
-                        uploaded_file.name,
-                        extracted_text,
-                        enrollments
-                    )
+    total_failed = sum(
+        batch.failed for batch in batches
+    )
 
-                    if len(matches) == 1:
 
-                        enrollment = matches[0]
+    # -----------------------------------------------------
+    # 19.4 RENDER EMAIL HISTORY PAGE
+    # -----------------------------------------------------
 
-                        report = AcademicReport.objects.create(
-                            enrollment=enrollment,
-                            pdf=uploaded_file,
-                            original_filename=uploaded_file.name[:255],
-                            extracted_name=enrollment.student.full_name,
-                            status=AcademicReport.Status.REVIEW,
-                            uploaded_by=request.user
-                        )
+    context = {
 
-                        summary.append((
-                            uploaded_file.name,
-                            f"Matched to {enrollment.student.full_name} — pending verification."
-                        ))
+        "batches": batches,
 
-                    elif len(matches) > 1:
+        "total_batches": total_batches,
 
-                        summary.append((
-                            uploaded_file.name,
-                            "Ambiguous student name — match manually in reports."
-                        ))
+        "successful_batches": successful_batches,
 
-                    else:
+        "total_sent": total_sent,
 
-                        summary.append((
-                            uploaded_file.name,
-                            "No confident match — check filename/PDF text and match manually."
-                        ))
+        "total_failed": total_failed,
 
-                except Exception as exc:
+        "can_delete_email_history": can_delete,
 
-                    summary.append((
-                        uploaded_file.name,
-                        f"Processing failed: {str(exc)}"
-                    ))
+    }
+
+    return render(
+
+        request,
+
+        "core/history.html",
+
+        context
+
+    )
+
+
+# =========================================================
+# 19A. DELETE EMAIL DISTRIBUTION RECORD
+# =========================================================
+
+@login_required
+@admin_required
+@require_POST
+def delete_email_history(request, pk):
+
+    # -----------------------------------------------------
+    # 19A.1 RETRIEVE EMAIL DISTRIBUTION RECORD
+    # -----------------------------------------------------
+
+    batch = get_object_or_404(
+
+        EmailBatch,
+
+        pk=pk
+
+    )
+
+
+    # -----------------------------------------------------
+    # 19A.2 CAPTURE AUDIT INFORMATION
+    # -----------------------------------------------------
+
+    batch_details = (
+
+        f"Batch ID: {batch.pk} | "
+
+        f"Class: {batch.school_class} | "
+
+        f"Academic Year: {batch.academic_year} | "
+
+        f"Date: {batch.created_at}"
+
+    )
+
+
+    # -----------------------------------------------------
+    # 19A.3 DELETE DISTRIBUTION RECORD
+    # -----------------------------------------------------
+
+    try:
+
+        with transaction.atomic():
+
+            batch.delete()
 
             create_audit(
+
                 request,
-                "REPORT_UPLOAD",
-                f"{len(files)} files processed for {school_class} {year}"
+
+                "EMAIL_HISTORY_DELETED",
+
+                batch_details
+
             )
 
-            messages.success(
-                request,
-                "PDF processing completed. Verify every match before sending."
-            )
-
-    return render(request, "core/upload.html", {
-        "form": form,
-        "summary": summary
-    })
-
-
-# =========================================================
-# REPORT LIST
-# =========================================================
-
-@login_required
-def reports_list(request):
-
-    reports = get_accessible_reports(request.user)
-
-    status = request.GET.get("status", "").strip()
-    query = request.GET.get("q", "").strip()
-
-    if status:
-        valid_statuses = [
-            choice[0] for choice in AcademicReport.Status.choices
-        ]
-
-        if status in valid_statuses:
-            reports = reports.filter(status=status)
-
-    if query:
-        reports = reports.filter(
-            enrollment__student__full_name__icontains=query
-        )
-
-    return render(request, "core/reports.html", {
-        "reports": reports,
-        "statuses": AcademicReport.Status.choices,
-        "q": query,
-        "selected_status": status
-    })
-
-
-# =========================================================
-# REPORT REVIEW
-# =========================================================
-
-@login_required
-def report_review(request, pk):
-
-    report = get_object_or_404(
-        get_accessible_reports(request.user),
-        pk=pk
-    )
-
-    form = ReportReviewForm(
-        request.POST or None,
-        instance=report
-    )
-
-    if request.method == "POST" and form.is_valid():
-
-        reviewed_report = form.save()
-
-        create_audit(
-            request,
-            "REPORT_REVIEWED",
-            f"{reviewed_report.enrollment.student}: {reviewed_report.status}"
-        )
-
-        messages.success(
-            request,
-            "Report review saved successfully."
-        )
-
-        return redirect("reports")
-
-    return render(request, "core/form.html", {
-        "form": form,
-        "title": "Review report",
-        "subtitle": (
-            f"{report.enrollment.student} · "
-            f"{report.enrollment.academic_year}"
-        ),
-        "report": report
-    })
-
-
-# =========================================================
-# SEND CLASS REPORTS
-# =========================================================
-
-@login_required
-def send_class_reports(request, pk):
-
-    school_class = get_object_or_404(
-        SchoolClass,
-        pk=pk
-    )
-
-    year = get_selected_year(request)
-
-    if not year:
-        messages.error(request, "Select an academic year first.")
-        return redirect("dashboard")
-
-    if not teacher_has_access(request.user, school_class, year):
+    except (ProtectedError, RestrictedError):
 
         messages.error(
+
             request,
-            "You are not assigned to this class."
-        )
 
-        return redirect("dashboard")
+            "This distribution record cannot be deleted "
+            "because it has protected related records."
 
-    enrollments = Enrollment.objects.filter(
-        school_class=school_class,
-        academic_year=year,
-        active=True
-    ).select_related("student").prefetch_related("reports")
-
-    ready = []
-
-    for enrollment in enrollments:
-
-        report = enrollment.reports.filter(
-            status=AcademicReport.Status.VERIFIED
-        ).first()
-
-        if report and (
-            enrollment.parent_email or enrollment.second_parent_email
-        ):
-            ready.append((enrollment, report))
-
-    if request.method == "POST":
-
-        subject = request.POST.get(
-            "subject",
-            "Academic Assessment Report"
-        ).strip()
-
-        email_message = request.POST.get(
-            "message",
-            "Please find attached your child's academic assessment report."
-        ).strip()
-
-        if not request.POST.get("confirm_send"):
-
-            messages.error(
-                request,
-                "Tick the confirmation box before sending."
-            )
-
-            return redirect(f"{request.path}?year={year.pk}")
-
-        if not subject or len(subject) > 200 or not email_message:
-
-            messages.error(
-                request,
-                "Enter a valid subject and email message."
-            )
-
-            return redirect(f"{request.path}?year={year.pk}")
-
-        if not ready:
-
-            messages.error(
-                request,
-                "There are no verified reports with parent email addresses ready to send."
-            )
-
-            return redirect(
-                f"{request.path}?year={year.pk}"
-            )
-
-        batch = EmailBatch.objects.create(
-            academic_year=year,
-            school_class=school_class,
-            initiated_by=request.user,
-            subject=subject,
-            message=email_message,
-            status=EmailBatch.Status.SENDING
-        )
-
-        success = 0
-        failed = 0
-
-        for enrollment, report in ready:
-
-            try:
-
-                recipients = clean_email_addresses(
-                    enrollment.parent_email,
-                    enrollment.second_parent_email
-                )
-
-            except ValidationError:
-
-                recipients = []
-
-                EmailLog.objects.create(
-                    batch=batch,
-                    report=report,
-                    student_name=enrollment.student.full_name,
-                    recipient=(
-                        enrollment.parent_email
-                        or enrollment.second_parent_email
-                    ),
-                    status=EmailLog.Status.FAILED,
-                    error="Invalid parent email address."
-                )
-
-                failed += 1
-                continue
-
-            for recipient in recipients:
-
-                log = EmailLog.objects.create(
-                    batch=batch,
-                    report=report,
-                    student_name=enrollment.student.full_name,
-                    recipient=recipient,
-                    status=EmailLog.Status.PENDING
-                )
-
-                try:
-
-                    with report.pdf.open("rb") as pdf_file:
-                        pdf_content = pdf_file.read()
-
-                    email = EmailMessage(
-                        subject=subject,
-                        body=email_message,
-                        from_email=getattr(
-                            settings,
-                            "DEFAULT_FROM_EMAIL",
-                            None
-                        ),
-                        to=[recipient]
-                    )
-
-                    email.attach(
-                        report.original_filename or "assessment_report.pdf",
-                        pdf_content,
-                        "application/pdf"
-                    )
-
-                    email.send(fail_silently=False)
-
-                    log.status = EmailLog.Status.SENT
-                    log.sent_at = timezone.now()
-                    log.save(update_fields=["status", "sent_at"])
-
-                    success += 1
-
-                except Exception as exc:
-
-                    log.status = EmailLog.Status.FAILED
-                    log.error = str(exc)
-                    log.save(update_fields=["status", "error"])
-
-                    failed += 1
-
-        if failed == 0:
-            batch.status = EmailBatch.Status.COMPLETE
-
-        elif success > 0:
-            batch.status = EmailBatch.Status.PARTIAL
-
-        else:
-            batch.status = EmailBatch.Status.FAILED
-
-        batch.completed_at = timezone.now()
-
-        batch.save(update_fields=[
-            "status",
-            "completed_at"
-        ])
-
-        create_audit(
-            request,
-            "EMAIL_BATCH_SENT",
-            f"{school_class} {year}: {success} sent, {failed} failed"
-        )
-
-        messages.success(
-            request,
-            f"Email run finished: {success} sent, {failed} failed. Check email history for details."
         )
 
         return redirect("email_history")
 
-    return render(request, "core/send.html", {
-        "school_class": school_class,
-        "year": year,
-        "ready": ready,
-        "subject": "Academic Assessment Report",
-        "message": "Please find attached your child's academic assessment report."
-    })
 
+    # -----------------------------------------------------
+    # 19A.4 SUCCESS NOTIFICATION
+    # -----------------------------------------------------
 
-# =========================================================
-# EMAIL HISTORY
-# =========================================================
+    messages.success(
 
-@login_required
-def email_history(request):
+        request,
 
-    batches = EmailBatch.objects.select_related(
-        "school_class",
-        "academic_year",
-        "initiated_by"
-    ).annotate(
-        total=Count("logs"),
-        sent=Count(
-            "logs",
-            filter=Q(logs__status=EmailLog.Status.SENT)
-        ),
-        failed=Count(
-            "logs",
-            filter=Q(logs__status=EmailLog.Status.FAILED)
-        )
+        "Email distribution record deleted successfully."
+
     )
 
-    if not is_admin(request.user):
-<<<<<<< HEAD
-        allowed=Q()
-        for a in TeacherAssignment.objects.filter(teacher=request.user):
-            allowed |= Q(school_class=a.school_class,academic_year=a.academic_year)
-        batches=batches.filter(allowed)
-    return render(request,"core/history.html",{"batches":batches})
->>>>>>> 347d811 (first commit)
-=======
 
-        assignments = TeacherAssignment.objects.filter(
-            teacher=request.user
-        ).values_list(
-            "school_class_id",
-            "academic_year_id"
-        )
+    # -----------------------------------------------------
+    # 19A.5 RETURN TO EMAIL HISTORY
+    # -----------------------------------------------------
 
-        permission_filter = Q(pk__in=[])
-
-        for class_id, year_id in assignments:
-            permission_filter |= Q(
-                school_class_id=class_id,
-                academic_year_id=year_id
-            )
-
-        batches = batches.filter(permission_filter)
-
-    return render(request, "core/history.html", {
-        "batches": batches
-    })
-
+    return redirect("email_history")
 
 # =========================================================
-# EXCEL TEMPLATE DOWNLOAD
+# 20. EXCEL IMPORT TEMPLATE DOWNLOAD
 # =========================================================
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 
 @login_required
 @admin_required
 def download_template(request):
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+
+    # -----------------------------------------------------
+    # 20.1 CREATE EXCEL WORKBOOK
+    # -----------------------------------------------------
 
     workbook = Workbook()
+
     worksheet = workbook.active
 
     worksheet.title = "Students"
 
-    worksheet.append([
-        "Full Name",
-        "Class",
-        "Parent/ Guardian Email",
-        "Second Parent/Guardian Email",
-        "Academic Year"
-    ])
+
+    # -----------------------------------------------------
+    # 20.2 EXCEL COLUMN HEADERS
+    # -----------------------------------------------------
 
     worksheet.append([
-        "Example Student",
-        "Y1",
-        "parent@example.com",
-        "second@example.com",
-        "2026/2027"
+
+        "Full Name",
+
+        "Class",
+
+        "Parent/ Guardian Email",
+
+        "Second Parent/Guardian Email",
+
+        "Academic Year"
+
     ])
+
+
+    # -----------------------------------------------------
+    # 20.3 EXAMPLE STUDENT RECORD
+    # -----------------------------------------------------
+
+    worksheet.append([
+
+        "Example Student",
+
+        "Y1",
+
+        "parent@example.com",
+
+        "second@example.com",
+
+        "2026/2027"
+
+    ])
+
+
+    # -----------------------------------------------------
+    # 20.4 PREPARE DOWNLOAD RESPONSE
+    # -----------------------------------------------------
 
     response = HttpResponse(
+
         content_type=(
+
             "application/vnd.openxmlformats-officedocument."
             "spreadsheetml.sheet"
+
         )
+
     )
 
     response["Content-Disposition"] = (
-        'attachment; filename="Datus_Student_Import_Template.xlsx"'
+
+        'attachment; '
+        'filename="Datus_Student_Import_Template.xlsx"'
+
     )
+
+
+    # -----------------------------------------------------
+    # 20.5 DOWNLOAD WORKBOOK
+    # -----------------------------------------------------
 
     workbook.save(response)
 
@@ -2233,103 +2700,102 @@ def download_template(request):
 
 
 # =========================================================
-# CLASS MANAGEMENT
+# 21. CLASS MANAGEMENT
 # =========================================================
-<<<<<<< HEAD
-=======
-    wb=Workbook(); ws=wb.active; ws.title="Students"
-    ws.append(["Full Name","Class","Parent/ Guardian Email","Second Parent/Guardian Email","Academic Year"])
-    ws.append(["Example Student","Y1","parent@example.com","second@example.com","2026/2027"])
-    response=HttpResponse(content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
-    response["Content-Disposition"]='attachment; filename="Datus_Student_Import_Template.xlsx"'
-    wb.save(response); return response
->>>>>>> 347d811 (first commit)
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 
 @login_required
 @admin_required
 def class_create(request):
-<<<<<<< HEAD
-<<<<<<< HEAD
+
+    # -----------------------------------------------------
+    # 21.1 SCHOOL CLASS FORM
+    # -----------------------------------------------------
 
     class ClassForm(forms.ModelForm):
 
         class Meta:
+
             model = SchoolClass
+
             fields = (
+
                 "name",
+
                 "sort_order",
+
                 "active"
+
             )
 
-    form = ClassForm(request.POST or None)
+
+    # -----------------------------------------------------
+    # 21.2 INITIALIZE CLASS FORM
+    # -----------------------------------------------------
+
+    form = ClassForm(
+        request.POST or None
+    )
+
+
+    # -----------------------------------------------------
+    # 21.3 PROCESS CLASS CREATION
+    # -----------------------------------------------------
 
     if request.method == "POST" and form.is_valid():
 
         school_class = form.save()
 
         create_audit(
+
             request,
+
             "CLASS_CREATED",
+
             school_class.name
+
         )
 
         messages.success(
+
             request,
+
             "Class saved successfully."
+
         )
 
         return redirect("dashboard")
 
-    return render(request, "core/form.html", {
+
+    # -----------------------------------------------------
+    # 21.4 RENDER CLASS CREATION PAGE
+    # -----------------------------------------------------
+
+    context = {
+
         "form": form,
-        "title": "Add class",
-        "subtitle": "Add a school class to the class list."
-    })
-=======
-    from django import forms
-    class ClassForm(forms.ModelForm):
-        class Meta: model=SchoolClass; fields=("name","sort_order","active")
-    form=ClassForm(request.POST or None)
-    if request.method=="POST" and form.is_valid():
-        form.save(); messages.success(request,"Class saved."); return redirect("dashboard")
-    return render(request,"core/form.html",{"form":form,"title":"Add class","subtitle":"Add a school class to the class list."})
->>>>>>> 347d811 (first commit)
-=======
 
-    class ClassForm(forms.ModelForm):
+        "title": "Add Class",
 
-        class Meta:
-            model = SchoolClass
-            fields = (
-                "name",
-                "sort_order",
-                "active"
-            )
+        "subtitle": (
+            "Add a school class to the class list."
+        ),
 
-    form = ClassForm(request.POST or None)
+    }
 
-    if request.method == "POST" and form.is_valid():
+    return render(
 
-        school_class = form.save()
+        request,
 
-        create_audit(
-            request,
-            "CLASS_CREATED",
-            school_class.name
-        )
+        "core/form.html",
 
-        messages.success(
-            request,
-            "Class saved successfully."
-        )
+        context
 
-        return redirect("dashboard")
+    )
 
-    return render(request, "core/form.html", {
-        "form": form,
-        "title": "Add class",
-        "subtitle": "Add a school class to the class list."
-    })
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
+
+# =========================================================
+# END OF VIEWS.PY
+#
+# DATUS INTERNATIONAL SCHOOL
+# IB PYP REPORT DELIVERY SYSTEM
+# =========================================================

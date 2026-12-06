@@ -1,253 +1,471 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)
 
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Sign In | Datus Report System{% endblock %}
+
+<!-- =====================================================
+     DATUS SCHOOLS COMPLEX
+     IB PYP REPORT MANAGEMENT SYSTEM
+
+     FILE: login.html
+     DESCRIPTION: Staff authentication interface
+====================================================== -->
+
+
+<!-- =====================================================
+     01. PAGE TITLE
+====================================================== -->
+
+{% block title %}
+Login | Datus IB PYP Report System
+{% endblock %}
+
+
+<!-- =====================================================
+     02. DEDICATED LOGIN STYLESHEET
+====================================================== -->
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/login.css' %}?v=1">
+
+{% endblock %}
+
+
+<!-- =====================================================
+     03. MAIN LOGIN CONTENT
+====================================================== -->
 
 {% block content %}
 
-<div class="auth-layout">
+<div class="datus-login-page">
 
-    <!-- LEFT BRANDING PANEL -->
-    <section class="auth-brand">
+    <div class="auth-layout">
 
-        <div class="auth-brand-content">
+
+        <!-- =============================================
+             04. LEFT BRANDING SECTION
+        ============================================== -->
+
+        <section class="auth-brand">
+
+
+            <!-- 04.1 SCHOOL AND IB LOGOS -->
 
             <div class="auth-logos">
+
                 <img
                     src="{% static 'images/Datus-logo.png' %}"
-                    alt="Datus International School"
+                    alt="Datus Schools Complex"
                     class="auth-school-logo"
                 >
 
-                <div class="auth-logo-divider"></div>
-
                 <img
                     src="{% static 'images/ib logo.png' %}"
-                    alt="IB Primary Years Programme"
+                    alt="International Baccalaureate"
                     class="auth-ib-logo"
                 >
+
             </div>
+
+
+            <!-- 04.2 SCHOOL BRANDING -->
 
             <div class="auth-brand-copy">
 
-                <span class="auth-overline">
-                    DATUS INTERNATIONAL SCHOOL
+                <span class="auth-eyebrow">
+
+                    DATUS SCHOOLS COMPLEX
+
                 </span>
 
                 <h1>
-                    School Report
-                    <span>Delivery System.</span>
+                    Report Management System
                 </h1>
 
                 <p>
-                    A smarter and more secure way to manage student
-                    assessment reports and connect schools with parents.
+                    A central platform for managing student
+                    assessment reports and communicating
+                    academic progress to parents and guardians.
                 </p>
 
             </div>
 
-            <div class="auth-feature-list">
 
-                <div class="auth-feature">
-                    <span class="auth-feature-icon">✓</span>
-                    <span>Secure report management</span>
-                </div>
+            <!-- 04.3 SYSTEM FEATURES -->
 
-                <div class="auth-feature">
-                    <span class="auth-feature-icon">✓</span>
-                    <span>Organised student records</span>
-                </div>
+            <ul class="auth-feature-list">
 
-                <div class="auth-feature">
-                    <span class="auth-feature-icon">✓</span>
-                    <span>Reliable parent communication</span>
-                </div>
+                <li>
 
-            </div>
+                    <i class="fa-solid fa-circle-check"
+                       aria-hidden="true"></i>
 
-        </div>
+                    Secure access for authorised staff
 
-        <!-- DECORATIVE BACKGROUND -->
-        <div class="auth-decoration auth-decoration-one"></div>
-        <div class="auth-decoration auth-decoration-two"></div>
-        <div class="auth-decoration auth-decoration-three"></div>
+                </li>
 
-        <div class="auth-brand-footer">
-            <span>LEARNING · EXCELLENCE · INNOVATION</span>
-        </div>
+                <li>
 
-    </section>
+                    <i class="fa-solid fa-circle-check"
+                       aria-hidden="true"></i>
+
+                    Organised student assessment records
+
+                </li>
+
+                <li>
+
+                    <i class="fa-solid fa-circle-check"
+                       aria-hidden="true"></i>
+
+                    Reliable parent report communication
+
+                </li>
+
+            </ul>
 
 
-    <!-- RIGHT LOGIN PANEL -->
-    <section class="auth-panel">
+            <!-- 04.4 IB PROGRAMME INFORMATION -->
 
-        <div class="auth-card">
+            <div class="auth-programme">
 
-            <div class="auth-card-heading">
+                <i class="fa-solid fa-graduation-cap"
+                   aria-hidden="true"></i>
 
-                <span class="auth-card-icon">
-                    <svg viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" stroke-width="1.8">
-                        <path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/>
-                        <path d="m9 12 2 2 4-4"/>
-                    </svg>
+                <span>
+                    International Baccalaureate
+                    <small>Primary Years Programme</small>
                 </span>
 
-                <span class="auth-card-label">STAFF PORTAL</span>
+            </div>
+
+
+            <!-- 04.5 DECORATIVE ELEMENTS -->
+
+            <div class="auth-decoration-one"
+                 aria-hidden="true"></div>
+
+            <div class="auth-decoration-two"
+                 aria-hidden="true"></div>
+
+            <div class="auth-decoration-three"
+                 aria-hidden="true"></div>
+
+        </section>
+
+
+        <!-- =============================================
+             05. RIGHT LOGIN SECTION
+        ============================================== -->
+
+        <section class="auth-panel">
+
+            <div class="auth-card">
+
+
+                <!-- 05.1 LOGIN ICON -->
+
+                <div class="auth-login-icon">
+
+                    <i class="fa-solid fa-lock"
+                       aria-hidden="true"></i>
+
+                </div>
+
+
+                <!-- 05.2 LOGIN HEADING -->
+
+                <div class="auth-card-heading">
+
+                    <span class="auth-eyebrow">
+                        WELCOME BACK
+                    </span>
+
+                    <h2>
+                        Sign in to your account
+                    </h2>
+
+                    <p>
+                        Enter your staff credentials
+                        to continue.
+                    </p>
+
+                </div>
+
+
+                <!-- =====================================
+                     06. AUTHENTICATION ERRORS
+                ====================================== -->
+
+                {% if form.errors %}
+
+                    <div class="auth-error" role="alert">
+
+                        <i class="fa-solid
+                                  fa-circle-exclamation"
+                           aria-hidden="true"></i>
+
+                        <span>
+                            Your username or password is
+                            incorrect. Please try again.
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+
+                {% if next and user.is_authenticated %}
+
+                    <div class="auth-error" role="alert">
+
+                        <i class="fa-solid
+                                  fa-triangle-exclamation"
+                           aria-hidden="true"></i>
+
+                        <span>
+                            Your account does not have
+                            permission to access this page.
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- =====================================
+                     07. LOGIN FORM
+                ====================================== -->
+
+                <form method="POST"
+                      action="{% url 'login' %}"
+                      class="auth-form">
+
+                    {% csrf_token %}
+
+
+                    <!-- 07.1 USERNAME FIELD -->
+
+                    <div class="auth-field">
+
+                        <label for="id_username">
+                            Username
+                        </label>
+
+                        <div class="auth-input-wrap">
+
+                            <i class="fa-regular fa-user"
+                               aria-hidden="true"></i>
+
+                            <input
+                                type="text"
+                                name="username"
+                                id="id_username"
+                                placeholder="Enter your username"
+                                autocomplete="username"
+                                value="{{ form.username.value|default:'' }}"
+                                required
+                                autofocus
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- 07.2 PASSWORD FIELD -->
+
+                    <div class="auth-field">
+
+                        <label for="id_password">
+                            Password
+                        </label>
+
+                        <div class="auth-input-wrap password-wrap">
+
+                            <i class="fa-solid fa-lock"
+                               aria-hidden="true"></i>
+
+                            <input
+                                type="password"
+                                name="password"
+                                id="id_password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="passwordToggle"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                                title="Show password"
+                            >
+
+                                <i class="fa-regular fa-eye"
+                                   aria-hidden="true"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- 07.3 LOGIN REDIRECT -->
+
+                    <input type="hidden"
+                           name="next"
+                           value="{{ next }}">
+
+
+                    <!-- 07.4 SIGN IN BUTTON -->
+
+                    <button type="submit"
+                            class="auth-submit">
+
+                        <span>Sign In</span>
+
+                        <i class="fa-solid fa-arrow-right"
+                           aria-hidden="true"></i>
+
+                    </button>
+
+                </form>
+
+
+                <!-- =====================================
+                     08. ACCOUNT SUPPORT
+                ====================================== -->
+
+                <div class="auth-links">
+
+                    <i class="fa-regular fa-circle-question"
+                       aria-hidden="true"></i>
+
+                    <p>
+                        Need help accessing your account?
+                        <br>
+                        Contact your system administrator.
+                    </p>
+
+                </div>
+
+
+                <!-- =====================================
+                     09. SECURITY INFORMATION
+                ====================================== -->
+
+                <div class="auth-security-note">
+
+                    <span>
+
+                        <i class="fa-solid fa-shield-halved"
+                           aria-hidden="true"></i>
+
+                        Secure Staff Access
+
+                    </span>
+
+                    <p>
+                        This system is intended for authorised
+                        Datus International School personnel only.
+                    </p>
+
+                </div>
 
             </div>
 
-            <h2>Welcome back</h2>
+        </section>
 
-            <p class="auth-subtitle">
-                Sign in to access your school report dashboard.
-            </p>
+    </div>
 
 
-            {% if form.errors %}
-                <div class="auth-error" role="alert">
-                    <span class="auth-error-icon">!</span>
-                    <span>Invalid username or password. Please try again.</span>
-                </div>
-            {% endif %}
+    <!-- =================================================
+         10. LOGIN PAGE FOOTER
+    ================================================== -->
 
+    <footer class="auth-footer">
 
-            <form method="post" class="auth-form">
+        <p>
+            &copy; {% now "Y" %} Datus International School.
+            All rights reserved.
+        </p>
 
-                {% csrf_token %}
+        <span>
 
-                <div class="auth-field">
+            <i class="fa-solid fa-shield-halved"
+               aria-hidden="true"></i>
 
-                    <label for="username">Username</label>
+            Secure School Portal
 
-                    <div class="auth-input-wrap">
+        </span>
 
-                        <svg viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="1.7">
-                            <circle cx="12" cy="8" r="4"/>
-                            <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
-                        </svg>
-
-                        <input
-                            id="username"
-                            name="username"
-                            type="text"
-                            autocomplete="username"
-                            placeholder="Enter your username"
-                            required
-                            autofocus
-                        >
-
-                    </div>
-
-                </div>
-
-
-                <div class="auth-field">
-
-                    <div class="auth-label-row">
-                        <label for="password">Password</label>
-                        <span>Authorised users only</span>
-                    </div>
-
-                    <div class="auth-input-wrap">
-
-                        <svg viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="1.7">
-                            <rect x="4" y="10" width="16" height="11" rx="2"/>
-                            <path d="M8 10V7a4 4 0 1 1 8 0v3"/>
-                        </svg>
-
-                        <input
-                            id="password"
-                            name="password"
-                            type="password"
-                            autocomplete="current-password"
-                            placeholder="Enter your password"
-                            required
-                        >
-
-                        <button
-                            type="button"
-                            class="password-toggle"
-                            id="passwordToggle"
-                            aria-label="Show password"
-                            aria-pressed="false"
-                        >
-
-                            <svg id="passwordEye" viewBox="0 0 24 24"
-                                 fill="none" stroke="currentColor"
-                                 stroke-width="1.7">
-                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
-                                <circle cx="12" cy="12" r="3"/>
-                            </svg>
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <input
-                    type="hidden"
-                    name="next"
-                    value="{{ next|default:'' }}"
-                >
-
-
-                <button type="submit" class="auth-submit">
-
-                    <span>Sign in to dashboard</span>
-
-                    <svg viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" stroke-width="2">
-                        <path d="M5 12h14"/>
-                        <path d="m13 6 6 6-6 6"/>
-                    </svg>
-
-                </button>
-
-            </form>
-
-
-            <div class="auth-security-note">
-
-                <svg viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="1.7">
-                    <rect x="4" y="10" width="16" height="11" rx="2"/>
-                    <path d="M8 10V7a4 4 0 1 1 8 0v3"/>
-                </svg>
-
-                <span>Your login session is protected and secure.</span>
-
-            </div>
-
-        </div>
-
-
-        <div class="auth-mobile-brand">
-            DATUS INTERNATIONAL SCHOOL · IB PYP
-        </div>
-
-    </section>
+    </footer>
 
 </div>
 
+
+<!-- =====================================================
+     11. PASSWORD VISIBILITY FUNCTIONALITY
+====================================================== -->
+
+<script>
+
+    (function () {
+
+        const password = document.getElementById(
+            "id_password"
+        );
+
+        const toggle = document.getElementById(
+            "passwordToggle"
+        );
+
+        if (!password || !toggle) {
+            return;
+        }
+
+        toggle.addEventListener("click", function () {
+
+            const isHidden = password.type === "password";
+
+            password.type = isHidden
+                ? "text"
+                : "password";
+
+            toggle.setAttribute(
+                "aria-label",
+                isHidden ? "Hide password" : "Show password"
+            );
+
+            toggle.setAttribute(
+                "aria-pressed",
+                String(isHidden)
+            );
+
+            toggle.title = isHidden
+                ? "Hide password"
+                : "Show password";
+
+            const icon = toggle.querySelector("i");
+
+            if (icon) {
+
+                icon.className = isHidden
+                    ? "fa-regular fa-eye-slash"
+                    : "fa-regular fa-eye";
+
+            }
+
+        });
+
+    })();
+
+</script>
+
 {% endblock %}
-<<<<<<< HEAD
-=======
-{% extends "base.html" %}{% block title %}Sign in · Datus Report System{% endblock %}{% block content %}
-<div class="auth-layout"><section class="auth-brand"><div class="school-mark">⌂</div><h1>School Report<br><span>Delivery System</span></h1><p>Secure and efficient student report distribution for modern schools.</p></section>
-<section class="auth-panel"><form method="post" class="auth-form">{% csrf_token %}<h2>Welcome back</h2><p class="muted">Sign in to your account</p>{% if form.errors %}<div class="message error">Invalid username or password.</div>{% endif %}
-<label>Username</label><input name="username" autocomplete="username" placeholder="Enter your username" required autofocus><label>Password</label><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" onclick="let p=document.getElementById('password');p.type=p.type==='password'?'text':'password'">◉</button></div>
-<button class="primary full">SIGN IN</button><p class="secure-note">Secure authorised access only</p><input type="hidden" name="next" value="{{ next }}"></form></section></div>{% endblock %}
->>>>>>> 347d811 (first commit)
-=======
->>>>>>> 65ed09c (Updated dashboard, student management and system interface)

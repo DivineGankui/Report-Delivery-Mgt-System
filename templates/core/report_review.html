@@ -1,0 +1,851 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+
+<!-- =====================================================
+     DATUS INTERNATIONAL SCHOOL
+     IB PYP REPORT DELIVERY SYSTEM
+
+     FILE: report_review.html
+     DESCRIPTION: Individual report review and verification
+====================================================== -->
+
+
+<!-- =====================================================
+     01. PAGE TITLE
+====================================================== -->
+
+{% block title %}
+Review Report | Datus IB PYP Report System
+{% endblock %}
+
+
+<!-- =====================================================
+     02. PAGE STYLESHEET
+====================================================== -->
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/report_review.css' %}?v=1">
+
+{% endblock %}
+
+
+<!-- =====================================================
+     03. MAIN PAGE CONTENT
+====================================================== -->
+
+{% block content %}
+
+<div class="report-review-page">
+
+
+    <!-- =================================================
+         04. BREADCRUMB NAVIGATION
+    ================================================== -->
+
+    <nav class="review-breadcrumb"
+         aria-label="Breadcrumb">
+
+        <a href="{% url 'dashboard' %}">
+
+            <i class="fa-solid fa-house"
+               aria-hidden="true"></i>
+
+            Dashboard
+
+        </a>
+
+        <i class="fa-solid fa-chevron-right breadcrumb-separator"
+           aria-hidden="true"></i>
+
+        <a href="{% url 'reports' %}">
+
+            Report Verification
+
+        </a>
+
+        <i class="fa-solid fa-chevron-right breadcrumb-separator"
+           aria-hidden="true"></i>
+
+        <span aria-current="page">
+            Review Report
+        </span>
+
+    </nav>
+
+
+    <!-- =================================================
+         05. PAGE HEADING
+    ================================================== -->
+
+    <div class="review-page-heading">
+
+        <div>
+
+            <h1>Review Report</h1>
+
+            <p>
+                Review and confirm student assessment
+                details before report distribution.
+            </p>
+
+        </div>
+
+        <a href="{% url 'reports' %}"
+           class="review-btn review-btn-secondary">
+
+            <i class="fa-solid fa-arrow-left"
+               aria-hidden="true"></i>
+
+            Back to Reports
+
+        </a>
+
+    </div>
+
+
+    <!-- =================================================
+         06. REPORT REVIEW BANNER
+    ================================================== -->
+
+    <section class="review-banner">
+
+        <div class="review-banner-content">
+
+            <div class="review-banner-label">
+
+                <i class="fa-solid fa-school"
+                   aria-hidden="true"></i>
+
+                DATUS INTERNATIONAL SCHOOL
+
+            </div>
+
+            <h2>Student Report Review</h2>
+
+            <p>
+                Confirm the student's identity, academic
+                information and assessment document before
+                approving the report for distribution to
+                parents and guardians.
+            </p>
+
+        </div>
+
+        <div class="review-banner-decoration"
+             aria-hidden="true">
+
+            <div class="review-banner-circle"></div>
+
+            <div class="review-banner-circle second"></div>
+
+            <i class="fa-solid fa-file-circle-check"></i>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         07. MAIN REVIEW GRID
+    ================================================== -->
+
+    <div class="review-main-grid">
+
+
+        <!-- =============================================
+             08. LEFT COLUMN
+        ============================================== -->
+
+        <div class="review-main-column">
+
+
+            <!-- =========================================
+                 08.1 STUDENT INFORMATION CARD
+            ========================================== -->
+
+            <section class="review-card">
+
+                <div class="review-card-header">
+
+                    <div class="review-card-icon">
+
+                        <i class="fa-solid fa-user-graduate"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2>Student Information</h2>
+
+                        <p>
+                            Current student and academic record.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="review-card-body">
+
+                    <div class="review-student-profile">
+
+                        <div class="review-student-avatar">
+
+                            {% if report.enrollment %}
+
+                                {{ report.enrollment.student.full_name|slice:":1"|upper }}
+
+                            {% else %}
+
+                                <i class="fa-solid fa-user"
+                                   aria-hidden="true"></i>
+
+                            {% endif %}
+
+                        </div>
+
+                        <div class="review-student-name">
+
+                            {% if report.enrollment %}
+
+                                <h3>
+                                    {{ report.enrollment.student.full_name }}
+                                </h3>
+
+                                <p>Registered student</p>
+
+                            {% else %}
+
+                                <h3>Unmatched Student</h3>
+
+                                <p>Manual verification required</p>
+
+                            {% endif %}
+
+                        </div>
+
+                        <span class="review-status {{ report.status|lower }}">
+
+                            <span class="review-status-dot"
+                                  aria-hidden="true"></span>
+
+                            {{ report.get_status_display }}
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- 08.2 ACADEMIC INFORMATION -->
+
+                    <div class="review-student-details">
+
+                        <div class="review-detail-item">
+
+                            <span>
+
+                                <i class="fa-solid fa-chalkboard"
+                                   aria-hidden="true"></i>
+
+                                School Class
+
+                            </span>
+
+                            <strong>
+
+                                {% if report.enrollment %}
+
+                                    {{ report.enrollment.school_class }}
+
+                                {% else %}
+
+                                    Not assigned
+
+                                {% endif %}
+
+                            </strong>
+
+                        </div>
+
+                        <div class="review-detail-item">
+
+                            <span>
+
+                                <i class="fa-regular fa-calendar"
+                                   aria-hidden="true"></i>
+
+                                Academic Year
+
+                            </span>
+
+                            <strong>
+
+                                {% if report.enrollment %}
+
+                                    {{ report.enrollment.academic_year }}
+
+                                {% else %}
+
+                                    Not assigned
+
+                                {% endif %}
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                 09. UPLOADED PDF DOCUMENT
+            ========================================== -->
+
+            <section class="review-card">
+
+                <div class="review-card-header">
+
+                    <div class="review-card-icon">
+
+                        <i class="fa-solid fa-file-pdf"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2>Assessment Document</h2>
+
+                        <p>
+                            Inspect the original uploaded PDF.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="review-card-body">
+
+                    {% if report.pdf %}
+
+                        <div class="review-document">
+
+                            <div class="review-pdf-icon">
+
+                                <i class="fa-solid fa-file-pdf"
+                                   aria-hidden="true"></i>
+
+                            </div>
+
+                            <div class="review-document-details">
+
+                                <strong>
+                                    {{ report.original_filename }}
+                                </strong>
+
+                                <span>PDF assessment document</span>
+
+                            </div>
+
+                            <a href="{{ report.pdf.url }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="review-btn review-btn-primary">
+
+                                <i class="fa-solid fa-arrow-up-right-from-square"
+                                   aria-hidden="true"></i>
+
+                                Open PDF
+
+                            </a>
+
+                        </div>
+
+                        <div class="review-document-hint">
+
+                            <i class="fa-solid fa-circle-info"
+                               aria-hidden="true"></i>
+
+                            The assessment document will open
+                            in a new browser tab.
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="review-document-hint">
+
+                            <i class="fa-solid fa-triangle-exclamation"
+                               aria-hidden="true"></i>
+
+                            No PDF document is available.
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                 10. REPORT VERIFICATION FORM
+            ========================================== -->
+
+            <section class="review-card">
+
+                <div class="review-card-header">
+
+                    <div class="review-card-icon">
+
+                        <i class="fa-solid fa-clipboard-check"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2>Verification Details</h2>
+
+                        <p>
+                            Review and update the report information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <form method="post"
+                      class="review-form">
+
+                    {% csrf_token %}
+
+                    {% for hidden in form.hidden_fields %}
+                        {{ hidden }}
+                    {% endfor %}
+
+
+                    <!-- 10.1 GENERAL FORM ERRORS -->
+
+                    {% if form.non_field_errors %}
+
+                        <div class="review-form-errors"
+                             role="alert">
+
+                            {{ form.non_field_errors }}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- 10.2 STUDENT ENROLLMENT -->
+
+                    <div class="review-form-group">
+
+                        <label for="{{ form.enrollment.id_for_label }}">
+
+                            <i class="fa-solid fa-user-graduate"
+                               aria-hidden="true"></i>
+
+                            Student Enrollment
+
+                            {% if form.enrollment.field.required %}
+                                <span class="review-required">*</span>
+                            {% endif %}
+
+                        </label>
+
+                        {{ form.enrollment }}
+
+                        <p class="review-field-help">
+
+                            Confirm the correct student,
+                            class and academic year.
+
+                        </p>
+
+                        {% if form.enrollment.errors %}
+
+                            <div class="review-field-errors"
+                                 role="alert">
+
+                                {{ form.enrollment.errors }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- 10.3 EXTRACTED STUDENT NAME -->
+
+                    <div class="review-form-group">
+
+                        <label for="{{ form.extracted_name.id_for_label }}">
+
+                            <i class="fa-solid fa-id-card"
+                               aria-hidden="true"></i>
+
+                            Extracted Student Name
+
+                            {% if form.extracted_name.field.required %}
+                                <span class="review-required">*</span>
+                            {% endif %}
+
+                        </label>
+
+                        {{ form.extracted_name }}
+
+                        <p class="review-field-help">
+
+                            Student name extracted during
+                            PDF report processing.
+
+                        </p>
+
+                        {% if form.extracted_name.errors %}
+
+                            <div class="review-field-errors"
+                                 role="alert">
+
+                                {{ form.extracted_name.errors }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- 10.4 VERIFICATION STATUS -->
+
+                    <div class="review-form-group">
+
+                        <label for="{{ form.status.id_for_label }}">
+
+                            <i class="fa-solid fa-shield-halved"
+                               aria-hidden="true"></i>
+
+                            Verification Status
+
+                            {% if form.status.field.required %}
+                                <span class="review-required">*</span>
+                            {% endif %}
+
+                        </label>
+
+                        {{ form.status }}
+
+                        <p class="review-field-help">
+
+                            Mark the report as Verified only
+                            after confirming its accuracy.
+
+                        </p>
+
+                        {% if form.status.errors %}
+
+                            <div class="review-field-errors"
+                                 role="alert">
+
+                                {{ form.status.errors }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- 10.5 REVIEW NOTES -->
+
+                    <div class="review-form-group">
+
+                        <label for="{{ form.notes.id_for_label }}">
+
+                            <i class="fa-solid fa-note-sticky"
+                               aria-hidden="true"></i>
+
+                            Review Notes
+
+                            {% if form.notes.field.required %}
+
+                                <span class="review-required">*</span>
+
+                            {% else %}
+
+                                <span class="review-optional">
+                                    Optional
+                                </span>
+
+                            {% endif %}
+
+                        </label>
+
+                        {{ form.notes }}
+
+                        <p class="review-field-help">
+
+                            Record any observations,
+                            corrections or verification notes.
+
+                        </p>
+
+                        {% if form.notes.errors %}
+
+                            <div class="review-field-errors"
+                                 role="alert">
+
+                                {{ form.notes.errors }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- 10.6 FORM ACTIONS -->
+
+                    <div class="review-form-actions">
+
+                        <a href="{% url 'reports' %}"
+                           class="review-btn review-btn-secondary">
+
+                            <i class="fa-solid fa-xmark"
+                               aria-hidden="true"></i>
+
+                            Cancel
+
+                        </a>
+
+                        <button type="submit"
+                                class="review-btn review-btn-primary">
+
+                            <i class="fa-solid fa-floppy-disk"
+                               aria-hidden="true"></i>
+
+                            Save Review
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+
+        <!-- =============================================
+             11. RIGHT COLUMN
+        ============================================== -->
+
+        <aside class="review-side-column">
+
+
+            <!-- 11.1 VERIFICATION CHECKLIST -->
+
+            <section class="review-card">
+
+                <div class="review-card-header">
+
+                    <div class="review-card-icon green">
+
+                        <i class="fa-solid fa-list-check"
+                           aria-hidden="true"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2>Verification Checklist</h2>
+
+                        <p>Before saving your review.</p>
+
+                    </div>
+
+                </div>
+
+                <div class="review-card-body">
+
+                    <div class="review-checklist">
+
+                        <label class="review-checklist-item">
+
+                            <input type="checkbox">
+
+                            <span>
+
+                                <strong>Inspect PDF document</strong>
+
+                                <small>
+                                    Open and review the uploaded
+                                    assessment report.
+                                </small>
+
+                            </span>
+
+                        </label>
+
+                        <label class="review-checklist-item">
+
+                            <input type="checkbox">
+
+                            <span>
+
+                                <strong>Confirm student identity</strong>
+
+                                <small>
+                                    Ensure the student name matches
+                                    the assessment document.
+                                </small>
+
+                            </span>
+
+                        </label>
+
+                        <label class="review-checklist-item">
+
+                            <input type="checkbox">
+
+                            <span>
+
+                                <strong>Verify academic information</strong>
+
+                                <small>
+                                    Confirm the school class
+                                    and academic year.
+                                </small>
+
+                            </span>
+
+                        </label>
+
+                        <label class="review-checklist-item">
+
+                            <input type="checkbox">
+
+                            <span>
+
+                                <strong>Confirm parent contacts</strong>
+
+                                <small>
+                                    Verify the parent or guardian
+                                    email addresses in the enrollment.
+                                </small>
+
+                            </span>
+
+                        </label>
+
+                        <label class="review-checklist-item">
+
+                            <input type="checkbox">
+
+                            <span>
+
+                                <strong>Confirm verification status</strong>
+
+                                <small>
+                                    Select the appropriate status
+                                    before saving the review.
+                                </small>
+
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                    <p class="review-checklist-note">
+                        This checklist is a temporary review aid.
+                        Its selections are not saved.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- 11.2 IMPORTANT NOTICE -->
+
+            <section class="review-notice">
+
+                <div class="review-notice-icon">
+
+                    <i class="fa-solid fa-triangle-exclamation"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Important Notice</h3>
+
+                    <p>
+                        Automatic student matching is a suggestion
+                        only. Always confirm that the uploaded
+                        assessment belongs to the selected student.
+                    </p>
+
+                    <p>
+                        Do not approve inaccurate or unmatched
+                        reports for distribution.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- 11.3 CONFIDENTIALITY NOTICE -->
+
+            <section class="review-privacy">
+
+                <div class="review-privacy-icon">
+
+                    <i class="fa-solid fa-shield-halved"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>Confidential Student Records</h3>
+
+                    <p>
+                        Student assessment reports contain
+                        confidential academic information.
+                        Handle all documents responsibly.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+<!-- =====================================================
+     END OF REPORT_REVIEW.HTML
+====================================================== -->

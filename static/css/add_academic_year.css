@@ -1,0 +1,856 @@
+
+/* =====================================================
+   DATUS INTERNATIONAL SCHOOL
+   IB PYP REPORT DELIVERY SYSTEM
+
+   FILE: add_academic_year.css
+===================================================== */
+
+
+/* =====================================================
+   01. PAGE VARIABLES AND CONTAINER
+===================================================== */
+
+#appLayout #page-content .add-year-page {
+
+    --ayf-panel: var(--panel, #ffffff);
+    --ayf-bg: var(--bg, #f5f7fb);
+    --ayf-text: var(--text, #172033);
+    --ayf-muted: var(--muted, #64748b);
+    --ayf-line: var(--line, #e2e8f0);
+
+    --ayf-blue: #2563eb;
+    --ayf-blue-soft: #eff6ff;
+    --ayf-green: #059669;
+    --ayf-red: #dc2626;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--ayf-text);
+
+    container-type: inline-size;
+    container-name: add-year;
+
+}
+
+
+/* =====================================================
+   02. DARK MODE
+===================================================== */
+
+html[data-theme="dark"]
+#appLayout #page-content .add-year-page {
+
+    --ayf-blue: #60a5fa;
+    --ayf-blue-soft: rgba(37, 99, 235, 0.15);
+    --ayf-green: #34d399;
+    --ayf-red: #f87171;
+
+    color-scheme: dark;
+
+}
+
+
+/* =====================================================
+   03. LOCAL RESET
+===================================================== */
+
+.add-year-page,
+.add-year-page * {
+
+    box-sizing: border-box;
+
+}
+
+#appLayout #page-content .add-year-page h1,
+#appLayout #page-content .add-year-page h2,
+#appLayout #page-content .add-year-page h3,
+#appLayout #page-content .add-year-page p {
+
+    margin: 0;
+
+}
+
+#appLayout #page-content .add-year-page a {
+
+    text-decoration: none;
+
+}
+
+
+/* =====================================================
+   04. BREADCRUMB NAVIGATION
+===================================================== */
+
+.add-year-page .ayf-breadcrumb {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    font-size: 13px;
+
+    color: var(--ayf-muted);
+
+}
+
+#appLayout #page-content
+.add-year-page .ayf-breadcrumb a {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--ayf-muted);
+
+}
+
+#appLayout #page-content
+.add-year-page .ayf-breadcrumb a:hover {
+
+    color: var(--ayf-blue);
+
+}
+
+.add-year-page .ayf-breadcrumb > i {
+
+    font-size: 10px;
+
+}
+
+.add-year-page .ayf-breadcrumb span {
+
+    color: var(--ayf-blue);
+    font-weight: 600;
+
+}
+
+
+/* =====================================================
+   05. PAGE HEADING
+===================================================== */
+
+#appLayout #page-content
+.add-year-page .ayf-heading h1 {
+
+    margin-bottom: 8px;
+
+    color: var(--ayf-text);
+
+    font-size: 28px;
+    font-weight: 800;
+
+}
+
+#appLayout #page-content
+.add-year-page .ayf-heading p {
+
+    color: var(--ayf-muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+}
+
+
+/* =====================================================
+   06. ACADEMIC YEAR BANNER
+===================================================== */
+
+.add-year-page .ayf-banner {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    min-height: 180px;
+
+    padding: 32px 36px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        115deg,
+        #142943,
+        #1e3a5f,
+        #254e7d
+    );
+
+    border-radius: 16px;
+
+}
+
+.add-year-page .ayf-banner-content {
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+.add-year-page .ayf-banner-label {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 14px;
+
+    color: #93c5fd;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+}
+
+#appLayout #page-content
+.add-year-page .ayf-banner h2 {
+
+    margin-bottom: 12px;
+
+    color: #ffffff;
+
+    font-size: 30px;
+    font-weight: 800;
+
+}
+
+#appLayout #page-content
+.add-year-page .ayf-banner p {
+
+    color: #dbeafe;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+}
+
+.add-year-page .ayf-banner-icon {
+
+    flex-shrink: 0;
+
+    margin-right: 24px;
+
+    color: #93c5fd;
+
+    font-size: 95px;
+
+    transform: rotate(-8deg);
+
+    opacity: 0.85;
+
+}
+
+
+/* =====================================================
+   07. FORM CARD
+===================================================== */
+
+.add-year-page .ayf-card {
+
+    width: 100%;
+
+    background: var(--ayf-panel);
+
+    border: 1px solid var(--ayf-line);
+    border-radius: 14px;
+
+    box-shadow: var(--shadow-sm);
+
+    overflow: hidden;
+
+}
+
+
+/* =====================================================
+   08. FORM CARD HEADER
+===================================================== */
+
+.add-year-page .ayf-card-header {
+
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 24px;
+
+    border-bottom: 1px solid var(--ayf-line);
+
+}
+
+.add-year-page .ayf-card-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    background: var(--ayf-blue-soft);
+
+    color: var(--ayf-blue);
+
+    border-radius: 12px;
+
+    font-size: 21px;
+
+}
+
+#appLayout #page-content
+.add-year-page .ayf-card-header h2 {
+
+    margin-bottom: 6px;
+
+    color: var(--ayf-text);
+
+    font-size: 18px;
+    font-weight: 700;
+
+}
+
+#appLayout #page-content
+.add-year-page .ayf-card-header p {
+
+    color: var(--ayf-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+}
+
+
+/* =====================================================
+   09. FORM BODY
+===================================================== */
+
+.add-year-page .ayf-form {
+
+    margin: 0;
+    padding: 0;
+
+}
+
+.add-year-page .ayf-form-body {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 28px;
+
+    padding: 30px;
+
+}
+
+.add-year-page .ayf-field {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    min-width: 0;
+
+}
+
+
+/* =====================================================
+   10. FORM LABELS
+===================================================== */
+
+#appLayout #page-content
+.add-year-page .ayf-field label {
+
+    display: block;
+
+    color: var(--ayf-text);
+
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+.add-year-page .ayf-required {
+
+    color: var(--ayf-red);
+
+    margin-left: 3px;
+
+}
+
+.add-year-page .ayf-field small {
+
+    color: var(--ayf-muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+
+}
+
+
+/* =====================================================
+   11. FORM INPUTS
+===================================================== */
+
+#appLayout #page-content
+.add-year-page .ayf-field input {
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 48px;
+
+    padding: 12px 15px;
+
+    background: var(--ayf-bg);
+
+    color: var(--ayf-text);
+
+    border: 1px solid var(--ayf-line);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+#appLayout #page-content
+.add-year-page .ayf-field input:focus {
+
+    border-color: var(--ayf-blue);
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+
+}
+
+.add-year-page .ayf-field input::placeholder {
+
+    color: var(--ayf-muted);
+
+}
+
+
+/* =====================================================
+   12. INPUT ICON
+===================================================== */
+
+.add-year-page .ayf-input-wrap {
+
+    position: relative;
+
+}
+
+.add-year-page .ayf-input-wrap > i {
+
+    position: absolute;
+
+    top: 50%;
+    left: 16px;
+
+    transform: translateY(-50%);
+
+    color: var(--ayf-muted);
+
+    font-size: 16px;
+
+    pointer-events: none;
+
+}
+
+#appLayout #page-content
+.add-year-page .ayf-input-wrap input {
+
+    padding-left: 46px;
+
+}
+
+
+/* =====================================================
+   13. DATE FIELD GRID
+===================================================== */
+
+.add-year-page .ayf-date-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+
+}
+
+.add-year-page input[type="date"] {
+
+    min-width: 0;
+
+}
+
+
+/* =====================================================
+   14. FORM VALIDATION ERRORS
+===================================================== */
+
+.add-year-page .errorlist {
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    color: var(--ayf-red);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+.add-year-page .ayf-errors {
+
+    padding: 16px;
+
+    background: rgba(239, 68, 68, 0.08);
+
+    border: 1px solid rgba(239, 68, 68, 0.2);
+
+    border-radius: 8px;
+
+}
+
+
+/* =====================================================
+   15. FORM FOOTER
+===================================================== */
+
+.add-year-page .ayf-form-footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    padding: 24px 30px;
+
+    background: var(--ayf-bg);
+
+    border-top: 1px solid var(--ayf-line);
+
+}
+
+.add-year-page .ayf-secure {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--ayf-muted);
+
+    font-size: 12px;
+
+}
+
+.add-year-page .ayf-secure i {
+
+    color: var(--ayf-green);
+
+}
+
+.add-year-page .ayf-actions {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+/* =====================================================
+   16. FORM BUTTONS
+===================================================== */
+
+#appLayout #page-content
+.add-year-page .ayf-btn {
+
+    appearance: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 44px;
+
+    padding: 12px 20px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+
+}
+
+
+/* 16.1 PRIMARY BUTTON */
+
+#appLayout #page-content
+.add-year-page .ayf-btn-primary {
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    border-color: #2563eb;
+
+}
+
+#appLayout #page-content
+.add-year-page .ayf-btn-primary:hover {
+
+    background: #1d4ed8;
+
+}
+
+
+/* 16.2 CANCEL BUTTON */
+
+#appLayout #page-content
+.add-year-page .ayf-btn-secondary {
+
+    background: var(--ayf-panel);
+
+    color: var(--ayf-text);
+
+    border-color: var(--ayf-line);
+
+}
+
+#appLayout #page-content
+.add-year-page .ayf-btn-secondary:hover {
+
+    background: var(--ayf-blue-soft);
+
+    color: var(--ayf-blue);
+
+}
+
+
+/* =====================================================
+   17. RECORD PRESERVATION NOTICE
+===================================================== */
+
+.add-year-page .ayf-notice {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 16px;
+
+    padding: 22px;
+
+    background: var(--ayf-blue-soft);
+
+    border: 1px solid rgba(59, 130, 246, 0.18);
+    border-radius: 12px;
+
+}
+
+.add-year-page .ayf-notice-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    background: rgba(59, 130, 246, 0.12);
+
+    color: var(--ayf-blue);
+
+    border-radius: 10px;
+
+    font-size: 20px;
+
+}
+
+#appLayout #page-content
+.add-year-page .ayf-notice h3 {
+
+    margin-bottom: 8px;
+
+    color: var(--ayf-blue);
+
+    font-size: 14px;
+    font-weight: 700;
+
+}
+
+#appLayout #page-content
+.add-year-page .ayf-notice p {
+
+    color: var(--ayf-text);
+
+    font-size: 13px;
+    line-height: 1.8;
+
+}
+
+
+/* =====================================================
+   18. KEYBOARD ACCESSIBILITY
+===================================================== */
+
+.add-year-page a:focus-visible,
+.add-year-page button:focus-visible {
+
+    outline: 2px solid var(--ayf-blue);
+
+    outline-offset: 4px;
+
+}
+
+
+/* =====================================================
+   19. MOBILE RESPONSIVENESS
+===================================================== */
+
+@container add-year (max-width: 650px) {
+
+    .add-year-page .ayf-banner {
+
+        padding: 26px 22px;
+
+        min-height: auto;
+
+    }
+
+    .add-year-page .ayf-banner-icon {
+
+        position: absolute;
+
+        right: 10px;
+
+        font-size: 90px;
+
+        opacity: 0.12;
+
+    }
+
+    #appLayout #page-content
+    .add-year-page .ayf-banner h2 {
+
+        font-size: 24px;
+
+    }
+
+    .add-year-page .ayf-date-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 24px;
+
+    }
+
+    .add-year-page .ayf-form-body {
+
+        padding: 22px;
+
+    }
+
+    .add-year-page .ayf-card-header {
+
+        padding: 20px;
+
+    }
+
+    .add-year-page .ayf-form-footer {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        padding: 20px;
+
+    }
+
+    .add-year-page .ayf-actions {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+    .add-year-page .ayf-btn {
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* =====================================================
+   20. REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .add-year-page *,
+    .add-year-page *::before,
+    .add-year-page *::after {
+
+        transition: none !important;
+
+        animation: none !important;
+
+    }
+
+}
+
+
+/* =====================================================
+   END OF ADD_ACADEMIC_YEAR.CSS
+===================================================== */

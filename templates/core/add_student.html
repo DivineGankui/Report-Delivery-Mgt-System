@@ -1,0 +1,459 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+
+<!-- =====================================================
+     DATUS INTERNATIONAL SCHOOL
+     IB PYP REPORT DELIVERY SYSTEM
+
+     FILE: add_student.html
+     DESCRIPTION: Student registration page
+====================================================== -->
+
+
+<!-- =====================================================
+     01. PAGE TITLE
+====================================================== -->
+
+{% block title %}
+Add Student | Datus IB PYP Report System
+{% endblock %}
+
+
+<!-- =====================================================
+     02. PAGE-SPECIFIC STYLESHEET
+====================================================== -->
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/add_student.css' %}?v=1">
+
+{% endblock %}
+
+
+<!-- =====================================================
+     03. MAIN PAGE CONTENT
+====================================================== -->
+
+{% block content %}
+
+<div class="add-student-page">
+
+
+    <!-- =================================================
+         04. BREADCRUMB NAVIGATION
+    ================================================== -->
+
+    <nav class="student-breadcrumb"
+         aria-label="Breadcrumb">
+
+        <a href="{% url 'dashboard' %}">
+
+            <i class="fa-solid fa-house"
+               aria-hidden="true"></i>
+
+            Dashboard
+
+        </a>
+
+        <i class="fa-solid fa-chevron-right breadcrumb-separator"
+           aria-hidden="true"></i>
+
+        <span aria-current="page">
+            Add Student
+        </span>
+
+    </nav>
+
+
+    <!-- =================================================
+         05. PAGE HEADING
+    ================================================== -->
+
+    <div class="student-page-heading">
+
+        <div>
+
+            <h1>Add Student</h1>
+
+            <p>
+                Register and manage student identity records
+                in the school report management system.
+            </p>
+
+        </div>
+
+        <div class="student-heading-icon">
+
+            <i class="fa-solid fa-user-plus"
+               aria-hidden="true"></i>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         06. STUDENT REGISTRATION BANNER
+    ================================================== -->
+
+    <section class="student-welcome-banner">
+
+        <div class="student-banner-content">
+
+            <div class="student-banner-label">
+
+                <i class="fa-solid fa-school"
+                   aria-hidden="true"></i>
+
+                DATUS INTERNATIONAL SCHOOL
+
+            </div>
+
+            <h2>Student Registration</h2>
+
+            <p>
+                Create a student identity record before
+                proceeding to academic enrolment,
+                assessment reporting and parent communication.
+            </p>
+
+        </div>
+
+
+        <!-- BANNER DECORATION -->
+
+        <div class="student-banner-decoration"
+             aria-hidden="true">
+
+            <div class="student-banner-circle"></div>
+
+            <div class="student-banner-circle second"></div>
+
+            <i class="fa-solid fa-user-graduate"></i>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         07. REGISTRATION WORKSPACE
+    ================================================== -->
+
+    <div class="student-registration-grid">
+
+
+        <!-- =============================================
+             08. STUDENT REGISTRATION FORM
+        ============================================== -->
+
+        <section class="student-registration-card">
+
+
+            <!-- 08.1 FORM HEADER -->
+
+            <div class="student-card-header">
+
+                <div class="student-card-icon">
+
+                    <i class="fa-solid fa-user-plus"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Student Information</h2>
+
+                    <p>
+                        Enter the required student details below.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- 08.2 REGISTRATION FORM -->
+
+            <form method="post"
+                  class="student-registration-form">
+
+                {% csrf_token %}
+
+
+                <!-- 08.3 GENERAL FORM ERRORS -->
+
+                {% if form.non_field_errors %}
+
+                    <div class="student-form-alert"
+                         role="alert">
+
+                        <i class="fa-solid fa-circle-exclamation"
+                           aria-hidden="true"></i>
+
+                        <div>
+                            {{ form.non_field_errors }}
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- 08.4 HIDDEN FORM FIELDS -->
+
+                {% for hidden in form.hidden_fields %}
+
+                    {{ hidden }}
+
+                    {% if hidden.errors %}
+
+                        <div class="student-field-error"
+                             role="alert">
+
+                            {{ hidden.errors }}
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+
+                <!-- 08.5 STUDENT FULL NAME -->
+
+                <div class="student-form-group">
+
+                    <label for="{{ form.full_name.id_for_label }}">
+
+                        Student Full Name
+
+                        {% if form.full_name.field.required %}
+                            <span class="student-required">*</span>
+                        {% endif %}
+
+                    </label>
+
+
+                    <div class="student-input-wrapper {% if form.full_name.errors %}has-error{% endif %}">
+
+                        <i class="fa-solid fa-user"
+                           aria-hidden="true"></i>
+
+                        {{ form.full_name }}
+
+                    </div>
+
+
+                    <!-- FIELD VALIDATION ERRORS -->
+
+                    {% if form.full_name.errors %}
+
+                        <div class="student-field-error"
+                             role="alert">
+
+                            {{ form.full_name.errors }}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- FIELD HELP TEXT -->
+
+                    <p class="student-field-help">
+
+                        <i class="fa-solid fa-circle-info"
+                           aria-hidden="true"></i>
+
+                        Enter the student's official full name
+                        exactly as it appears in the school's records.
+
+                    </p>
+
+                </div>
+
+
+                <!-- 08.6 REQUIRED FIELD NOTICE -->
+
+                <div class="student-required-notice">
+
+                    <span class="student-required">*</span>
+
+                    Indicates a required field.
+
+                </div>
+
+
+                <!-- 08.7 FORM ACTIONS -->
+
+                <div class="student-form-actions">
+
+                    <a href="{% url 'dashboard' %}"
+                       class="student-btn student-btn-secondary">
+
+                        <i class="fa-solid fa-arrow-left"
+                           aria-hidden="true"></i>
+
+                        Cancel
+
+                    </a>
+
+                    <button type="submit"
+                            class="student-btn student-btn-primary">
+
+                        <i class="fa-solid fa-floppy-disk"
+                           aria-hidden="true"></i>
+
+                        Save Student
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- =============================================
+             09. REGISTRATION GUIDELINES
+        ============================================== -->
+
+        <aside class="student-guidelines-card">
+
+            <div class="student-card-header">
+
+                <div class="student-card-icon guidelines-icon">
+
+                    <i class="fa-solid fa-clipboard-list"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Registration Guidelines</h2>
+
+                    <p>Before creating a student record.</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="student-guidelines-content">
+
+                <div class="student-guideline">
+
+                    <i class="fa-solid fa-circle-check"
+                       aria-hidden="true"></i>
+
+                    <div>
+
+                        <h3>Use the official name</h3>
+
+                        <p>
+                            Enter the student's complete name
+                            as recorded by the school.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="student-guideline">
+
+                    <i class="fa-solid fa-circle-check"
+                       aria-hidden="true"></i>
+
+                    <div>
+
+                        <h3>Avoid duplicate records</h3>
+
+                        <p>
+                            Confirm that the student has not
+                            already been registered.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="student-guideline">
+
+                    <i class="fa-solid fa-circle-check"
+                       aria-hidden="true"></i>
+
+                    <div>
+
+                        <h3>Verify spelling</h3>
+
+                        <p>
+                            Accurate names help the system
+                            match uploaded assessment reports.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+
+    <!-- =================================================
+         10. NEXT STEP INFORMATION PANEL
+    ================================================== -->
+
+    <section class="student-next-step">
+
+        <div class="student-next-icon">
+
+            <i class="fa-solid fa-graduation-cap"
+               aria-hidden="true"></i>
+
+        </div>
+
+        <div class="student-next-content">
+
+            <h3>Next Step: Student Enrolment</h3>
+
+            <p>
+                After registering the student, proceed to
+                Student Enrolment to assign a class,
+                academic year and parent email addresses.
+            </p>
+
+        </div>
+
+        <a href="{% url 'student_enrol' %}"
+           class="student-next-link">
+
+            Student Enrolment
+
+            <i class="fa-solid fa-arrow-right"
+               aria-hidden="true"></i>
+
+        </a>
+
+    </section>
+
+
+</div>
+
+{% endblock %}
+
+
+<!-- =====================================================
+     END OF ADD_STUDENT.HTML
+====================================================== -->

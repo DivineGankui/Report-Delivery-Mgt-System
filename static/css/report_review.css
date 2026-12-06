@@ -1,0 +1,1692 @@
+
+/* =====================================================
+   DATUS INTERNATIONAL SCHOOL
+   IB PYP REPORT DELIVERY SYSTEM
+
+   FILE: report_review.css
+   DESCRIPTION: Individual report verification styling
+===================================================== */
+
+
+/* =====================================================
+   01. PAGE VARIABLES AND CONTAINER
+===================================================== */
+
+#appLayout #page-content .report-review-page {
+
+    --review-panel: var(--panel, #ffffff);
+    --review-bg: var(--bg, #f5f7fb);
+    --review-text: var(--text, #172033);
+    --review-muted: var(--muted, #64748b);
+    --review-border: var(--line, #e2e8f0);
+
+    --review-blue: #2563eb;
+    --review-blue-soft: #eff6ff;
+
+    --review-green: #059669;
+    --review-green-soft: #ecfdf5;
+
+    --review-red: #dc2626;
+    --review-red-soft: #fef2f2;
+
+    --review-amber: #b45309;
+    --review-amber-soft: #fffbeb;
+
+    --review-radius: 14px;
+
+    --review-shadow:
+        0 4px 18px rgba(15, 23, 42, 0.05);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--review-text);
+
+    container-name: report-review;
+    container-type: inline-size;
+
+}
+
+
+/* =====================================================
+   02. DARK MODE
+===================================================== */
+
+html[data-theme="dark"]
+#appLayout #page-content .report-review-page {
+
+    --review-blue: #60a5fa;
+    --review-blue-soft: rgba(37, 99, 235, 0.15);
+
+    --review-green: #34d399;
+    --review-green-soft: rgba(16, 185, 129, 0.12);
+
+    --review-red: #f87171;
+    --review-red-soft: rgba(239, 68, 68, 0.12);
+
+    --review-amber: #fbbf24;
+    --review-amber-soft: rgba(245, 158, 11, 0.10);
+
+    --review-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.15);
+
+    color-scheme: dark;
+
+}
+
+
+/* =====================================================
+   03. LOCAL RESET
+===================================================== */
+
+.report-review-page,
+.report-review-page * {
+
+    box-sizing: border-box;
+
+}
+
+#appLayout #page-content
+.report-review-page h1,
+
+#appLayout #page-content
+.report-review-page h2,
+
+#appLayout #page-content
+.report-review-page h3,
+
+#appLayout #page-content
+.report-review-page p {
+
+    margin: 0;
+
+}
+
+#appLayout #page-content
+.report-review-page a {
+
+    text-decoration: none;
+
+}
+
+
+/* =====================================================
+   04. BREADCRUMB NAVIGATION
+===================================================== */
+
+.report-review-page .review-breadcrumb {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-breadcrumb a {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--review-muted);
+
+}
+
+#appLayout #page-content
+.report-review-page .review-breadcrumb a:hover {
+
+    color: var(--review-blue);
+
+}
+
+.report-review-page .breadcrumb-separator {
+
+    color: var(--review-muted);
+
+    font-size: 10px;
+
+}
+
+.report-review-page .review-breadcrumb span {
+
+    color: var(--review-blue);
+
+    font-weight: 600;
+
+}
+
+
+/* =====================================================
+   05. PAGE HEADING
+===================================================== */
+
+.report-review-page .review-page-heading {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-page-heading h1 {
+
+    margin-bottom: 8px;
+
+    color: var(--review-text);
+
+    font-size: 28px;
+    font-weight: 800;
+
+    line-height: 1.3;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-page-heading p {
+
+    color: var(--review-muted);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =====================================================
+   06. SHARED REVIEW BUTTONS
+===================================================== */
+
+#appLayout #page-content
+.report-review-page .review-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 44px;
+
+    padding: 12px 20px;
+
+    border: 1px solid transparent;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-btn-primary {
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    border-color: #2563eb;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-btn-primary:hover {
+
+    background: #1d4ed8;
+
+    border-color: #1d4ed8;
+
+    transform: translateY(-1px);
+
+}
+
+#appLayout #page-content
+.report-review-page .review-btn-secondary {
+
+    background: var(--review-panel);
+
+    color: var(--review-text);
+
+    border-color: var(--review-border);
+
+}
+
+#appLayout #page-content
+.report-review-page .review-btn-secondary:hover {
+
+    color: var(--review-blue);
+
+    border-color: var(--review-blue);
+
+}
+
+
+/* =====================================================
+   07. REPORT REVIEW BANNER
+===================================================== */
+
+.report-review-page .review-banner {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 190px;
+
+    padding: 32px 36px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        115deg,
+        #142943 0%,
+        #1e3a5f 60%,
+        #254e7d 100%
+    );
+
+    border-radius: 16px;
+
+    box-shadow: var(--review-shadow);
+
+}
+
+.report-review-page .review-banner-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 75%;
+    max-width: 720px;
+
+}
+
+.report-review-page .review-banner-label {
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 14px;
+
+    color: #93c5fd;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-banner h2 {
+
+    margin-bottom: 12px;
+
+    color: #ffffff;
+
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+
+    line-height: 1.3;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-banner p {
+
+    color: #dbeafe;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =====================================================
+   08. BANNER DECORATION
+===================================================== */
+
+.report-review-page .review-banner-decoration {
+
+    position: absolute;
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 28%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+
+}
+
+.report-review-page .review-banner-decoration > i {
+
+    position: relative;
+
+    z-index: 1;
+
+    color: rgba(147, 197, 253, 0.85);
+
+    font-size: 105px;
+
+    transform: rotate(-8deg);
+
+}
+
+.report-review-page .review-banner-circle {
+
+    position: absolute;
+
+    top: -70px;
+    right: -70px;
+
+    width: 270px;
+    height: 270px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 50%;
+
+}
+
+.report-review-page .review-banner-circle.second {
+
+    top: -25px;
+    right: -25px;
+
+    width: 180px;
+    height: 180px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+}
+
+
+/* =====================================================
+   09. MAIN TWO-COLUMN LAYOUT
+===================================================== */
+
+.report-review-page .review-main-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(280px, 1fr);
+
+    align-items: start;
+
+    gap: 24px;
+
+}
+
+.report-review-page .review-main-column,
+
+.report-review-page .review-side-column {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    min-width: 0;
+
+}
+
+
+/* =====================================================
+   10. SHARED CARD STYLING
+===================================================== */
+
+.report-review-page .review-card {
+
+    min-width: 0;
+
+    background: var(--review-panel);
+
+    border: 1px solid var(--review-border);
+
+    border-radius: var(--review-radius);
+
+    box-shadow: var(--review-shadow);
+
+    overflow: hidden;
+
+}
+
+.report-review-page .review-card-header {
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 22px 24px;
+
+    border-bottom: 1px solid var(--review-border);
+
+}
+
+.report-review-page .review-card-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 46px;
+    height: 46px;
+
+    background: var(--review-blue-soft);
+
+    color: var(--review-blue);
+
+    border-radius: 12px;
+
+    font-size: 19px;
+
+}
+
+.report-review-page .review-card-icon.green {
+
+    background: var(--review-green-soft);
+
+    color: var(--review-green);
+
+}
+
+#appLayout #page-content
+.report-review-page .review-card-header h2 {
+
+    margin-bottom: 5px;
+
+    color: var(--review-text);
+
+    font-size: 17px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-card-header p {
+
+    color: var(--review-muted);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+.report-review-page .review-card-body {
+
+    padding: 24px;
+
+}
+
+
+/* =====================================================
+   11. STUDENT PROFILE
+===================================================== */
+
+.report-review-page .review-student-profile {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+}
+
+.report-review-page .review-student-avatar {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 64px;
+    height: 64px;
+
+    background: var(--review-blue-soft);
+
+    color: var(--review-blue);
+
+    border-radius: 50%;
+
+    font-size: 26px;
+    font-weight: 800;
+
+}
+
+.report-review-page .review-student-name {
+
+    flex: 1;
+
+    min-width: 120px;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-student-name h3 {
+
+    margin-bottom: 6px;
+
+    color: var(--review-text);
+
+    font-size: 18px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-student-name p {
+
+    color: var(--review-muted);
+
+    font-size: 12px;
+
+}
+
+
+/* =====================================================
+   12. REPORT STATUS BADGES
+===================================================== */
+
+.report-review-page .review-status {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 8px 12px;
+
+    background: var(--review-bg);
+
+    color: var(--review-muted);
+
+    border: 1px solid var(--review-border);
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+.report-review-page .review-status-dot {
+
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    background: currentColor;
+
+    border-radius: 50%;
+
+}
+
+.report-review-page .review-status.verified {
+
+    background: var(--review-green-soft);
+
+    color: var(--review-green);
+
+    border-color: rgba(16, 185, 129, 0.18);
+
+}
+
+.report-review-page .review-status.pending,
+
+.report-review-page .review-status.matched,
+
+.report-review-page .review-status.needs_review,
+
+.report-review-page .review-status.pending_verification,
+
+.report-review-page .review-status.suggested {
+
+    background: var(--review-amber-soft);
+
+    color: var(--review-amber);
+
+    border-color: rgba(245, 158, 11, 0.18);
+
+}
+
+.report-review-page .review-status.unmatched,
+
+.report-review-page .review-status.failed,
+
+.report-review-page .review-status.rejected {
+
+    background: var(--review-red-soft);
+
+    color: var(--review-red);
+
+    border-color: rgba(239, 68, 68, 0.18);
+
+}
+
+.report-review-page .review-status.sent {
+
+    background: var(--review-blue-soft);
+
+    color: var(--review-blue);
+
+    border-color: rgba(37, 99, 235, 0.18);
+
+}
+
+
+/* =====================================================
+   13. ACADEMIC INFORMATION
+===================================================== */
+
+.report-review-page .review-student-details {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-top: 24px;
+
+    padding-top: 24px;
+
+    border-top: 1px solid var(--review-border);
+
+}
+
+.report-review-page .review-detail-item {
+
+    padding: 18px;
+
+    background: var(--review-bg);
+
+    border: 1px solid var(--review-border);
+
+    border-radius: 10px;
+
+}
+
+.report-review-page .review-detail-item span {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 10px;
+
+    color: var(--review-muted);
+
+    font-size: 12px;
+
+}
+
+.report-review-page .review-detail-item span i {
+
+    color: var(--review-blue);
+
+}
+
+.report-review-page .review-detail-item strong {
+
+    display: block;
+
+    color: var(--review-text);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =====================================================
+   14. UPLOADED PDF DOCUMENT
+===================================================== */
+
+.report-review-page .review-document {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    padding: 18px;
+
+    background: var(--review-bg);
+
+    border: 1px solid var(--review-border);
+
+    border-radius: 10px;
+
+}
+
+.report-review-page .review-pdf-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 52px;
+    height: 60px;
+
+    background: var(--review-red-soft);
+
+    color: var(--review-red);
+
+    border-radius: 10px;
+
+    font-size: 28px;
+
+}
+
+.report-review-page .review-document-details {
+
+    flex: 1;
+
+    min-width: 120px;
+
+}
+
+.report-review-page .review-document-details strong {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--review-text);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+}
+
+.report-review-page .review-document-details span {
+
+    color: var(--review-muted);
+
+    font-size: 11px;
+
+}
+
+.report-review-page .review-document-hint {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    margin-top: 15px;
+
+    color: var(--review-muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+.report-review-page .review-document-hint i {
+
+    margin-top: 3px;
+
+    color: var(--review-blue);
+
+}
+
+
+/* =====================================================
+   15. REPORT REVIEW FORM
+===================================================== */
+
+#appLayout #page-content
+.report-review-page .review-form {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    padding: 24px;
+
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+
+}
+
+.report-review-page .review-form-group {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    min-width: 0;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-form-group label {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    color: var(--review-text);
+
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+.report-review-page .review-form-group label i {
+
+    width: 16px;
+
+    color: var(--review-blue);
+
+    text-align: center;
+
+}
+
+.report-review-page .review-required {
+
+    color: var(--review-red);
+
+}
+
+.report-review-page .review-optional {
+
+    margin-left: auto;
+
+    color: var(--review-muted);
+
+    font-size: 11px;
+    font-weight: 400;
+
+}
+
+
+/* =====================================================
+   16. FORM INPUTS AND DROPDOWNS
+===================================================== */
+
+#appLayout #page-content
+.report-review-page .review-form-group input,
+
+#appLayout #page-content
+.report-review-page .review-form-group select,
+
+#appLayout #page-content
+.report-review-page .review-form-group textarea {
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    margin: 0;
+
+    padding: 13px 15px;
+
+    background: var(--review-bg);
+
+    color: var(--review-text);
+
+    border: 1px solid var(--review-border);
+
+    border-radius: 9px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-form-group input,
+
+#appLayout #page-content
+.report-review-page .review-form-group select {
+
+    min-height: 48px;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-form-group select {
+
+    cursor: pointer;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-form-group select option {
+
+    background: var(--review-panel);
+
+    color: var(--review-text);
+
+}
+
+#appLayout #page-content
+.report-review-page .review-form-group input:focus,
+
+#appLayout #page-content
+.report-review-page .review-form-group select:focus,
+
+#appLayout #page-content
+.report-review-page .review-form-group textarea:focus {
+
+    border-color: var(--review-blue);
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.13);
+
+}
+
+
+/* =====================================================
+   17. REVIEW NOTES TEXTAREA
+===================================================== */
+
+#appLayout #page-content
+.report-review-page .review-form-group textarea {
+
+    height: 150px;
+
+    min-height: 120px;
+
+    resize: vertical;
+
+}
+
+.report-review-page textarea::placeholder {
+
+    color: var(--review-muted);
+
+}
+
+
+/* =====================================================
+   18. FORM HELP TEXT
+===================================================== */
+
+#appLayout #page-content
+.report-review-page .review-field-help {
+
+    color: var(--review-muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =====================================================
+   19. DJANGO FORM VALIDATION ERRORS
+===================================================== */
+
+.report-review-page .review-form-errors,
+
+.report-review-page .review-field-errors {
+
+    padding: 12px 15px;
+
+    background: var(--review-red-soft);
+
+    color: var(--review-red);
+
+    border: 1px solid rgba(239, 68, 68, 0.2);
+
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+.report-review-page .errorlist {
+
+    margin: 0;
+
+    padding-left: 18px;
+
+}
+
+#appLayout #page-content
+.report-review-page [aria-invalid="true"] {
+
+    border-color: var(--review-red);
+
+}
+
+
+/* =====================================================
+   20. FORM ACTION BUTTONS
+===================================================== */
+
+.report-review-page .review-form-actions {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 4px;
+
+    padding-top: 24px;
+
+    border-top: 1px solid var(--review-border);
+
+}
+
+
+/* =====================================================
+   21. VERIFICATION CHECKLIST
+===================================================== */
+
+.report-review-page .review-checklist {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-checklist-item {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid var(--review-border);
+
+    cursor: pointer;
+
+}
+
+.report-review-page .review-checklist-item:last-child {
+
+    padding-bottom: 0;
+
+    border-bottom: none;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-checklist-item input {
+
+    flex-shrink: 0;
+
+    width: 18px;
+    height: 18px;
+
+    margin: 2px 0 0;
+    padding: 0;
+
+    accent-color: #2563eb;
+
+    cursor: pointer;
+
+}
+
+.report-review-page .review-checklist-item span {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.report-review-page .review-checklist-item strong {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: var(--review-text);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+}
+
+.report-review-page .review-checklist-item small {
+
+    display: block;
+
+    color: var(--review-muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+.report-review-page
+.review-checklist-item input:checked + span strong {
+
+    color: var(--review-green);
+
+}
+
+#appLayout #page-content
+.report-review-page .review-checklist-note {
+
+    margin-top: 20px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid var(--review-border);
+
+    color: var(--review-muted);
+
+    font-size: 11px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =====================================================
+   22. IMPORTANT NOTICE
+===================================================== */
+
+.report-review-page .review-notice {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+
+    padding: 20px;
+
+    background: var(--review-amber-soft);
+
+    border: 1px solid rgba(245, 158, 11, 0.22);
+
+    border-radius: var(--review-radius);
+
+}
+
+.report-review-page .review-notice-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    background: rgba(245, 158, 11, 0.12);
+
+    color: var(--review-amber);
+
+    border-radius: 9px;
+
+    font-size: 18px;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-notice h3 {
+
+    margin-bottom: 10px;
+
+    color: var(--review-amber);
+
+    font-size: 14px;
+    font-weight: 700;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-notice p {
+
+    color: var(--review-text);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-notice p + p {
+
+    margin-top: 10px;
+
+}
+
+
+/* =====================================================
+   23. CONFIDENTIALITY NOTICE
+===================================================== */
+
+.report-review-page .review-privacy {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+
+    padding: 20px;
+
+    background: var(--review-green-soft);
+
+    border: 1px solid rgba(16, 185, 129, 0.18);
+
+    border-radius: var(--review-radius);
+
+}
+
+.report-review-page .review-privacy-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    background: rgba(16, 185, 129, 0.12);
+
+    color: var(--review-green);
+
+    border-radius: 9px;
+
+    font-size: 18px;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-privacy h3 {
+
+    margin-bottom: 8px;
+
+    color: var(--review-green);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    line-height: 1.5;
+
+}
+
+#appLayout #page-content
+.report-review-page .review-privacy p {
+
+    color: var(--review-text);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =====================================================
+   24. KEYBOARD ACCESSIBILITY
+===================================================== */
+
+.report-review-page a:focus-visible,
+
+.report-review-page button:focus-visible,
+
+.report-review-page input[type="checkbox"]:focus-visible {
+
+    outline: 2px solid var(--review-blue);
+
+    outline-offset: 4px;
+
+}
+
+
+/* =====================================================
+   25. TABLET RESPONSIVENESS
+===================================================== */
+
+@container report-review (max-width: 950px) {
+
+    .report-review-page .review-main-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .report-review-page .review-side-column {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        align-items: start;
+
+    }
+
+    .report-review-page .review-side-column .review-card {
+
+        grid-column: 1 / -1;
+
+    }
+
+}
+
+
+/* =====================================================
+   26. MOBILE RESPONSIVENESS
+===================================================== */
+
+@container report-review (max-width: 600px) {
+
+    .report-review-page .review-page-heading {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+    #appLayout #page-content
+    .report-review-page .review-page-heading h1 {
+
+        font-size: 24px;
+
+    }
+
+    .report-review-page .review-banner {
+
+        min-height: auto;
+
+        padding: 26px 22px;
+
+    }
+
+    .report-review-page .review-banner-content {
+
+        width: 100%;
+
+    }
+
+    .report-review-page .review-banner-decoration {
+
+        opacity: 0.12;
+
+    }
+
+    .report-review-page .review-side-column {
+
+        display: flex;
+        flex-direction: column;
+
+    }
+
+    .report-review-page .review-card-header,
+
+    .report-review-page .review-card-body {
+
+        padding: 18px;
+
+    }
+
+    #appLayout #page-content
+    .report-review-page .review-form {
+
+        padding: 18px;
+
+    }
+
+    .report-review-page .review-student-avatar {
+
+        width: 48px;
+        height: 48px;
+
+        font-size: 20px;
+
+    }
+
+    .report-review-page .review-student-details {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 12px;
+
+    }
+
+    .report-review-page .review-document .review-btn {
+
+        width: 100%;
+
+    }
+
+    .report-review-page .review-form-actions {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* =====================================================
+   27. SMALL MOBILE DEVICES
+===================================================== */
+
+@container report-review (max-width: 360px) {
+
+    .report-review-page .review-form-actions {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .report-review-page .review-card-icon {
+
+        width: 38px;
+        height: 38px;
+
+        font-size: 16px;
+
+    }
+
+    .report-review-page .review-breadcrumb {
+
+        gap: 8px;
+
+        font-size: 11px;
+
+    }
+
+    .report-review-page .review-notice,
+
+    .report-review-page .review-privacy {
+
+        padding: 16px;
+
+    }
+
+}
+
+
+/* =====================================================
+   28. RESPONSIVE FALLBACK
+===================================================== */
+
+@supports not (container-type: inline-size) {
+
+    @media (max-width: 1100px) {
+
+        .report-review-page .review-main-grid {
+
+            grid-template-columns: minmax(0, 1fr);
+
+        }
+
+    }
+
+    @media (max-width: 600px) {
+
+        .report-review-page .review-page-heading {
+
+            flex-direction: column;
+
+            align-items: stretch;
+
+        }
+
+        .report-review-page .review-banner-content {
+
+            width: 100%;
+
+        }
+
+        .report-review-page .review-banner-decoration {
+
+            opacity: 0.12;
+
+        }
+
+        .report-review-page .review-student-details {
+
+            grid-template-columns: minmax(0, 1fr);
+
+        }
+
+        .report-review-page .review-document .review-btn {
+
+            width: 100%;
+
+        }
+
+    }
+
+}
+
+
+/* =====================================================
+   29. REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .report-review-page *,
+    .report-review-page *::before,
+    .report-review-page *::after {
+
+        transition: none !important;
+
+        animation: none !important;
+
+    }
+
+}
+
+
+/* =====================================================
+   END OF REPORT_REVIEW.CSS
+
+   DATUS INTERNATIONAL SCHOOL
+   IB PYP REPORT DELIVERY SYSTEM
+===================================================== */

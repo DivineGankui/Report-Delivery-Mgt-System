@@ -1,0 +1,1184 @@
+
+/* =========================================================
+   DATUS INTERNATIONAL SCHOOL
+   IB PYP REPORT MANAGEMENT SYSTEM
+
+   FILE: login.css
+   DESCRIPTION: Dedicated staff authentication styling
+========================================================= */
+
+
+/* =========================================================
+   01. LOGIN PAGE VARIABLES
+========================================================= */
+
+.datus-login-page {
+
+    --login-navy: #142943;
+    --login-navy-dark: #101d30;
+
+    --login-blue: #2563eb;
+    --login-green: #059669;
+
+    --login-bg: #f5f7fb;
+    --login-panel: #ffffff;
+
+    --login-text: #172033;
+    --login-muted: #64748b;
+
+    --login-border: #e2e8f0;
+    --login-input: #ffffff;
+
+    --login-shadow:
+        0 15px 45px rgba(15, 23, 42, 0.08);
+
+}
+
+
+/* =========================================================
+   02. DARK MODE VARIABLES
+========================================================= */
+
+html[data-theme="dark"] .datus-login-page {
+
+    --login-bg: #111827;
+    --login-panel: #1f2937;
+
+    --login-text: #f8fafc;
+    --login-muted: #9ca3af;
+
+    --login-border: rgba(148, 163, 184, 0.20);
+    --login-input: #182231;
+
+    --login-green: #34d399;
+
+    --login-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.25);
+
+}
+
+
+/* =========================================================
+   03. LOGIN PAGE RESET
+========================================================= */
+
+.datus-login-page,
+.datus-login-page * {
+
+    box-sizing: border-box;
+
+}
+
+.datus-login-page {
+
+    width: 100%;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    margin: 0;
+    padding: 0;
+
+    background: var(--login-bg);
+
+    color: var(--login-text);
+
+    font-family: "Roboto", Arial, sans-serif;
+
+}
+
+
+/* =========================================================
+   04. MAIN LOGIN LAYOUT
+========================================================= */
+
+.datus-login-page .auth-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    flex: 1;
+
+    width: 100%;
+
+    max-width: none;
+
+    margin: 0;
+    padding: 0;
+
+}
+
+
+/* =========================================================
+   05. LEFT BRANDING PANEL
+========================================================= */
+
+.datus-login-page .auth-brand {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 35px;
+
+    padding: 70px clamp(30px, 6vw, 100px);
+
+    background: linear-gradient(
+        145deg,
+        #142943 0%,
+        #193c61 55%,
+        #101d30 100%
+    );
+
+    color: #ffffff;
+
+}
+
+
+/* =========================================================
+   06. SCHOOL AND IB LOGOS
+========================================================= */
+
+.datus-login-page .auth-logos {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 18px;
+
+}
+
+.datus-login-page .auth-school-logo,
+.datus-login-page .auth-ib-logo {
+
+    display: block;
+
+    width: 92px;
+    height: 92px;
+
+    padding: 10px;
+
+    object-fit: contain;
+
+    background: #ffffff;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.12);
+
+}
+
+
+/* =========================================================
+   07. BRANDING TYPOGRAPHY
+========================================================= */
+
+.datus-login-page .auth-brand-copy {
+
+    max-width: 540px;
+
+}
+
+.datus-login-page .auth-eyebrow {
+
+    display: inline-block;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+
+    line-height: 1.6;
+
+}
+
+.datus-login-page .auth-brand .auth-eyebrow {
+
+    color: #93c5fd;
+
+}
+
+.datus-login-page .auth-brand-copy h1 {
+
+    margin: 16px 0 22px;
+
+    font-size: clamp(32px, 3.7vw, 56px);
+
+    font-weight: 800;
+
+    line-height: 1.15;
+
+    letter-spacing: -1.5px;
+
+    color: #ffffff;
+
+}
+
+.datus-login-page .auth-brand-copy p {
+
+    margin: 0;
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+    color: #cbd5e1;
+
+}
+
+
+/* =========================================================
+   08. SYSTEM FEATURE LIST
+========================================================= */
+
+.datus-login-page .auth-feature-list {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+
+    list-style: none;
+
+    padding: 0;
+    margin: 0;
+
+}
+
+.datus-login-page .auth-feature-list li {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    color: #e2e8f0;
+
+}
+
+.datus-login-page .auth-feature-list i {
+
+    flex-shrink: 0;
+
+    font-size: 17px;
+
+    color: #6ee7b7;
+
+}
+
+
+/* =========================================================
+   09. IB PROGRAMME INFORMATION
+========================================================= */
+
+.datus-login-page .auth-programme {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding-top: 25px;
+
+    margin-top: 12px;
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.15);
+
+    color: #e2e8f0;
+
+    font-size: 13px;
+
+}
+
+.datus-login-page .auth-programme i {
+
+    font-size: 28px;
+
+    color: #93c5fd;
+
+}
+
+.datus-login-page .auth-programme small {
+
+    display: block;
+
+    margin-top: 5px;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+
+}
+
+
+/* =========================================================
+   10. BRANDING DECORATIONS
+========================================================= */
+
+.datus-login-page .auth-decoration-one,
+.datus-login-page .auth-decoration-two,
+.datus-login-page .auth-decoration-three {
+
+    position: absolute;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    border-radius: 50%;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.08);
+
+}
+
+.datus-login-page .auth-decoration-one {
+
+    width: 450px;
+    height: 450px;
+
+    top: -230px;
+    right: -180px;
+
+}
+
+.datus-login-page .auth-decoration-two {
+
+    width: 600px;
+    height: 600px;
+
+    bottom: -400px;
+    left: -200px;
+
+}
+
+.datus-login-page .auth-decoration-three {
+
+    width: 300px;
+    height: 300px;
+
+    bottom: -130px;
+    right: -140px;
+
+    background: rgba(96, 165, 250, 0.04);
+
+}
+
+
+/* =========================================================
+   11. RIGHT LOGIN PANEL
+========================================================= */
+
+.datus-login-page .auth-panel {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding: 45px clamp(24px, 4vw, 70px);
+
+    background: var(--login-bg);
+
+}
+
+
+/* =========================================================
+   12. LOGIN CARD
+========================================================= */
+
+.datus-login-page .auth-card {
+
+    width: 100%;
+
+    max-width: 470px;
+
+    margin: 0;
+
+    padding: 38px;
+
+    background: var(--login-panel);
+
+    border: 1px solid var(--login-border);
+
+    border-radius: 20px;
+
+    box-shadow: var(--login-shadow);
+
+}
+
+
+/* =========================================================
+   13. LOGIN ICON
+========================================================= */
+
+.datus-login-page .auth-login-icon {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+
+    margin-bottom: 25px;
+
+    border-radius: 15px;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    font-size: 24px;
+
+}
+
+html[data-theme="dark"]
+.datus-login-page .auth-login-icon {
+
+    background: rgba(59, 130, 246, 0.15);
+
+    color: #60a5fa;
+
+}
+
+
+/* =========================================================
+   14. LOGIN CARD HEADING
+========================================================= */
+
+.datus-login-page .auth-card-heading {
+
+    margin-bottom: 30px;
+
+}
+
+.datus-login-page .auth-card-heading .auth-eyebrow {
+
+    color: var(--login-blue);
+
+}
+
+html[data-theme="dark"]
+.datus-login-page .auth-card-heading .auth-eyebrow {
+
+    color: #60a5fa;
+
+}
+
+.datus-login-page .auth-card-heading h2 {
+
+    margin: 10px 0;
+
+    color: var(--login-text);
+
+    font-size: clamp(24px, 2vw, 29px);
+
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    letter-spacing: -0.6px;
+
+}
+
+.datus-login-page .auth-card-heading p {
+
+    margin: 0;
+
+    color: var(--login-muted);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =========================================================
+   15. AUTHENTICATION ERRORS
+========================================================= */
+
+.datus-login-page .auth-error {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 14px;
+
+    margin-bottom: 22px;
+
+    background: rgba(239, 68, 68, 0.08);
+
+    border:
+        1px solid rgba(239, 68, 68, 0.20);
+
+    border-radius: 10px;
+
+    color: #dc2626;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+}
+
+.datus-login-page .auth-error i {
+
+    flex-shrink: 0;
+
+    margin-top: 3px;
+
+}
+
+html[data-theme="dark"]
+.datus-login-page .auth-error {
+
+    color: #fca5a5;
+
+}
+
+
+/* =========================================================
+   16. LOGIN FORM
+========================================================= */
+
+.datus-login-page .auth-form {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+
+    width: 100%;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+
+}
+
+
+/* =========================================================
+   17. FORM LABELS
+========================================================= */
+
+.datus-login-page .auth-field {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+    width: 100%;
+
+}
+
+.datus-login-page .auth-field label {
+
+    display: block;
+
+    margin: 0;
+
+    color: var(--login-text);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================================
+   18. INPUT FIELD CONTAINERS
+========================================================= */
+
+.datus-login-page .auth-input-wrap {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    min-height: 52px;
+
+    padding: 0 14px;
+
+    background: var(--login-input);
+
+    border: 1px solid var(--login-border);
+
+    border-radius: 10px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+.datus-login-page .auth-input-wrap > i {
+
+    flex-shrink: 0;
+
+    font-size: 15px;
+
+    color: var(--login-muted);
+
+}
+
+.datus-login-page .auth-input-wrap:focus-within {
+
+    border-color: #3b82f6;
+
+    box-shadow:
+        0 0 0 3px rgba(59, 130, 246, 0.12);
+
+}
+
+
+/* =========================================================
+   19. USERNAME AND PASSWORD INPUTS
+========================================================= */
+
+.datus-login-page .auth-input-wrap input {
+
+    display: block;
+
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 50px;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+
+    outline: none;
+
+    box-shadow: none;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    color: var(--login-text);
+
+}
+
+.datus-login-page .auth-input-wrap input::placeholder {
+
+    color: var(--login-muted);
+
+    opacity: 0.8;
+
+}
+
+.datus-login-page .auth-input-wrap input:focus {
+
+    outline: none;
+
+    border: none;
+
+    box-shadow: none;
+
+}
+
+
+/* =========================================================
+   20. PASSWORD VISIBILITY BUTTON
+========================================================= */
+
+.datus-login-page .password-toggle {
+
+    position: static;
+
+    appearance: none;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+
+    border: none;
+
+    border-radius: 6px;
+
+    box-shadow: none;
+
+    color: var(--login-muted);
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+}
+
+.datus-login-page .password-toggle:hover {
+
+    background: rgba(59, 130, 246, 0.08);
+
+    color: #3b82f6;
+
+}
+
+
+/* =========================================================
+   21. SIGN IN BUTTON
+========================================================= */
+
+.datus-login-page .auth-submit {
+
+    appearance: none;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    min-height: 52px;
+
+    padding: 14px 20px;
+
+    margin: 4px 0 0;
+
+    background: #142943;
+
+    color: #ffffff;
+
+    border: none;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+.datus-login-page .auth-submit:hover {
+
+    background: #203e60;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 8px 20px rgba(20, 41, 67, 0.18);
+
+}
+
+.datus-login-page .auth-submit:active {
+
+    transform: translateY(0);
+
+}
+
+html[data-theme="dark"]
+.datus-login-page .auth-submit {
+
+    background: #2563eb;
+
+}
+
+html[data-theme="dark"]
+.datus-login-page .auth-submit:hover {
+
+    background: #1d4ed8;
+
+}
+
+
+/* =========================================================
+   22. ACCOUNT SUPPORT
+========================================================= */
+
+.datus-login-page .auth-links {
+
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-top: 25px;
+
+    color: var(--login-muted);
+
+    text-align: center;
+
+}
+
+.datus-login-page .auth-links i {
+
+    margin-top: 3px;
+
+    font-size: 14px;
+
+}
+
+.datus-login-page .auth-links p {
+
+    margin: 0;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================================
+   23. SECURITY INFORMATION
+========================================================= */
+
+.datus-login-page .auth-security-note {
+
+    margin-top: 25px;
+
+    padding-top: 22px;
+
+    border-top: 1px solid var(--login-border);
+
+    text-align: center;
+
+}
+
+.datus-login-page .auth-security-note span {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--login-green);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+.datus-login-page .auth-security-note p {
+
+    margin: 10px 0 0;
+
+    color: var(--login-muted);
+
+    font-size: 11px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================================
+   24. LOGIN PAGE FOOTER
+========================================================= */
+
+.datus-login-page .auth-footer {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    width: 100%;
+
+    padding: 18px 35px;
+
+    background: var(--login-panel);
+
+    border-top: 1px solid var(--login-border);
+
+    color: var(--login-muted);
+
+    font-size: 12px;
+
+}
+
+.datus-login-page .auth-footer p {
+
+    margin: 0;
+
+}
+
+.datus-login-page .auth-footer span {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+.datus-login-page .auth-footer i {
+
+    color: var(--login-green);
+
+}
+
+
+/* =========================================================
+   25. KEYBOARD ACCESSIBILITY
+========================================================= */
+
+.datus-login-page button:focus-visible {
+
+    outline: 3px solid #60a5fa;
+
+    outline-offset: 3px;
+
+}
+
+
+/* =========================================================
+   26. TABLET RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .datus-login-page .auth-brand {
+
+        padding: 45px 30px;
+
+        gap: 28px;
+
+    }
+
+    .datus-login-page .auth-panel {
+
+        padding: 35px 24px;
+
+    }
+
+    .datus-login-page .auth-card {
+
+        padding: 28px;
+
+    }
+
+    .datus-login-page .auth-school-logo,
+    .datus-login-page .auth-ib-logo {
+
+        width: 75px;
+        height: 75px;
+
+    }
+
+}
+
+
+/* =========================================================
+   27. MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .datus-login-page .auth-layout {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .datus-login-page .auth-brand {
+
+        align-items: center;
+
+        padding: 35px 24px;
+
+        gap: 20px;
+
+        text-align: center;
+
+    }
+
+    .datus-login-page .auth-logos {
+
+        justify-content: center;
+
+    }
+
+    .datus-login-page .auth-brand-copy h1 {
+
+        margin: 12px 0;
+
+        font-size: 30px;
+
+        letter-spacing: -0.5px;
+
+    }
+
+    .datus-login-page .auth-brand-copy p {
+
+        font-size: 13px;
+
+    }
+
+    .datus-login-page .auth-feature-list,
+    .datus-login-page .auth-programme {
+
+        display: none;
+
+    }
+
+    .datus-login-page .auth-panel {
+
+        padding: 30px 20px;
+
+    }
+
+    .datus-login-page .auth-card {
+
+        max-width: 480px;
+
+    }
+
+    .datus-login-page .auth-footer {
+
+        justify-content: center;
+
+        padding: 20px;
+
+        text-align: center;
+
+    }
+
+}
+
+
+/* =========================================================
+   28. SMALL MOBILE DEVICES
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .datus-login-page .auth-panel {
+
+        padding: 20px 12px;
+
+    }
+
+    .datus-login-page .auth-card {
+
+        padding: 24px 20px;
+
+        border-radius: 15px;
+
+    }
+
+    .datus-login-page .auth-brand-copy h1 {
+
+        font-size: 26px;
+
+    }
+
+    .datus-login-page .auth-card-heading h2 {
+
+        font-size: 23px;
+
+    }
+
+    .datus-login-page .auth-input-wrap input {
+
+        font-size: 16px;
+
+    }
+
+}
+
+
+/* =========================================================
+   29. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .datus-login-page *,
+    .datus-login-page *::before,
+    .datus-login-page *::after {
+
+        transition: none !important;
+
+        animation: none !important;
+
+    }
+
+}
+
+
+/* =========================================================
+   END OF LOGIN.CSS
+========================================================= */
