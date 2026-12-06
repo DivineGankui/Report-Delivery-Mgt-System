@@ -4,11 +4,12 @@
 <html lang="en">
 
 <!-- =====================================================
+     DATUS REPORTCONNECT
      DATUS INTERNATIONAL SCHOOL
-     IB PYP REPORT DELIVERY SYSTEM
+     IB PYP REPORT DELIVERY MANAGEMENT SYSTEM
 
      FILE: base.html
-     DESCRIPTION: Main application layout
+     DESCRIPTION: Main application layout with PWA support
 ====================================================== -->
 
 <head>
@@ -22,6 +23,9 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
+    <meta name="description"
+          content="Datus ReportConnect. Connecting Schools, Reports and Parents.">
+
 
     <!-- =================================================
          02. PAGE TITLE
@@ -29,7 +33,7 @@
 
     <title>
         {% block title %}
-            Datus IB PYP Report Management System
+            Datus ReportConnect
         {% endblock %}
     </title>
 
@@ -93,18 +97,68 @@
 
     <!-- =================================================
          06. GLOBAL APPLICATION STYLESHEET
-
-         Global variables
-         Typography
-         Shared components
-         Forms and buttons
-         Light and dark themes
     ================================================== -->
 
     <link rel="stylesheet"
           href="{% static 'css/app.css' %}?v=3">
 
 
+    <!-- =================================================
+         07. PROGRESSIVE WEB APPLICATION CONFIGURATION
+    ================================================== -->
+
+
+    <!-- 07.1 APPLICATION MANIFEST -->
+
+    <link rel="manifest"
+          href="{% static 'pwa/manifest.json' %}">
+
+
+    <!-- 07.2 APPLICATION THEME COLOUR -->
+
+    <meta name="theme-color"
+          content="#142943">
+
+
+    <!-- 07.3 APPLICATION NAME -->
+
+    <meta name="application-name"
+          content="Datus ReportConnect">
+
+
+    <!-- 07.4 APPLICATION FAVICON -->
+
+    <link rel="icon"
+          type="image/png"
+          sizes="192x192"
+          href="{% static 'pwa/icons/icon-192.png' %}">
+
+
+    <!-- 07.5 APPLE TOUCH ICON -->
+
+    <link rel="apple-touch-icon"
+          href="{% static 'pwa/icons/icon-192.png' %}">
+
+
+    <!-- 07.6 MOBILE WEB APPLICATION SUPPORT -->
+
+    <meta name="mobile-web-app-capable"
+          content="yes">
+
+    <meta name="apple-mobile-web-app-capable"
+          content="yes">
+
+    <meta name="apple-mobile-web-app-title"
+          content="ReportConnect">
+
+    <meta name="apple-mobile-web-app-status-bar-style"
+          content="default">
+
+
+    <!-- 07.7 PWA STYLESHEET -->
+
+    <link rel="stylesheet"
+          href="{% static 'css/pwa.css' %}?v=1">
 
 
     <!-- =================================================
@@ -112,18 +166,6 @@
 
          Page-specific stylesheets must load after
          the global application stylesheets.
-
-         Dashboard
-         Add Student
-         Student Enrolment
-         Import Students
-         Upload Reports
-         Reports
-         Email History
-         Academic Years
-         Classes
-         Class Details
-         User Management
     ================================================== -->
 
     {% block extra_css %}
@@ -340,6 +382,7 @@
                 <span>Academic Years</span>
 
             </a>
+
         </nav>
 
 
@@ -376,27 +419,26 @@
             </div>
 
 
-<!-- 13.2 LOGOUT -->
+            <!-- 13.2 LOGOUT -->
 
-<form method="post"
-      action="{% url 'logout' %}"
-      class="logout-form">
+            <form method="post"
+                  action="{% url 'logout' %}"
+                  class="logout-form">
 
-    {% csrf_token %}
+                {% csrf_token %}
 
-    <button type="submit"
-            class="nav-link logout-link"
-            title="Logout">
+                <button type="submit"
+                        class="nav-link logout-link"
+                        title="Logout">
 
-        <i class="fa-solid fa-right-from-bracket"
-           aria-hidden="true"></i>
+                    <i class="fa-solid fa-right-from-bracket"
+                       aria-hidden="true"></i>
 
-        <span>Logout</span>
+                    <span>Logout</span>
 
-    </button>
+                </button>
 
-</form>
-
+            </form>
 
         </div>
 
@@ -669,10 +711,6 @@
 <!-- =====================================================
      19. MAIN DJANGO CONTENT BLOCK
 
-     Dashboard and all other application pages
-     are rendered inside this block.
-
-     IMPORTANT:
      Maintain only one content block in base.html.
 ====================================================== -->
 
@@ -726,7 +764,26 @@
                     <a href="#">Help</a>
 
 
-                    <!-- SECURE PORTAL INDICATOR -->
+                    <!-- 21.3 PWA INSTALL APPLICATION BUTTON -->
+
+                    <button
+                        type="button"
+                        class="pwa-install-btn"
+                        id="pwaInstallButton"
+                        title="Install Datus ReportConnect"
+                        aria-label="Install Datus ReportConnect"
+                        hidden
+                    >
+
+                        <i class="fa-solid fa-download"
+                           aria-hidden="true"></i>
+
+                        <span>Install App</span>
+
+                    </button>
+
+
+                    <!-- 21.4 SECURE PORTAL INDICATOR -->
 
                     <span class="footer-secure">
 
@@ -790,9 +847,24 @@
 
 
 <!-- =====================================================
+     25. PROGRESSIVE WEB APPLICATION JAVASCRIPT
+
+     Service worker registration
+     Application installation
+     Installation status detection
+====================================================== -->
+
+<script
+    src="{% static 'js/pwa.js' %}?v=1"
+    defer>
+</script>
+
+
+<!-- =====================================================
      END OF BASE.HTML
-     DATUS INTERNATIONAL SCHOOL
-     IB PYP REPORT DELIVERY SYSTEM
+
+     DATUS REPORTCONNECT
+     Connecting Schools, Reports and Parents.
 ====================================================== -->
 
 </body>

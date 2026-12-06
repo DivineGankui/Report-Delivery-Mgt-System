@@ -1,0 +1,154 @@
+
+/* =========================================================
+   DATUS REPORTCONNECT
+   IB PYP REPORT DELIVERY MANAGEMENT SYSTEM
+
+   FILE: pwa.css
+   DESCRIPTION: Progressive Web Application styles
+========================================================= */
+
+
+/* =========================================================
+   01. INSTALL APPLICATION BUTTON
+========================================================= */
+
+#appLayout .pwa-install-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 7px 12px;
+
+    border: 1px solid rgba(37, 99, 235, 0.18);
+    border-radius: 7px;
+
+    background: rgba(37, 99, 235, 0.08);
+    color: var(--blue, #2563eb);
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+
+}
+
+
+/* =========================================================
+   02. INSTALL BUTTON ICON
+========================================================= */
+
+#appLayout .pwa-install-btn i {
+
+    font-size: 12px;
+
+}
+
+
+/* =========================================================
+   03. INSTALL BUTTON HOVER
+========================================================= */
+
+#appLayout .pwa-install-btn:hover {
+
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+
+}
+
+
+/* =========================================================
+   04. KEYBOARD ACCESSIBILITY
+========================================================= */
+
+#appLayout .pwa-install-btn:focus-visible {
+
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 3px;
+
+}
+
+
+/* =========================================================
+   05. HIDDEN INSTALLATION STATE
+========================================================= */
+
+#appLayout .pwa-install-btn[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* =========================================================
+   06. DARK MODE SUPPORT
+========================================================= */
+
+html[data-theme="dark"]
+#appLayout .pwa-install-btn {
+
+    background: rgba(96, 165, 250, 0.12);
+    border-color: rgba(96, 165, 250, 0.25);
+    color: #93c5fd;
+
+}
+
+
+html[data-theme="dark"]
+#appLayout .pwa-install-btn:hover {
+
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+
+}
+
+
+/* =========================================================
+   07. MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 768px) {
+
+    #appLayout .pwa-install-btn {
+
+        min-height: 36px;
+
+        padding: 8px 12px;
+
+        font-size: 12px;
+
+    }
+
+}
+
+
+/* =========================================================
+   08. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #appLayout .pwa-install-btn {
+
+        transition: none;
+
+    }
+
+}
+
+
+/* =========================================================
+   END OF PWA STYLESHEET
+========================================================= */
