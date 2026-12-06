@@ -1,5 +1,6 @@
 
 from django import forms
+from .models import AcademicYear, SchoolClass
 from django.contrib.auth.forms import UserCreationForm
 
 from .models import (
@@ -194,7 +195,6 @@ class EnrollmentForm(forms.ModelForm):
 
         }
 
-
 # =========================================================
 # ACADEMIC REPORT UPLOAD FORM
 # =========================================================
@@ -222,6 +222,59 @@ class ReportUploadForm(forms.Form):
         ),
 
     )
+
+
+    # -----------------------------------------------------
+    # 02. SCHOOL CLASS SELECTION
+    # -----------------------------------------------------
+
+    school_class = forms.ModelChoiceField(
+
+        queryset=SchoolClass.objects.filter(
+            active=True
+        ).order_by("sort_order", "name"),
+
+        label="School Class",
+
+        empty_label="Select school class",
+
+        required=True,
+
+        widget=forms.Select(
+            attrs={
+                "class": "upload-select",
+            }
+        ),
+
+    )
+
+
+    # -----------------------------------------------------
+    # 03. MULTIPLE PDF REPORT UPLOAD
+    # -----------------------------------------------------
+
+    pdfs = MultipleFileField(
+
+        label="PDF Reports",
+
+        required=True,
+
+        help_text=(
+            "Select one or more PDF files. "
+            "Files are matched using student names "
+            "in filenames and PDF text."
+        ),
+
+        widget=MultipleFileInput(
+            attrs={
+                "class": "upload-file-input",
+                "accept": ".pdf,application/pdf",
+                "multiple": True,
+            }
+        ),
+
+    )
+
 
     # =========================================================
 # ACADEMIC YEAR REGISTRATION FORM

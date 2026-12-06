@@ -1,4 +1,3 @@
-
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -163,11 +162,8 @@ AUTH_PASSWORD_VALIDATORS = [
 # =========================================================
 
 LANGUAGE_CODE = "en-us"
-
 TIME_ZONE = os.getenv("TIME_ZONE", "Africa/Accra")
-
 USE_I18N = True
-
 USE_TZ = True
 
 
@@ -176,7 +172,6 @@ USE_TZ = True
 # =========================================================
 
 STATIC_URL = "static/"
-
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
@@ -189,7 +184,6 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # =========================================================
 
 MEDIA_URL = "media/"
-
 MEDIA_ROOT = BASE_DIR / "media"
 
 
@@ -203,41 +197,85 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # =========================================================
 # 15. AUTHENTICATION AND REDIRECTION
 # =========================================================
-
 LOGIN_URL = "/accounts/login/"
-
 LOGIN_REDIRECT_URL = "/"
-
 LOGOUT_REDIRECT_URL = "/accounts/login/"
 
 
 # =========================================================
 # 16. EMAIL CONFIGURATION
+# GMAIL SMTP - DEVELOPMENT AND TESTING
 # =========================================================
+
+
+# ---------------------------------------------------------
+# 16.1 EMAIL BACKEND
+# ---------------------------------------------------------
 
 EMAIL_BACKEND = os.getenv(
     "EMAIL_BACKEND",
     "django.core.mail.backends.smtp.EmailBackend"
 )
 
-EMAIL_HOST = os.getenv("EMAIL_HOST", "localhost")
 
-EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
+# ---------------------------------------------------------
+# 16.2 GMAIL SMTP SERVER
+# ---------------------------------------------------------
+
+EMAIL_HOST = os.getenv(
+    "EMAIL_HOST",
+    "smtp.gmail.com"
+)
+
+EMAIL_PORT = int(
+    os.getenv("EMAIL_PORT", "587")
+)
+
+
+# ---------------------------------------------------------
+# 16.3 EMAIL CONNECTION SECURITY
+# ---------------------------------------------------------
 
 EMAIL_USE_TLS = (
     os.getenv("EMAIL_USE_TLS", "True").lower() == "true"
 )
 
-EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
+EMAIL_USE_SSL = False
 
-EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
+
+# ---------------------------------------------------------
+# 16.4 EMAIL AUTHENTICATION
+# ---------------------------------------------------------
+
+EMAIL_HOST_USER = os.getenv(
+    "EMAIL_HOST_USER",
+    ""
+)
+
+EMAIL_HOST_PASSWORD = os.getenv(
+    "EMAIL_HOST_PASSWORD",
+    ""
+)
+
+
+# ---------------------------------------------------------
+# 16.5 DEFAULT SENDER INFORMATION
+# ---------------------------------------------------------
 
 DEFAULT_FROM_EMAIL = os.getenv(
     "DEFAULT_FROM_EMAIL",
-    "Datus International School <reports@example.com>"
+    f"Datus International School <{EMAIL_HOST_USER}>"
 )
 
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+
+
+# ---------------------------------------------------------
+# 16.6 EMAIL CONNECTION TIMEOUT
+# ---------------------------------------------------------
+
 EMAIL_TIMEOUT = 30
+
 
 
 # =========================================================
