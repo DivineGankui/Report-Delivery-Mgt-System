@@ -18,7 +18,7 @@ from django.contrib.auth import views as auth_views
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib.staticfiles import finders
-from django.http import FileResponse, Http404
+from django.http import FileResponse, Http404, JsonResponse
 from django.views.decorators.http import require_safe
 
 
@@ -29,21 +29,15 @@ from django.views.decorators.http import require_safe
 @require_safe
 def service_worker(request):
 
-    # Locate the service worker in the static directory.
-
     file_path = finders.find(
         "pwa/service-worker.js"
     )
-
-    # Return a 404 response if the file does not exist.
 
     if not file_path:
 
         raise Http404(
             "Datus ReportConnect service worker not found."
         )
-
-    # Serve the JavaScript file from the root URL.
 
     response = FileResponse(
 
@@ -53,11 +47,7 @@ def service_worker(request):
 
     )
 
-    # Allow the service worker to control the entire app.
-
     response["Service-Worker-Allowed"] = "/"
-
-    # Prevent outdated service worker versions being cached.
 
     response["Cache-Control"] = "no-cache"
 
@@ -65,14 +55,34 @@ def service_worker(request):
 
 
 # =========================================================
-# 03. MAIN URL CONFIGURATION
+# 03. PWA APPLICATION HEALTH CHECK
+# =========================================================
+
+@require_safe
+def pwa_health_check(request):
+
+    response = JsonResponse({
+
+        "status": "online",
+        "application": "Datus ReportConnect"
+
+    })
+
+    response["Cache-Control"] = (
+        "no-store, no-cache, must-revalidate, max-age=0"
+    )
+
+    return response
+
+
+# =========================================================
+# 04. MAIN URL CONFIGURATION
 # =========================================================
 
 urlpatterns = [
 
-
     # -----------------------------------------------------
-    # 03.1 DJANGO ADMINISTRATION
+    # 04.1 DJANGO ADMINISTRATION
     # -----------------------------------------------------
 
     path(
@@ -82,7 +92,7 @@ urlpatterns = [
 
 
     # -----------------------------------------------------
-    # 03.2 PWA SERVICE WORKER
+    # 04.2 PWA SERVICE WORKER
     # -----------------------------------------------------
 
     path(
@@ -93,7 +103,18 @@ urlpatterns = [
 
 
     # -----------------------------------------------------
-    # 03.3 USER LOGIN
+    # 04.3 PWA APPLICATION HEALTH CHECK
+    # -----------------------------------------------------
+
+    path(
+        "pwa/health/",
+        pwa_health_check,
+        name="pwa_health_check"
+    ),
+
+
+    # -----------------------------------------------------
+    # 04.4 USER LOGIN
     # -----------------------------------------------------
 
     path(
@@ -107,7 +128,7 @@ urlpatterns = [
 
 
     # -----------------------------------------------------
-    # 03.4 USER LOGOUT
+    # 04.5 USER LOGOUT
     # -----------------------------------------------------
 
     path(
@@ -118,7 +139,7 @@ urlpatterns = [
 
 
     # -----------------------------------------------------
-    # 03.5 PASSWORD CHANGE
+    # 04.6 PASSWORD CHANGE
     # -----------------------------------------------------
 
     path(
@@ -134,7 +155,7 @@ urlpatterns = [
 
 
     # -----------------------------------------------------
-    # 03.6 MAIN APPLICATION ROUTES
+    # 04.7 MAIN APPLICATION ROUTES
     # -----------------------------------------------------
 
     path(
@@ -146,7 +167,7 @@ urlpatterns = [
 
 
 # =========================================================
-# 04. DEVELOPMENT MEDIA FILE CONFIGURATION
+# 05. DEVELOPMENT MEDIA FILE CONFIGURATION
 # =========================================================
 
 if settings.DEBUG:

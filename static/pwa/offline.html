@@ -1,0 +1,815 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- =====================================================
+     DATUS REPORTCONNECT
+     IB PYP REPORT DELIVERY MANAGEMENT SYSTEM
+
+     FILE: offline.html
+     DESCRIPTION: Branded offline application page
+====================================================== -->
+
+<head>
+
+    <!-- =================================================
+         01. PAGE METADATA
+    ================================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color"
+          content="#142943">
+
+    <title>Connection Unavailable | Datus ReportConnect</title>
+
+    <link rel="icon"
+          href="/static/pwa/icons/icon-192.png">
+
+
+    <!-- =================================================
+         02. THEME INITIALIZATION
+    ================================================== -->
+
+    <script>
+
+        (function () {
+
+            let theme = window.matchMedia(
+                "(prefers-color-scheme: dark)"
+            ).matches ? "dark" : "light";
+
+            try {
+
+                const savedTheme =
+                    localStorage.getItem("datus-theme");
+
+                if (
+                    savedTheme === "light" ||
+                    savedTheme === "dark"
+                ) {
+
+                    theme = savedTheme;
+
+                }
+
+            } catch (error) {
+
+                // Use system theme if storage is unavailable.
+
+            }
+
+            document.documentElement.setAttribute(
+                "data-theme",
+                theme
+            );
+
+        })();
+
+    </script>
+
+
+    <style>
+
+        /* =============================================
+           03. LIGHT THEME VARIABLES
+        ============================================== */
+
+        :root {
+
+            --navy: #142943;
+            --blue: #2563eb;
+            --background: #f5f7fb;
+            --panel: #ffffff;
+            --panel-soft: #f8fafc;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --icon-bg: #eff6ff;
+            --icon-color: #2563eb;
+            --warning-bg: #fff7ed;
+            --warning-text: #9a3412;
+            --success: #059669;
+
+            --shadow:
+                0 20px 60px rgba(20, 41, 67, 0.08);
+
+        }
+
+
+        /* =============================================
+           04. DARK THEME VARIABLES
+        ============================================== */
+
+        html[data-theme="dark"] {
+
+            color-scheme: dark;
+
+            --background: #111827;
+            --panel: #1f2937;
+            --panel-soft: #253449;
+            --text: #f8fafc;
+            --muted: #9ca3af;
+            --border: #374151;
+            --icon-bg: #243b60;
+            --icon-color: #93c5fd;
+            --warning-bg: #422b18;
+            --warning-text: #fdba74;
+            --success: #34d399;
+
+            --shadow:
+                0 20px 60px rgba(0, 0, 0, 0.2);
+
+        }
+
+
+        /* =============================================
+           05. GLOBAL RESET
+        ============================================== */
+
+        * {
+
+            box-sizing: border-box;
+
+        }
+
+        body {
+
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+
+            background: var(--background);
+            color: var(--text);
+
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 30px 20px;
+
+        }
+
+
+        /* =============================================
+           06. MAIN OFFLINE CONTAINER
+        ============================================== */
+
+        .offline-container {
+
+            width: 100%;
+            max-width: 480px;
+
+        }
+
+
+        /* =============================================
+           07. APPLICATION BRANDING
+        ============================================== */
+
+        .offline-brand {
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+
+            margin-bottom: 28px;
+
+        }
+
+        .brand-logo {
+
+            width: 60px;
+            height: 60px;
+
+            border-radius: 14px;
+
+            object-fit: contain;
+
+        }
+
+        .brand-text h1 {
+
+            margin: 0 0 5px;
+
+            font-size: 21px;
+            font-weight: 750;
+
+        }
+
+        .brand-text p {
+
+            margin: 0;
+
+            color: var(--muted);
+
+            font-size: 10px;
+            font-weight: 600;
+
+            letter-spacing: 1.2px;
+
+        }
+
+
+        /* =============================================
+           08. OFFLINE CONTENT CARD
+        ============================================== */
+
+        .offline-card {
+
+            padding: 36px;
+
+            background: var(--panel);
+
+            border: 1px solid var(--border);
+            border-radius: 22px;
+
+            box-shadow: var(--shadow);
+
+            text-align: center;
+
+        }
+
+
+        /* =============================================
+           09. OFFLINE CONNECTION ICON
+        ============================================== */
+
+        .offline-icon {
+
+            width: 94px;
+            height: 94px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 22px;
+
+            background: var(--icon-bg);
+            color: var(--icon-color);
+
+            border-radius: 50%;
+
+        }
+
+        .offline-icon svg {
+
+            width: 44px;
+            height: 44px;
+
+        }
+
+
+        /* =============================================
+           10. CONNECTION STATUS
+        ============================================== */
+
+        .connection-status {
+
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 12px;
+
+            border-radius: 30px;
+
+            background: var(--warning-bg);
+            color: var(--warning-text);
+
+            font-size: 11px;
+            font-weight: 700;
+
+        }
+
+        .status-dot {
+
+            width: 7px;
+            height: 7px;
+
+            background: #f59e0b;
+
+            border-radius: 50%;
+
+        }
+
+
+        /* =============================================
+           11. OFFLINE PAGE TYPOGRAPHY
+        ============================================== */
+
+        .offline-card h2 {
+
+            margin: 20px 0 12px;
+
+            font-size: 27px;
+            font-weight: 750;
+
+            letter-spacing: -0.8px;
+
+        }
+
+        .offline-description {
+
+            margin: 0 0 26px;
+
+            color: var(--muted);
+
+            font-size: 14px;
+            line-height: 1.8;
+
+        }
+
+
+        /* =============================================
+           12. RETRY BUTTON
+        ============================================== */
+
+        .retry-button {
+
+            width: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            padding: 14px 20px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: var(--blue);
+            color: #ffffff;
+
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 650;
+
+            cursor: pointer;
+
+            transition: background 0.2s ease;
+
+        }
+
+        .retry-button:hover {
+
+            background: #1d4ed8;
+
+        }
+
+        .retry-button:focus-visible {
+
+            outline: 3px solid #60a5fa;
+            outline-offset: 4px;
+
+        }
+
+        .retry-button svg {
+
+            width: 18px;
+            height: 18px;
+
+        }
+
+
+        /* =============================================
+           13. SECURITY INFORMATION PANEL
+        ============================================== */
+
+        .security-panel {
+
+            margin-top: 24px;
+            padding: 18px;
+
+            background: var(--panel-soft);
+
+            border: 1px solid var(--border);
+            border-radius: 12px;
+
+            text-align: left;
+
+        }
+
+        .security-heading {
+
+            display: flex;
+            align-items: center;
+            gap: 9px;
+
+            margin-bottom: 9px;
+
+        }
+
+        .security-heading svg {
+
+            width: 20px;
+            height: 20px;
+
+            flex-shrink: 0;
+
+            color: var(--success);
+
+        }
+
+        .security-heading strong {
+
+            font-size: 12px;
+
+        }
+
+        .security-panel p {
+
+            margin: 0;
+
+            color: var(--muted);
+
+            font-size: 12px;
+            line-height: 1.7;
+
+        }
+
+
+        /* =============================================
+           14. APPLICATION FOOTER
+        ============================================== */
+
+        .offline-footer {
+
+            margin-top: 28px;
+
+            text-align: center;
+
+        }
+
+        .offline-footer p {
+
+            margin: 0 0 10px;
+
+            color: var(--muted);
+
+            font-size: 12px;
+            font-weight: 500;
+
+        }
+
+        .offline-footer small {
+
+            color: var(--muted);
+
+            font-size: 10px;
+
+        }
+
+
+        /* =============================================
+           15. MOBILE RESPONSIVENESS
+        ============================================== */
+
+        @media (max-width: 480px) {
+
+            body {
+
+                padding: 24px 16px;
+
+            }
+
+            .offline-card {
+
+                padding: 28px 22px;
+
+                border-radius: 18px;
+
+            }
+
+            .brand-logo {
+
+                width: 48px;
+                height: 48px;
+
+            }
+
+            .brand-text h1 {
+
+                font-size: 18px;
+
+            }
+
+            .brand-text p {
+
+                font-size: 9px;
+
+            }
+
+            .offline-card h2 {
+
+                font-size: 24px;
+
+            }
+
+            .offline-icon {
+
+                width: 80px;
+                height: 80px;
+
+            }
+
+        }
+
+
+        /* =============================================
+           16. REDUCED MOTION ACCESSIBILITY
+        ============================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+
+                transition: none !important;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- =================================================
+         17. MAIN OFFLINE PAGE
+    ================================================== -->
+
+    <main class="offline-container">
+
+
+        <!-- =============================================
+             17.1 APPLICATION BRANDING
+        ============================================== -->
+
+        <header class="offline-brand">
+
+            <img
+                src="/static/pwa/icons/icon-192.png"
+                class="brand-logo"
+                alt="Datus International School"
+            >
+
+            <div class="brand-text">
+
+                <h1>Datus ReportConnect</h1>
+
+                <p>DATUS INTERNATIONAL SCHOOL</p>
+
+            </div>
+
+        </header>
+
+
+        <!-- =============================================
+             17.2 OFFLINE CONTENT CARD
+        ============================================== -->
+
+        <section class="offline-card">
+
+
+            <!-- OFFLINE ICON -->
+
+            <div class="offline-icon">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+
+                    <path d="M2 8.82a15 15 0 0 1 4.17-2.65"/>
+
+                    <path d="M10.66 5a15 15 0 0 1 11.34 3.82"/>
+
+                    <path d="M5 12.86a10 10 0 0 1 5.24-2.64"/>
+
+                    <path d="M14.83 10.42A10 10 0 0 1 19 12.86"/>
+
+                    <path d="M8.53 16.11a5 5 0 0 1 6.95 0"/>
+
+                    <path d="M12 20h.01"/>
+
+                    <path d="m2 2 20 20"/>
+
+                </svg>
+
+            </div>
+
+
+            <!-- CONNECTION STATUS -->
+
+            <div class="connection-status"
+                 role="status">
+
+                <span class="status-dot"></span>
+
+                <span id="connectionStatus">
+                    Connection unavailable
+                </span>
+
+            </div>
+
+
+            <!-- OFFLINE MESSAGE -->
+
+            <h2>You're currently offline</h2>
+
+            <p class="offline-description">
+
+                We couldn't connect to Datus ReportConnect.
+                Please check your network connection or
+                ensure the application server is running.
+
+            </p>
+
+
+            <!-- RETRY CONNECTION BUTTON -->
+
+            <button
+                type="button"
+                class="retry-button"
+                id="retryButton"
+            >
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+
+                    <path d="M20 7v5h-5"/>
+
+                    <path d="M4 17v-5h5"/>
+
+                    <path d="M6.1 8a7 7 0 0 1 11.5-2L20 9"/>
+
+                    <path d="M4 15l2.4 3A7 7 0 0 0 18 16"/>
+
+                </svg>
+
+                <span>Try Again</span>
+
+            </button>
+
+
+            <!-- SECURITY INFORMATION -->
+
+            <div class="security-panel">
+
+                <div class="security-heading">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+
+                        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/>
+
+                        <path d="m9 12 2 2 4-4"/>
+
+                    </svg>
+
+                    <strong>
+                        Protecting student information
+                    </strong>
+
+                </div>
+
+                <p>
+
+                    Student records and academic reports
+                    are not made available through offline
+                    storage by ReportConnect.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================================
+             17.3 APPLICATION FOOTER
+        ============================================== -->
+
+        <footer class="offline-footer">
+
+            <p>
+                Connecting Schools, Reports and Parents.
+            </p>
+
+            <small>
+                Datus International School · ReportConnect
+            </small>
+
+        </footer>
+
+    </main>
+
+
+    <!-- =================================================
+         18. OFFLINE PAGE JAVASCRIPT
+    ================================================== -->
+
+    <script>
+
+        (function () {
+
+            "use strict";
+
+            const retryButton =
+                document.getElementById("retryButton");
+
+            const connectionStatus =
+                document.getElementById("connectionStatus");
+
+
+            // =============================================
+            // 18.1 RETRY CONNECTION
+            // =============================================
+
+            retryButton.addEventListener(
+                "click",
+
+                function () {
+
+                    if (
+                        window.location.pathname ===
+                        "/static/pwa/offline.html"
+                    ) {
+
+                        window.location.replace("/");
+
+                    } else {
+
+                        window.location.reload();
+
+                    }
+
+                }
+            );
+
+
+            // =============================================
+            // 18.2 NETWORK STATUS DETECTION
+            // =============================================
+
+            function updateConnectionStatus() {
+
+                connectionStatus.textContent =
+                    navigator.onLine
+                        ? "Application connection unavailable"
+                        : "Network disconnected";
+
+            }
+
+            window.addEventListener(
+                "online",
+                updateConnectionStatus
+            );
+
+            window.addEventListener(
+                "offline",
+                updateConnectionStatus
+            );
+
+            updateConnectionStatus();
+
+        })();
+
+    </script>
+
+</body>
+
+</html>

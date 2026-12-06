@@ -764,6 +764,28 @@
                     <a href="#">Help</a>
 
 
+                    <!-- =============================================
+     21.2A LIVE CONNECTION STATUS INDICATOR
+============================================== -->
+
+<div class="pwa-connection-status"
+     id="pwaConnectionStatus"
+     data-state="checking"
+     role="status"
+     aria-live="polite">
+
+    <i class="fa-solid fa-arrows-rotate"
+       id="pwaConnectionIcon"
+       aria-hidden="true"></i>
+
+    <span id="pwaConnectionText">
+        Checking connection
+    </span>
+
+</div>
+
+
+
                     <!-- 21.3 PWA INSTALL APPLICATION BUTTON -->
 
                     <button
@@ -856,6 +878,15 @@
 
 <script
     src="{% static 'js/pwa.js' %}?v=1"
+    defer>
+</script>
+
+<!-- =====================================================
+     26. LIVE APPLICATION CONNECTION MONITOR
+====================================================== -->
+
+<script
+    src="{% static 'js/connection.js' %}?v=1"
     defer>
 </script>
 

@@ -150,5 +150,196 @@ html[data-theme="dark"]
 
 
 /* =========================================================
+   09. LIVE CONNECTION STATUS INDICATOR
+========================================================= */
+
+#appLayout .pwa-connection-status {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 6px 11px;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    white-space: nowrap;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+
+}
+
+
+/* =========================================================
+   10. CONNECTION STATUS ICON
+========================================================= */
+
+#appLayout .pwa-connection-status i {
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================================
+   11. ONLINE CONNECTION STATE
+========================================================= */
+
+#appLayout .pwa-connection-status[data-state="online"] {
+
+    background: rgba(16, 185, 129, 0.09);
+
+    border-color: rgba(16, 185, 129, 0.18);
+
+    color: #047857;
+
+}
+
+
+/* =========================================================
+   12. OFFLINE CONNECTION STATE
+========================================================= */
+
+#appLayout .pwa-connection-status[data-state="offline"] {
+
+    background: rgba(239, 68, 68, 0.09);
+
+    border-color: rgba(239, 68, 68, 0.18);
+
+    color: #dc2626;
+
+}
+
+
+/* =========================================================
+   13. RECONNECTING STATE
+========================================================= */
+
+#appLayout .pwa-connection-status[data-state="checking"] {
+
+    background: rgba(245, 158, 11, 0.10);
+
+    border-color: rgba(245, 158, 11, 0.20);
+
+    color: #b45309;
+
+}
+
+
+#appLayout .pwa-connection-status[data-state="checking"] i {
+
+    animation: pwa-connection-spin 1.5s linear infinite;
+
+}
+
+
+/* =========================================================
+   14. CONNECTION CHECK ANIMATION
+========================================================= */
+
+@keyframes pwa-connection-spin {
+
+    from {
+
+        transform: rotate(0deg);
+
+    }
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+/* =========================================================
+   15. DARK MODE CONNECTION STATES
+========================================================= */
+
+html[data-theme="dark"]
+#appLayout .pwa-connection-status[data-state="online"] {
+
+    background: rgba(16, 185, 129, 0.12);
+
+    color: #34d399;
+
+}
+
+
+html[data-theme="dark"]
+#appLayout .pwa-connection-status[data-state="offline"] {
+
+    background: rgba(239, 68, 68, 0.12);
+
+    color: #f87171;
+
+}
+
+
+html[data-theme="dark"]
+#appLayout .pwa-connection-status[data-state="checking"] {
+
+    background: rgba(245, 158, 11, 0.12);
+
+    color: #fbbf24;
+
+}
+
+
+/* =========================================================
+   16. MOBILE CONNECTION INDICATOR
+========================================================= */
+
+@media (max-width: 768px) {
+
+    #appLayout .pwa-connection-status {
+
+        padding: 6px 10px;
+
+        font-size: 10px;
+
+    }
+
+}
+
+
+/* =========================================================
+   17. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #appLayout .pwa-connection-status {
+
+        transition: none;
+
+    }
+
+    #appLayout .pwa-connection-status i {
+
+        animation: none !important;
+
+    }
+
+}
+
+
+/* =========================================================
+   END OF PWA CONNECTION STATUS STYLES
+========================================================= */
+
+
+/* =========================================================
    END OF PWA STYLESHEET
 ========================================================= */
