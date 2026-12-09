@@ -4,6 +4,7 @@
 
 
 <!-- =====================================================
+     DATUS REPORTCONNECT
      DATUS INTERNATIONAL SCHOOL
      IB PYP REPORT MANAGEMENT SYSTEM
 
@@ -17,7 +18,7 @@
 ====================================================== -->
 
 {% block title %}
-{{ school_class.name }} | Class Management | Datus
+{{ school_class.name }} | Class Management | Datus ReportConnect
 {% endblock %}
 
 
@@ -28,7 +29,7 @@
 {% block extra_css %}
 
 <link rel="stylesheet"
-      href="{% static 'css/class_detail.css' %}?v=1">
+      href="{% static 'css/class_detail.css' %}?v=2">
 
 {% endblock %}
 
@@ -110,7 +111,9 @@
         </div>
 
 
-        <!-- 05.1 CLASS ACTION BUTTONS -->
+        <!-- =============================================
+             05.1 CLASS ACTION BUTTONS
+        ============================================== -->
 
         <div class="cd-banner-actions">
 
@@ -153,7 +156,9 @@
     <section class="cd-stats">
 
 
-        <!-- 06.1 ENROLLED STUDENTS -->
+        <!-- =============================================
+             06.1 ENROLLED STUDENTS
+        ============================================== -->
 
         <article class="cd-stat-card">
 
@@ -168,7 +173,7 @@
                 <span>Enrolled Students</span>
 
                 <h2>
-                    {{ total_students|default:enrollments.count }}
+                    {{ total_students|default_if_none:"—" }}
                 </h2>
 
             </div>
@@ -176,7 +181,9 @@
         </article>
 
 
-        <!-- 06.2 UPLOADED REPORTS -->
+        <!-- =============================================
+             06.2 UPLOADED REPORTS
+        ============================================== -->
 
         <article class="cd-stat-card">
 
@@ -191,7 +198,7 @@
                 <span>Uploaded Reports</span>
 
                 <h2>
-                    {{ total_reports|default_if_none:"—"|default:"—" }}
+                    {{ total_reports|default_if_none:"—" }}
                 </h2>
 
             </div>
@@ -199,7 +206,9 @@
         </article>
 
 
-        <!-- 06.3 VERIFIED REPORTS -->
+        <!-- =============================================
+             06.3 VERIFIED REPORTS
+        ============================================== -->
 
         <article class="cd-stat-card">
 
@@ -214,7 +223,7 @@
                 <span>Verified Reports</span>
 
                 <h2>
-                    {{ verified_reports|default_if_none:"—"|default:"—" }}
+                    {{ verified_reports|default_if_none:"—" }}
                 </h2>
 
             </div>
@@ -231,7 +240,9 @@
     <section class="cd-student-panel">
 
 
-        <!-- 07.1 PANEL HEADING -->
+        <!-- =============================================
+             07.1 PANEL HEADING
+        ============================================== -->
 
         <div class="cd-panel-heading">
 
@@ -254,6 +265,9 @@
 
             </div>
 
+
+            <!-- ADMINISTRATOR ENROLMENT BUTTON -->
+
             {% if is_admin %}
 
                 <a href="{% url 'student_enrol' %}"
@@ -270,9 +284,9 @@
         </div>
 
 
-        <!-- =================================================
+        <!-- =============================================
              08. STUDENT SEARCH
-        ================================================== -->
+        ============================================== -->
 
         <form method="GET"
               class="cd-search">
@@ -300,6 +314,9 @@
 
             </button>
 
+
+            <!-- CLEAR SEARCH -->
+
             {% if q %}
 
                 <a class="cd-btn cd-btn-secondary"
@@ -316,13 +333,16 @@
         </form>
 
 
-        <!-- =================================================
+        <!-- =============================================
              09. STUDENT RECORDS TABLE
-        ================================================== -->
+        ============================================== -->
 
         <div class="cd-table-wrap">
 
             <table class="cd-table">
+
+
+                <!-- 09.1 TABLE HEADINGS -->
 
                 <thead>
 
@@ -339,12 +359,17 @@
                         <th>Distribution</th>
 
                         {% if is_admin %}
+
                             <th>Actions</th>
+
                         {% endif %}
 
                     </tr>
 
                 </thead>
+
+
+                <!-- 09.2 TABLE CONTENT -->
 
                 <tbody>
 
@@ -353,7 +378,9 @@
                         <tr>
 
 
-                            <!-- 09.1 STUDENT NAME -->
+                            <!-- =========================
+                                 09.3 STUDENT NAME
+                            ========================== -->
 
                             <td>
 
@@ -376,7 +403,9 @@
                             </td>
 
 
-                            <!-- 09.2 PARENT EMAIL -->
+                            <!-- =========================
+                                 09.4 PARENT EMAIL
+                            ========================== -->
 
                             <td>
 
@@ -385,7 +414,9 @@
                             </td>
 
 
-                            <!-- 09.3 SECOND PARENT EMAIL -->
+                            <!-- =========================
+                                 09.5 SECOND PARENT EMAIL
+                            ========================== -->
 
                             <td>
 
@@ -394,7 +425,9 @@
                             </td>
 
 
-                            <!-- 09.4 REPORT STATUS -->
+                            <!-- =========================
+                                 09.6 REPORT STATUS
+                            ========================== -->
 
                             <td>
 
@@ -423,22 +456,27 @@
                             </td>
 
 
-                            <!-- 09.5 EMAIL DISTRIBUTION -->
+                            <!-- =========================
+                                 09.7 EMAIL DISTRIBUTION
+                            ========================== -->
 
                             <td>
 
-                                <span class="cd-distribution">
+                                <span class="cd-distribution"
+                                      title="Successfully sent emails">
 
                                     <i class="fa-regular fa-envelope"></i>
 
-                                    {{ e.email_logs.count|default:"0" }}
+                                    {{ e.sent_email_count|default_if_none:"0" }}
 
                                 </span>
 
                             </td>
 
 
-                            <!-- 09.6 ADMINISTRATIVE ACTIONS -->
+                            <!-- =========================
+                                 09.8 ADMINISTRATIVE ACTIONS
+                            ========================== -->
 
                             {% if is_admin %}
 
@@ -447,7 +485,9 @@
                                     <div class="cd-row-actions">
 
 
-                                        <!-- EDIT STUDENT -->
+                                        <!-- =================
+                                             09.8.1 EDIT STUDENT
+                                        ================== -->
 
                                         {% url 'student_edit' e.pk as edit_url %}
 
@@ -456,46 +496,31 @@
                                             <a href="{{ edit_url }}"
                                                class="cd-icon-btn edit"
                                                title="Edit student"
-                                               aria-label="Edit student">
+                                               aria-label="Edit {{ e.student.full_name }}">
 
-                                                <i class="fa-solid fa-pen-to-square"></i>
+                                                <i class="fa-solid fa-pen-to-square"
+                                                   aria-hidden="true"></i>
 
                                             </a>
 
                                         {% endif %}
 
 
-                                        <!-- REMOVE STUDENT -->
+                                        <!-- =================
+                                             09.8.2 PERMANENTLY
+                                             DELETE STUDENT
+                                        ================== -->
 
-                                        {% url 'student_delete' e.pk as delete_url %}
+                                        <a href="{% url 'student_delete' e.student.pk %}?enrollment={{ e.pk }}"
+                                           class="cd-icon-btn delete"
+                                           title="Permanently delete student"
+                                           aria-label="Permanently delete {{ e.student.full_name }}">
 
-                                        {% if delete_url %}
+                                            <i class="fa-solid fa-trash-can"
+                                               aria-hidden="true"></i>
 
-                                            <form method="POST"
-                                                  action="{{ delete_url }}"
-                                                  class="cd-delete-form"
-                                                  onsubmit="return confirm('Are you sure you want to remove {{ e.student.full_name|escapejs }} from this class?');">
+                                        </a>
 
-                                                {% csrf_token %}
-
-                                                <button type="submit"
-                                                        class="cd-icon-btn delete"
-                                                        title="Remove student"
-                                                        aria-label="Remove student">
-
-                                                    <i class="fa-solid fa-trash-can"></i>
-
-                                                </button>
-
-                                            </form>
-
-                                        {% endif %}
-
-                                        {% if not edit_url and not delete_url %}
-
-                                            <span class="cd-muted">—</span>
-
-                                        {% endif %}
 
                                     </div>
 
@@ -509,9 +534,9 @@
                     {% empty %}
 
 
-                        <!-- =================================
+                        <!-- =============================
                              10. EMPTY STUDENT RECORDS
-                        ================================== -->
+                        ============================== -->
 
                         <tr>
 
@@ -527,12 +552,28 @@
 
                                     <h3>No students found</h3>
 
-                                    <p>
+                                    {% if q %}
 
-                                        No students found for this
-                                        class and academic year.
+                                        <p>
 
-                                    </p>
+                                            No students match your
+                                            search criteria.
+
+                                        </p>
+
+                                    {% else %}
+
+                                        <p>
+
+                                            No students found for this
+                                            class and academic year.
+
+                                        </p>
+
+                                    {% endif %}
+
+
+                                    <!-- EMPTY STATE ACTION -->
 
                                     {% if is_admin and not q %}
 
@@ -562,9 +603,9 @@
         </div>
 
 
-        <!-- =================================================
+        <!-- =============================================
              11. TABLE FOOTER
-        ================================================== -->
+        ============================================== -->
 
         <div class="cd-table-footer">
 
@@ -598,7 +639,7 @@
 
         <div>
 
-            <strong>Confidential Students Information</strong>
+            <strong>Confidential Student Information</strong>
 
             <p>
 

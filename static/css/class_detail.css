@@ -1,10 +1,11 @@
 
 /* =========================================================
+   DATUS REPORTCONNECT
    DATUS INTERNATIONAL SCHOOL
    IB PYP REPORT MANAGEMENT SYSTEM
 
    FILE: class_detail.css
-   DESCRIPTION: Class management interface
+   DESCRIPTION: Class and student management interface
 ========================================================= */
 
 
@@ -13,7 +14,6 @@
 ========================================================= */
 
 #appLayout #page-content .class-detail-page {
-
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -22,14 +22,11 @@
     min-width: 0;
 
     color: var(--text);
-
 }
 
 .class-detail-page,
 .class-detail-page * {
-
     box-sizing: border-box;
-
 }
 
 
@@ -38,7 +35,6 @@
 ========================================================= */
 
 .class-detail-page .cd-breadcrumb {
-
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -46,35 +42,29 @@
     gap: 10px;
 
     font-size: 13px;
-
     color: var(--muted);
-
 }
 
 .class-detail-page .cd-breadcrumb a {
-
     display: inline-flex;
     align-items: center;
     gap: 7px;
 
     color: var(--blue);
-
     text-decoration: none;
+}
 
+.class-detail-page .cd-breadcrumb a:hover {
+    text-decoration: underline;
 }
 
 .class-detail-page .cd-breadcrumb > i {
-
     font-size: 10px;
-
 }
 
 .class-detail-page .cd-current {
-
     color: var(--text);
-
     font-weight: 600;
-
 }
 
 
@@ -83,14 +73,12 @@
 ========================================================= */
 
 .class-detail-page .cd-banner {
-
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
 
     gap: 24px;
-
     padding: 30px;
 
     background: linear-gradient(
@@ -100,24 +88,24 @@
     );
 
     border-radius: 16px;
-
     color: #ffffff;
 
     box-shadow: var(--shadow-sm);
-
 }
 
 .class-detail-page .cd-banner-content {
-
     display: flex;
     align-items: center;
 
     gap: 20px;
+    min-width: 0;
+}
 
+.class-detail-page .cd-banner-content > div:last-child {
+    min-width: 0;
 }
 
 .class-detail-page .cd-banner-icon {
-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -130,25 +118,20 @@
     border-radius: 16px;
 
     background: rgba(255, 255, 255, 0.10);
-
     color: #93c5fd;
 
     font-size: 30px;
-
 }
 
 .class-detail-page .cd-eyebrow {
-
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.5px;
 
     color: #93c5fd;
-
 }
 
 .class-detail-page .cd-banner h1 {
-
     margin: 8px 0;
 
     color: #ffffff;
@@ -156,10 +139,10 @@
     font-size: 30px;
     font-weight: 700;
 
+    overflow-wrap: anywhere;
 }
 
 .class-detail-page .cd-banner p {
-
     display: flex;
     align-items: center;
     gap: 8px;
@@ -167,9 +150,7 @@
     margin: 0;
 
     font-size: 13px;
-
     color: #cbd5e1;
-
 }
 
 
@@ -178,22 +159,19 @@
 ========================================================= */
 
 .class-detail-page .cd-banner-actions {
-
     display: flex;
     align-items: center;
     flex-wrap: wrap;
 
     gap: 10px;
-
 }
 
 
 /* =========================================================
-   05. BUTTONS
+   05. GENERAL BUTTONS
 ========================================================= */
 
 .class-detail-page .cd-btn {
-
     appearance: none;
 
     display: inline-flex;
@@ -203,7 +181,6 @@
     gap: 9px;
 
     min-height: 42px;
-
     padding: 11px 17px;
 
     border: 1px solid transparent;
@@ -222,47 +199,59 @@
         background 0.2s ease,
         border-color 0.2s ease,
         color 0.2s ease;
-
 }
 
+
+/* 05.1 PRIMARY BUTTON */
+
 .class-detail-page .cd-btn-primary {
-
     background: #2563eb;
-
     color: #ffffff;
-
 }
 
 .class-detail-page .cd-btn-primary:hover {
-
     background: #1d4ed8;
-
+    color: #ffffff;
 }
 
-.class-detail-page .cd-btn-outline {
 
+/* 05.2 OUTLINE BUTTON */
+
+.class-detail-page .cd-btn-outline {
     background: rgba(255, 255, 255, 0.08);
 
     border-color: rgba(255, 255, 255, 0.18);
 
     color: #ffffff;
-
 }
 
 .class-detail-page .cd-btn-outline:hover {
-
     background: rgba(255, 255, 255, 0.16);
-
+    color: #ffffff;
 }
 
-.class-detail-page .cd-btn-secondary {
 
+/* 05.3 SECONDARY BUTTON */
+
+.class-detail-page .cd-btn-secondary {
     background: var(--panel-soft);
 
     border-color: var(--line);
 
     color: var(--text);
+}
 
+.class-detail-page .cd-btn-secondary:hover {
+    background: var(--bg);
+    border-color: var(--blue);
+}
+
+
+/* 05.4 DISABLED BUTTON */
+
+.class-detail-page .cd-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 
@@ -271,24 +260,22 @@
 ========================================================= */
 
 .class-detail-page .cd-stats {
-
     display: grid;
 
     grid-template-columns:
         repeat(3, minmax(0, 1fr));
 
     gap: 20px;
-
 }
 
 .class-detail-page .cd-stat-card {
-
     display: flex;
     align-items: center;
 
     gap: 18px;
-
     padding: 22px;
+
+    min-width: 0;
 
     background: var(--panel);
 
@@ -296,26 +283,28 @@
     border-radius: 14px;
 
     box-shadow: var(--shadow-sm);
+}
 
+.class-detail-page .cd-stat-card > div:last-child {
+    min-width: 0;
 }
 
 .class-detail-page .cd-stat-card span {
-
     color: var(--muted);
 
     font-size: 13px;
     font-weight: 500;
-
 }
 
 .class-detail-page .cd-stat-card h2 {
-
     margin: 7px 0 0;
 
     font-size: 29px;
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
 
     color: var(--text);
-
 }
 
 
@@ -324,7 +313,6 @@
 ========================================================= */
 
 .class-detail-page .cd-stat-icon {
-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -337,31 +325,30 @@
     border-radius: 12px;
 
     font-size: 22px;
-
 }
+
+
+/* 07.1 ENROLLED STUDENTS */
 
 .class-detail-page .cd-stat-icon.blue {
-
     background: rgba(59, 130, 246, 0.12);
-
-    color: #3b82f6;
-
+    color: #2563eb;
 }
+
+
+/* 07.2 UPLOADED REPORTS */
 
 .class-detail-page .cd-stat-icon.purple {
-
     background: rgba(168, 85, 247, 0.12);
-
-    color: #a855f7;
-
+    color: #9333ea;
 }
 
+
+/* 07.3 VERIFIED REPORTS */
+
 .class-detail-page .cd-stat-icon.green {
-
     background: rgba(16, 185, 129, 0.12);
-
-    color: #10b981;
-
+    color: #059669;
 }
 
 
@@ -370,7 +357,6 @@
 ========================================================= */
 
 .class-detail-page .cd-student-panel {
-
     min-width: 0;
 
     background: var(--panel);
@@ -381,51 +367,40 @@
     box-shadow: var(--shadow-sm);
 
     overflow: hidden;
-
 }
 
 .class-detail-page .cd-panel-heading {
-
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
 
     gap: 15px;
-
     padding: 24px;
-
 }
 
 .class-detail-page .cd-panel-heading h2 {
-
     display: flex;
     align-items: center;
 
     gap: 10px;
-
     margin: 0 0 8px;
 
     font-size: 19px;
+    font-weight: 700;
 
     color: var(--text);
-
 }
 
 .class-detail-page .cd-panel-heading h2 i {
-
     color: var(--blue);
-
 }
 
 .class-detail-page .cd-panel-heading p {
-
     margin: 0;
 
     font-size: 13px;
-
     color: var(--muted);
-
 }
 
 
@@ -434,7 +409,6 @@
 ========================================================= */
 
 .class-detail-page .cd-search {
-
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -442,19 +416,15 @@
     gap: 12px;
 
     padding: 0 24px 24px;
-
     margin: 0;
 
     background: transparent;
 
     border: none;
-
     box-shadow: none;
-
 }
 
 .class-detail-page .cd-search-input {
-
     display: flex;
     align-items: center;
 
@@ -463,24 +433,20 @@
     gap: 12px;
 
     min-width: 180px;
-
     padding: 0 14px;
 
     background: var(--bg);
 
     border: 1px solid var(--line);
     border-radius: 9px;
-
 }
 
 .class-detail-page .cd-search-input i {
-
+    flex-shrink: 0;
     color: var(--muted);
-
 }
 
 .class-detail-page .cd-search-input input {
-
     width: 100%;
     min-width: 0;
 
@@ -492,53 +458,54 @@
     background: transparent;
 
     border: none;
-
     outline: none;
-
     box-shadow: none;
 
     font-family: inherit;
     font-size: 14px;
 
     color: var(--text);
+}
 
+.class-detail-page .cd-search-input input::placeholder {
+    color: var(--muted);
+    opacity: 0.85;
 }
 
 .class-detail-page .cd-search-input:focus-within {
-
     border-color: #3b82f6;
 
     box-shadow:
         0 0 0 3px rgba(59, 130, 246, 0.10);
-
 }
 
 
 /* =========================================================
-   10. STUDENT TABLE
+   10. STUDENT RECORDS TABLE
 ========================================================= */
 
 .class-detail-page .cd-table-wrap {
-
     width: 100%;
+    max-width: 100%;
 
     overflow-x: auto;
 
+    -webkit-overflow-scrolling: touch;
 }
 
 .class-detail-page .cd-table {
-
     width: 100%;
     min-width: 900px;
 
     border-collapse: collapse;
 
     font-size: 13px;
-
 }
 
-.class-detail-page .cd-table th {
 
+/* 10.1 TABLE HEADINGS */
+
+.class-detail-page .cd-table th {
     padding: 16px 20px;
 
     background: var(--panel-soft);
@@ -552,13 +519,13 @@
     font-weight: 600;
 
     text-align: left;
-
     white-space: nowrap;
-
 }
 
-.class-detail-page .cd-table td {
 
+/* 10.2 TABLE CELLS */
+
+.class-detail-page .cd-table td {
     padding: 18px 20px;
 
     border-bottom: 1px solid var(--line);
@@ -566,13 +533,54 @@
     color: var(--text);
 
     vertical-align: middle;
-
 }
 
+
+/* 10.3 STUDENT NAME COLUMN */
+
+.class-detail-page .cd-table th:first-child,
+.class-detail-page .cd-table td:first-child {
+    min-width: 200px;
+}
+
+
+/* 10.4 PARENT EMAIL COLUMNS */
+
+.class-detail-page .cd-table td:nth-child(2),
+.class-detail-page .cd-table td:nth-child(3) {
+    min-width: 170px;
+    max-width: 280px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 10.5 REPORT AND DISTRIBUTION COLUMNS */
+
+.class-detail-page .cd-table th:nth-child(4),
+.class-detail-page .cd-table td:nth-child(4),
+.class-detail-page .cd-table th:nth-child(5),
+.class-detail-page .cd-table td:nth-child(5) {
+    white-space: nowrap;
+}
+
+
+/* 10.6 ADMINISTRATIVE ACTIONS COLUMN */
+
+.class-detail-page .cd-table th:nth-child(6),
+.class-detail-page .cd-table td:nth-child(6) {
+    width: 110px;
+    min-width: 90px;
+
+    text-align: center;
+    white-space: nowrap;
+}
+
+
+/* 10.7 TABLE ROW HOVER */
+
 .class-detail-page .cd-table tbody tr:hover {
-
     background: var(--panel-soft);
-
 }
 
 
@@ -581,16 +589,26 @@
 ========================================================= */
 
 .class-detail-page .cd-student-name {
-
     display: flex;
     align-items: center;
 
     gap: 12px;
 
+    min-width: 0;
+}
+
+.class-detail-page .cd-student-name strong {
+    color: var(--text);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
 }
 
 .class-detail-page .cd-avatar {
-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -603,11 +621,9 @@
     border-radius: 10px;
 
     background: rgba(59, 130, 246, 0.12);
-
-    color: #3b82f6;
+    color: #2563eb;
 
     font-size: 16px;
-
 }
 
 
@@ -616,58 +632,72 @@
 ========================================================= */
 
 .class-detail-page .cd-status {
-
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+
+    gap: 6px;
 
     padding: 6px 11px;
 
     border-radius: 6px;
 
     background: var(--panel-soft);
-
     color: var(--muted);
 
     font-size: 11px;
     font-weight: 600;
 
     white-space: nowrap;
-
 }
+
+
+/* 12.1 VERIFIED REPORT */
 
 .class-detail-page .cd-status.verified {
-
     background: rgba(16, 185, 129, 0.12);
-
-    color: #059669;
-
+    color: #047857;
 }
+
+
+/* 12.2 PENDING REVIEW */
 
 .class-detail-page .cd-status.review,
 .class-detail-page .cd-status.pending {
-
     background: rgba(245, 158, 11, 0.12);
-
     color: #b45309;
-
 }
 
-.class-detail-page .cd-status.missing,
-.class-detail-page .cd-status.rejected {
 
+/* 12.3 FLAGGED REPORT */
+
+.class-detail-page .cd-status.flagged {
+    background: rgba(249, 115, 22, 0.12);
+    color: #c2410c;
+}
+
+
+/* 12.4 REPORT NOT UPLOADED */
+
+.class-detail-page .cd-status.missing {
     background: rgba(239, 68, 68, 0.10);
-
     color: #dc2626;
+}
 
+
+/* 12.5 LEGACY REJECTED STATUS */
+
+.class-detail-page .cd-status.rejected {
+    background: rgba(239, 68, 68, 0.10);
+    color: #dc2626;
 }
 
 
 /* =========================================================
-   13. DISTRIBUTION INFORMATION
+   13. EMAIL DISTRIBUTION INFORMATION
 ========================================================= */
 
 .class-detail-page .cd-distribution {
-
     display: inline-flex;
     align-items: center;
 
@@ -675,50 +705,46 @@
 
     color: var(--muted);
 
+    font-size: 13px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
 }
 
 .class-detail-page .cd-distribution i {
-
     color: var(--blue);
-
+    font-size: 14px;
 }
 
 
 /* =========================================================
-   14. STUDENT ACTION ICONS
+   14. ADMINISTRATIVE STUDENT ACTIONS
 ========================================================= */
 
-.class-detail-page .cd-row-actions {
 
+/* 14.1 ACTION BUTTON CONTAINER */
+
+.class-detail-page .cd-row-actions {
     display: flex;
     align-items: center;
+    justify-content: center;
 
-    gap: 10px;
-
+    gap: 8px;
 }
 
-.class-detail-page .cd-delete-form {
 
-    display: inline-flex;
+/* 14.2 GENERAL ACTION BUTTON */
 
-    padding: 0;
-    margin: 0;
-
-    background: transparent;
-
-    border: none;
-
-    box-shadow: none;
-
-}
-
-.class-detail-page .cd-icon-btn {
-
+.class-detail-page .cd-row-actions .cd-icon-btn {
     appearance: none;
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
+    flex-shrink: 0;
 
     width: 34px;
     height: 34px;
@@ -726,49 +752,86 @@
     padding: 0;
     margin: 0;
 
-    background: transparent;
-
-    border: none;
+    border: 1px solid transparent;
     border-radius: 7px;
 
     box-shadow: none;
 
-    font-size: 16px;
+    font-family: inherit;
+    font-size: 14px;
 
     text-decoration: none;
 
     cursor: pointer;
 
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
 }
 
-.class-detail-page .cd-icon-btn.edit {
 
-    color: #3b82f6;
+/* 14.3 EDIT STUDENT BUTTON */
 
+.class-detail-page .cd-row-actions .cd-icon-btn.edit {
+    background: rgba(37, 99, 235, 0.08);
+
+    border-color: rgba(37, 99, 235, 0.15);
+
+    color: #2563eb;
 }
 
-.class-detail-page .cd-icon-btn.edit:hover {
+.class-detail-page .cd-row-actions .cd-icon-btn.edit:hover {
+    background: #2563eb;
 
-    background: rgba(59, 130, 246, 0.12);
+    border-color: #2563eb;
 
+    color: #ffffff;
 }
 
-.class-detail-page .cd-icon-btn.delete {
 
-    color: #ef4444;
+/* 14.4 PERMANENT DELETE BUTTON */
 
+.class-detail-page .cd-row-actions .cd-icon-btn.delete {
+    background: rgba(220, 38, 38, 0.08);
+
+    border-color: rgba(220, 38, 38, 0.15);
+
+    color: #dc2626;
 }
 
-.class-detail-page .cd-icon-btn.delete:hover {
+.class-detail-page .cd-row-actions .cd-icon-btn.delete:hover {
+    background: #dc2626;
 
-    background: rgba(239, 68, 68, 0.12);
+    border-color: #dc2626;
 
+    color: #ffffff;
 }
+
+
+/* 14.5 ACTION BUTTON PRESSED STATE */
+
+.class-detail-page .cd-row-actions .cd-icon-btn.delete:active {
+    background: #b91c1c;
+
+    border-color: #b91c1c;
+
+    color: #ffffff;
+}
+
+.class-detail-page .cd-row-actions .cd-icon-btn.edit:active {
+    background: #1d4ed8;
+
+    border-color: #1d4ed8;
+
+    color: #ffffff;
+}
+
+
+/* 14.6 MUTED INFORMATION */
 
 .class-detail-page .cd-muted {
-
     color: var(--muted);
-
 }
 
 
@@ -777,7 +840,6 @@
 ========================================================= */
 
 .class-detail-page .cd-empty {
-
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -788,11 +850,9 @@
     padding: 45px 20px;
 
     text-align: center;
-
 }
 
 .class-detail-page .cd-empty-icon {
-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -803,31 +863,31 @@
     border-radius: 18px;
 
     background: var(--panel-soft);
-
     color: var(--muted);
 
     font-size: 30px;
-
 }
 
 .class-detail-page .cd-empty h3 {
-
     margin: 5px 0 0;
 
     font-size: 17px;
+    font-weight: 600;
 
     color: var(--text);
-
 }
 
 .class-detail-page .cd-empty p {
-
     margin: 0 0 6px;
 
     color: var(--muted);
 
     font-size: 13px;
+    line-height: 1.6;
+}
 
+.class-detail-page .cd-table tbody tr:has(.cd-empty):hover {
+    background: transparent;
 }
 
 
@@ -836,7 +896,6 @@
 ========================================================= */
 
 .class-detail-page .cd-table-footer {
-
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -849,13 +908,10 @@
     color: var(--muted);
 
     font-size: 12px;
-
 }
 
 .class-detail-page .cd-table-footer i {
-
     margin-right: 6px;
-
 }
 
 
@@ -864,7 +920,6 @@
 ========================================================= */
 
 .class-detail-page .cd-notice {
-
     display: flex;
     align-items: flex-start;
 
@@ -877,42 +932,41 @@
     border: 1px solid var(--line);
     border-left: 3px solid #3b82f6;
     border-radius: 10px;
-
 }
 
 .class-detail-page .cd-notice > i {
+    flex-shrink: 0;
 
     margin-top: 3px;
 
     font-size: 20px;
 
     color: #3b82f6;
-
 }
 
 .class-detail-page .cd-notice strong {
-
     font-size: 13px;
+    font-weight: 600;
 
     color: var(--text);
-
 }
 
 .class-detail-page .cd-notice p {
-
     margin: 6px 0 0;
 
     font-size: 12px;
     line-height: 1.7;
 
     color: var(--muted);
-
 }
 
 
 /* =========================================================
    18. DARK MODE ADJUSTMENTS
 ========================================================= */
+
+
+/* 18.1 GENERAL BLUE ICONS */
 
 html[data-theme="dark"]
 .class-detail-page .cd-breadcrumb a,
@@ -921,51 +975,109 @@ html[data-theme="dark"]
 .class-detail-page .cd-panel-heading h2 i,
 
 html[data-theme="dark"]
-.class-detail-page .cd-distribution i {
+.class-detail-page .cd-distribution i,
 
+html[data-theme="dark"]
+.class-detail-page .cd-avatar {
     color: #60a5fa;
-
 }
+
+
+/* 18.2 VERIFIED STATUS */
 
 html[data-theme="dark"]
 .class-detail-page .cd-status.verified {
-
     color: #34d399;
-
 }
+
+
+/* 18.3 PENDING REVIEW STATUS */
 
 html[data-theme="dark"]
 .class-detail-page .cd-status.review,
 
 html[data-theme="dark"]
 .class-detail-page .cd-status.pending {
-
     color: #fbbf24;
-
 }
+
+
+/* 18.4 FLAGGED REPORT STATUS */
+
+html[data-theme="dark"]
+.class-detail-page .cd-status.flagged {
+    color: #fdba74;
+}
+
+
+/* 18.5 MISSING AND REJECTED STATUS */
 
 html[data-theme="dark"]
 .class-detail-page .cd-status.missing,
 
 html[data-theme="dark"]
 .class-detail-page .cd-status.rejected {
-
     color: #fca5a5;
-
 }
+
+
+/* 18.6 STATISTICS ICONS */
 
 html[data-theme="dark"]
 .class-detail-page .cd-stat-icon.blue {
-
     color: #60a5fa;
-
 }
 
 html[data-theme="dark"]
 .class-detail-page .cd-stat-icon.purple {
-
     color: #c084fc;
+}
 
+html[data-theme="dark"]
+.class-detail-page .cd-stat-icon.green {
+    color: #34d399;
+}
+
+
+/* 18.7 EDIT STUDENT BUTTON */
+
+html[data-theme="dark"]
+.class-detail-page .cd-row-actions .cd-icon-btn.edit {
+    background: rgba(96, 165, 250, 0.12);
+
+    border-color: rgba(96, 165, 250, 0.20);
+
+    color: #93c5fd;
+}
+
+html[data-theme="dark"]
+.class-detail-page .cd-row-actions .cd-icon-btn.edit:hover {
+    background: #2563eb;
+
+    border-color: #2563eb;
+
+    color: #ffffff;
+}
+
+
+/* 18.8 DELETE STUDENT BUTTON */
+
+html[data-theme="dark"]
+.class-detail-page .cd-row-actions .cd-icon-btn.delete {
+    background: rgba(239, 68, 68, 0.12);
+
+    border-color: rgba(239, 68, 68, 0.20);
+
+    color: #f87171;
+}
+
+html[data-theme="dark"]
+.class-detail-page .cd-row-actions .cd-icon-btn.delete:hover {
+    background: #dc2626;
+
+    border-color: #dc2626;
+
+    color: #ffffff;
 }
 
 
@@ -976,23 +1088,32 @@ html[data-theme="dark"]
 @media (max-width: 1100px) {
 
     .class-detail-page .cd-banner {
-
         padding: 24px;
-
     }
 
     .class-detail-page .cd-stats {
-
         gap: 12px;
-
     }
 
     .class-detail-page .cd-stat-card {
-
         padding: 16px;
-
         gap: 12px;
+    }
 
+    .class-detail-page .cd-stat-icon {
+        width: 46px;
+        height: 46px;
+
+        font-size: 19px;
+    }
+
+    .class-detail-page .cd-stat-card h2 {
+        font-size: 25px;
+    }
+
+    .class-detail-page .cd-table th,
+    .class-detail-page .cd-table td {
+        padding: 14px 16px;
     }
 
 }
@@ -1004,90 +1125,224 @@ html[data-theme="dark"]
 
 @media (max-width: 768px) {
 
-    .class-detail-page .cd-stats {
+    /* 20.1 PAGE CONTAINER */
 
-        grid-template-columns: 1fr;
-
+    #appLayout #page-content .class-detail-page {
+        gap: 16px;
     }
 
+
+    /* 20.2 BREADCRUMB */
+
+    .class-detail-page .cd-breadcrumb {
+        gap: 7px;
+        font-size: 11px;
+    }
+
+
+    /* 20.3 STATISTICS */
+
+    .class-detail-page .cd-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .class-detail-page .cd-stat-card {
+        padding: 16px;
+    }
+
+
+    /* 20.4 CLASS BANNER */
+
     .class-detail-page .cd-banner {
-
         padding: 20px;
+        gap: 20px;
 
+        border-radius: 12px;
+    }
+
+    .class-detail-page .cd-banner-content {
+        gap: 14px;
     }
 
     .class-detail-page .cd-banner h1 {
-
         font-size: 25px;
-
     }
 
     .class-detail-page .cd-banner-icon {
-
         width: 52px;
         height: 52px;
 
         font-size: 23px;
-
     }
 
+
+    /* 20.5 BANNER BUTTONS */
+
     .class-detail-page .cd-banner-actions {
-
         width: 100%;
-
     }
 
     .class-detail-page .cd-banner-actions .cd-btn {
-
         flex: 1;
-
+        min-height: 44px;
     }
+
+
+    /* 20.6 STUDENT PANEL */
 
     .class-detail-page .cd-panel-heading {
-
         padding: 18px;
-
     }
+
+    .class-detail-page .cd-panel-heading h2 {
+        font-size: 17px;
+    }
+
+
+    /* 20.7 STUDENT SEARCH */
 
     .class-detail-page .cd-search {
-
         padding: 0 18px 18px;
-
+        gap: 10px;
     }
 
+    .class-detail-page .cd-search-input {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .class-detail-page .cd-search-input input {
+        font-size: 16px;
+    }
+
+    .class-detail-page .cd-search .cd-btn {
+        flex: 1;
+        min-height: 44px;
+    }
+
+
+    /* 20.8 TABLE */
+
+    .class-detail-page .cd-table {
+        min-width: 900px;
+    }
+
+    .class-detail-page .cd-table th,
+    .class-detail-page .cd-table td {
+        padding: 13px 15px;
+    }
+
+
+    /* 20.9 ADMINISTRATIVE ACTION BUTTONS */
+
+    .class-detail-page .cd-row-actions {
+        gap: 6px;
+    }
+
+    .class-detail-page .cd-row-actions .cd-icon-btn {
+        width: 44px;
+        height: 44px;
+
+        font-size: 15px;
+    }
+
+
+    /* 20.10 TABLE FOOTER */
+
     .class-detail-page .cd-table-footer {
-
         padding: 16px 18px;
+    }
 
+
+    /* 20.11 SECURITY NOTICE */
+
+    .class-detail-page .cd-notice {
+        padding: 15px;
+        gap: 10px;
     }
 
 }
 
 
 /* =========================================================
-   21. KEYBOARD ACCESSIBILITY
+   21. SMALL MOBILE SCREENS
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .class-detail-page .cd-banner {
+        padding: 17px;
+    }
+
+    .class-detail-page .cd-banner h1 {
+        font-size: 22px;
+    }
+
+    .class-detail-page .cd-eyebrow {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .class-detail-page .cd-banner p {
+        font-size: 12px;
+    }
+
+    .class-detail-page .cd-banner-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .class-detail-page .cd-banner-actions .cd-btn {
+        width: 100%;
+
+        white-space: normal;
+        text-align: center;
+    }
+
+    .class-detail-page .cd-panel-heading {
+        align-items: stretch;
+    }
+
+    .class-detail-page .cd-panel-heading > .cd-btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .class-detail-page .cd-stat-card h2 {
+        font-size: 24px;
+    }
+
+    .class-detail-page .cd-table-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+
+/* =========================================================
+   22. KEYBOARD ACCESSIBILITY
 ========================================================= */
 
 .class-detail-page a:focus-visible,
 .class-detail-page button:focus-visible {
-
     outline: 2px solid #60a5fa;
-
     outline-offset: 3px;
-
 }
 
 
 /* =========================================================
-   22. REDUCED MOTION
+   23. REDUCED MOTION ACCESSIBILITY
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
-    .class-detail-page * {
-
+    .class-detail-page *,
+    .class-detail-page *::before,
+    .class-detail-page *::after {
         transition: none !important;
-
+        animation: none !important;
     }
 
 }

@@ -37,4 +37,16 @@ urlpatterns = [
     
     # User profile
     path("profile/", views.profile, name="profile"),
+
+  
+# STUDENT PERMANENT DELETION
+# =========================================================
+# STUDENT PERMANENT DELETION
+# =========================================================
+
+path(
+    "students/<uuid:pk>/delete/",
+    views.student_delete,
+    name="student_delete"
+),
 ]

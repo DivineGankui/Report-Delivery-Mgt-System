@@ -1,0 +1,496 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% comment %}
+=========================================================
+DATUS REPORTCONNECT
+FILE: templates/core/student_delete.html
+DESCRIPTION: Permanent student deletion confirmation
+=========================================================
+{% endcomment %}
+
+
+<!-- ==================================================
+01. PAGE TITLE
+=================================================== -->
+
+{% block title %}
+    Delete Student | Datus ReportConnect
+{% endblock %}
+
+
+<!-- ==================================================
+02. PAGE STYLESHEET
+=================================================== -->
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/student_delete.css' %}?v=1">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="student-delete-page">
+
+    <!-- ==============================================
+    03. BREADCRUMB NAVIGATION
+    =============================================== -->
+
+    <nav class="sdel-breadcrumb" aria-label="Breadcrumb">
+
+        <a href="{% url 'dashboard' %}">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </a>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        {% if return_enrollment %}
+
+        <a href="{{ return_url }}">
+            Class Details
+        </a>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        {% endif %}
+
+        <span>Delete Student</span>
+
+    </nav>
+
+
+    <!-- ==============================================
+    04. PAGE HEADER
+    =============================================== -->
+
+    <section class="sdel-header">
+
+        <div class="sdel-header-icon">
+            <i class="fa-solid fa-user-xmark"></i>
+        </div>
+
+        <div class="sdel-header-content">
+
+            <h1>Delete Student</h1>
+
+            <p>Permanent student record removal.</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================================
+    05. STUDENT INFORMATION
+    =============================================== -->
+
+    <section class="sdel-card">
+
+        <div class="sdel-student-profile">
+
+            <div class="sdel-student-avatar">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+
+            <div class="sdel-student-information">
+
+                <span class="sdel-eyebrow">
+                    Student Information
+                </span>
+
+                <h2>{{ student.full_name }}</h2>
+
+                <p>
+                    Student ID: {{ student.pk }}
+                </p>
+
+                <p>
+                    Registered:
+                    {{ student.created_at|date:"d M Y" }}
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================================
+    06. ASSOCIATED RECORD STATISTICS
+    =============================================== -->
+
+    <section class="sdel-stat-grid">
+
+        <!-- ENROLMENTS -->
+
+        <div class="sdel-stat-card">
+
+            <div class="sdel-stat-icon sdel-icon-blue">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div class="sdel-stat-content">
+
+                <h3>{{ enrollment_count }}</h3>
+
+                <p>Academic Enrolments</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACADEMIC REPORTS -->
+
+        <div class="sdel-stat-card">
+
+            <div class="sdel-stat-icon sdel-icon-purple">
+                <i class="fa-solid fa-file-pdf"></i>
+            </div>
+
+            <div class="sdel-stat-content">
+
+                <h3>{{ report_count }}</h3>
+
+                <p>Academic Reports</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- EMAIL LOGS -->
+
+        <div class="sdel-stat-card">
+
+            <div class="sdel-stat-icon sdel-icon-green">
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+
+            <div class="sdel-stat-content">
+
+                <h3>{{ email_log_count }}</h3>
+
+                <p>Email Delivery Logs</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================================
+    07. ACADEMIC PLACEMENT HISTORY
+    =============================================== -->
+
+    <section class="sdel-card">
+
+        <div class="sdel-section-heading">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            <div>
+
+                <h2>Academic Placement History</h2>
+
+                <p>
+                    All enrolments associated with this student.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="sdel-table-wrapper">
+
+            <table class="sdel-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Class</th>
+                        <th>Academic Year</th>
+                        <th>Parent Email</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for enrollment in enrollments %}
+
+                    <tr>
+
+                        <td>
+                            {{ enrollment.school_class.name }}
+                        </td>
+
+                        <td>
+                            {{ enrollment.academic_year.name }}
+                        </td>
+
+                        <td>
+                            {{ enrollment.parent_email }}
+
+                            {% if enrollment.second_parent_email %}
+
+                            <small class="sdel-second-email">
+                                {{ enrollment.second_parent_email }}
+                            </small>
+
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            {% if enrollment.active %}
+
+                            <span class="sdel-status active">
+                                Active
+                            </span>
+
+                            {% else %}
+
+                            <span class="sdel-status inactive">
+                                Inactive
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="4"
+                            class="sdel-empty">
+
+                            <i class="fa-solid fa-folder-open"></i>
+
+                            No academic enrolments found.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================================
+    08. PERMANENT DELETION WARNING
+    =============================================== -->
+
+    <section class="sdel-warning">
+
+        <div class="sdel-warning-heading">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            <h2>Permanent Deletion Warning</h2>
+
+        </div>
+
+        <p>
+            You are about to permanently delete
+            <strong>{{ student.full_name }}</strong>
+            and associated records across all academic years.
+        </p>
+
+        <ul class="sdel-warning-list">
+
+            <li>
+                <i class="fa-solid fa-circle-xmark"></i>
+                Student identity record
+            </li>
+
+            <li>
+                <i class="fa-solid fa-circle-xmark"></i>
+                Parent and guardian contact information
+            </li>
+
+            <li>
+                <i class="fa-solid fa-circle-xmark"></i>
+                Academic enrolments and class history
+            </li>
+
+            <li>
+                <i class="fa-solid fa-circle-xmark"></i>
+                Academic reports and associated PDF files
+            </li>
+
+            <li>
+                <i class="fa-solid fa-circle-xmark"></i>
+                Individual email delivery logs
+            </li>
+
+        </ul>
+
+        <p class="sdel-warning-final">
+            This action cannot be undone.
+        </p>
+
+        <p class="sdel-warning-note">
+            Previously delivered emails, existing backups
+            and historical audit records are not removed
+            by this operation.
+        </p>
+
+    </section>
+
+
+    <!-- ==============================================
+    09. ACTIVE DISTRIBUTION WARNING
+    =============================================== -->
+
+    {% if distribution_active %}
+
+    <section class="sdel-distribution-warning">
+
+        <i class="fa-solid fa-hourglass-half"></i>
+
+        <div>
+
+            <h3>Email Distribution in Progress</h3>
+
+            <p>
+                Student deletion is currently unavailable.
+                Wait until the associated email distribution
+                has been completed.
+            </p>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- ==============================================
+    10. DELETION CONFIRMATION FORM
+    =============================================== -->
+
+    <section class="sdel-card">
+
+        <div class="sdel-section-heading">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <div>
+
+                <h2>Confirm Permanent Deletion</h2>
+
+                <p>
+                    Administrator confirmation is required.
+                </p>
+
+            </div>
+
+        </div>
+
+        <form method="post"
+              action="{% url 'student_delete' student.pk %}"
+              id="studentDeleteForm">
+
+            {% csrf_token %}
+
+            {% if return_enrollment %}
+
+            <input type="hidden"
+                   name="enrollment"
+                   value="{{ return_enrollment.pk }}">
+
+            {% endif %}
+
+
+            <!-- CONFIRMATION INPUT -->
+
+            <div class="sdel-form-group">
+
+                <label for="deleteConfirmation">
+
+                    Type <strong>DELETE</strong> to confirm
+
+                </label>
+
+                <input type="text"
+                       name="confirmation"
+                       id="deleteConfirmation"
+                       class="sdel-input"
+                       placeholder="Enter DELETE"
+                       autocomplete="off"
+                       autocapitalize="characters"
+                       spellcheck="false"
+                       pattern="DELETE"
+                       required
+                       {% if distribution_active %}disabled{% endif %}>
+
+                <small>
+                    Enter the word DELETE exactly as shown.
+                </small>
+
+            </div>
+
+
+            <!-- FORM ACTION BUTTONS -->
+
+            <div class="sdel-form-actions">
+
+                <a href="{{ return_url }}"
+                   class="sdel-btn sdel-btn-cancel">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        id="deleteStudentButton"
+                        class="sdel-btn sdel-btn-danger"
+                        {% if distribution_active %}disabled{% endif %}>
+
+                    <i class="fa-solid fa-trash-can"></i>
+
+                    <span>Delete Student Permanently</span>
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+<!-- ==================================================
+11. PAGE JAVASCRIPT
+=================================================== -->
+
+{% block extra_js %}
+
+<script src="{% static 'js/student_delete.js' %}?v=1"
+        defer>
+</script>
+
+{% endblock %}

@@ -30,7 +30,12 @@ from django.views.decorators.http import require_POST
 from django.db import transaction
 from django.db.models.deletion import ProtectedError, RestrictedError
 
+import logging
 
+from django.core.exceptions import PermissionDenied
+from django.db import DatabaseError
+from django.urls import reverse
+from django.views.decorators.http import require_http_methods
 # =========================================================
 # 02. MODEL IMPORTS
 # =========================================================
@@ -2791,6 +2796,501 @@ def class_create(request):
         context
 
     )
+
+
+# =========================================================
+# 22. STUDENT MANAGEMENT AND PERMANENT DELETION
+# =========================================================
+
+
+# ---------------------------------------------------------
+# 22.1 STUDENT MANAGEMENT LOGGER
+# ---------------------------------------------------------
+
+student_logger = logging.getLogger(__name__)
+
+
+# ---------------------------------------------------------
+# 22.2 CHECK ACTIVE EMAIL DISTRIBUTION
+# ---------------------------------------------------------
+
+def student_distribution_active(student):
+
+    enrollments = Enrollment.objects.filter(
+        student=student
+    )
+
+    class_year_filter = Q(pk__in=[])
+
+    for class_id, year_id in enrollments.values_list(
+        "school_class_id",
+        "academic_year_id"
+    ):
+
+        class_year_filter |= Q(
+            school_class_id=class_id,
+            academic_year_id=year_id
+        )
+
+    return EmailBatch.objects.filter(
+
+        class_year_filter,
+
+        status=EmailBatch.Status.SENDING
+
+    ).exists()
+
+
+# ---------------------------------------------------------
+# 22.3 CLEAN UP STUDENT PDF FILES
+# ---------------------------------------------------------
+
+def cleanup_student_report_files(files):
+
+    failed = 0
+
+    for storage, filename in files:
+
+        try:
+
+            # Preserve files referenced by another report.
+
+            if AcademicReport.objects.filter(
+                pdf=filename
+            ).exists():
+
+                continue
+
+            # Remove the physical PDF from storage.
+
+            storage.delete(filename)
+
+        except Exception:
+
+            failed += 1
+
+            student_logger.exception(
+                "Student report file cleanup failed."
+            )
+
+    return failed
+
+
+# ---------------------------------------------------------
+# 22.4 STUDENT DELETION CONFIRMATION AND PROCESSING
+# ---------------------------------------------------------
+
+@login_required
+@admin_required
+@require_http_methods(["GET", "POST"])
+def student_delete(request, pk):
+
+    # -----------------------------------------------------
+    # 22.4.1 VERIFY ADMINISTRATOR PERMISSION
+    # -----------------------------------------------------
+
+    if not is_admin(request.user):
+
+        raise PermissionDenied
+
+
+    # -----------------------------------------------------
+    # 22.4.2 RETRIEVE STUDENT RECORD
+    # -----------------------------------------------------
+
+    student = get_object_or_404(
+        Student,
+        pk=pk
+    )
+
+
+    # -----------------------------------------------------
+    # 22.4.3 RETRIEVE ASSOCIATED ENROLMENTS
+    # -----------------------------------------------------
+
+    enrollments = Enrollment.objects.filter(
+
+        student=student
+
+    ).select_related(
+
+        "school_class",
+        "academic_year"
+
+    )
+
+
+    # -----------------------------------------------------
+    # 22.4.4 RETRIEVE ASSOCIATED ACADEMIC REPORTS
+    # -----------------------------------------------------
+
+    reports = AcademicReport.objects.filter(
+        enrollment__student=student
+    )
+
+
+    # -----------------------------------------------------
+    # 22.4.5 RETRIEVE ASSOCIATED EMAIL LOGS
+    # -----------------------------------------------------
+
+    email_logs = EmailLog.objects.filter(
+        report__enrollment__student=student
+    )
+
+
+    # -----------------------------------------------------
+    # 22.4.6 PREPARE RETURN URL
+    # -----------------------------------------------------
+
+    return_enrollment = None
+
+    enrollment_id = (
+
+        request.POST.get("enrollment")
+
+        or request.GET.get("enrollment")
+
+    )
+
+    if enrollment_id:
+
+        try:
+
+            return_enrollment = enrollments.filter(
+                pk=int(enrollment_id)
+            ).first()
+
+        except (ValueError, TypeError):
+
+            return_enrollment = None
+
+    if return_enrollment is None:
+
+        return_enrollment = enrollments.order_by(
+            "-academic_year__name"
+        ).first()
+
+    return_url = reverse("dashboard")
+
+    if return_enrollment:
+
+        return_url = reverse(
+
+            "class_detail",
+
+            kwargs={
+                "pk": return_enrollment.school_class_id
+            }
+
+        )
+
+        return_url += (
+            f"?year={return_enrollment.academic_year_id}"
+        )
+
+
+    # -----------------------------------------------------
+    # 22.4.7 PROCESS PERMANENT DELETION
+    # -----------------------------------------------------
+
+    if request.method == "POST":
+
+        confirmation = request.POST.get(
+            "confirmation",
+            ""
+        ).strip()
+
+
+        # VALIDATE DELETION CONFIRMATION
+
+        if confirmation != "DELETE":
+
+            messages.error(
+
+                request,
+
+                "Type DELETE to confirm permanent deletion."
+
+            )
+
+        else:
+
+            try:
+
+                with transaction.atomic():
+
+                    # -------------------------------------
+                    # LOCK STUDENT RECORD
+                    # -------------------------------------
+
+                    student = get_object_or_404(
+
+                        Student.objects.select_for_update(),
+
+                        pk=pk
+
+                    )
+
+
+                    # -------------------------------------
+                    # CHECK ACTIVE EMAIL DISTRIBUTION
+                    # -------------------------------------
+
+                    if student_distribution_active(student):
+
+                        messages.error(
+
+                            request,
+
+                            "This student cannot be deleted "
+                            "while an associated class email "
+                            "distribution is in progress."
+
+                        )
+
+                        return redirect(return_url)
+
+
+                    # -------------------------------------
+                    # RETRIEVE RELATED RECORDS
+                    # -------------------------------------
+
+                    student_enrollments = (
+                        Enrollment.objects.filter(
+                            student=student
+                        )
+                    )
+
+                    student_reports = (
+                        AcademicReport.objects.filter(
+                            enrollment__student=student
+                        )
+                    )
+
+                    student_email_logs = (
+                        EmailLog.objects.filter(
+                            report__enrollment__student=student
+                        )
+                    )
+
+
+                    # -------------------------------------
+                    # CAPTURE RECORD COUNTS
+                    # -------------------------------------
+
+                    enrollment_count = (
+                        student_enrollments.count()
+                    )
+
+                    report_count = student_reports.count()
+
+                    email_log_count = (
+                        student_email_logs.count()
+                    )
+
+                    student_id = str(student.pk)
+
+
+                    # -------------------------------------
+                    # CAPTURE PHYSICAL PDF FILE REFERENCES
+                    # -------------------------------------
+
+                    report_files = []
+
+                    for report in student_reports:
+
+                        if report.pdf and report.pdf.name:
+
+                            report_files.append((
+
+                                report.pdf.storage,
+
+                                report.pdf.name
+
+                            ))
+
+
+                    # -------------------------------------
+                    # DELETE STUDENT EMAIL LOGS
+                    # -------------------------------------
+
+                    student_email_logs.delete()
+
+
+                    # -------------------------------------
+                    # DELETE ACADEMIC REPORT RECORDS
+                    # -------------------------------------
+
+                    student_reports.delete()
+
+
+                    # -------------------------------------
+                    # DELETE STUDENT ENROLMENTS
+                    # -------------------------------------
+
+                    student_enrollments.delete()
+
+
+                    # -------------------------------------
+                    # DELETE STUDENT IDENTITY RECORD
+                    # -------------------------------------
+
+                    student.delete()
+
+
+                    # -------------------------------------
+                    # CREATE DELETION AUDIT RECORD
+                    # -------------------------------------
+
+                    create_audit(
+
+                        request,
+
+                        "STUDENT_DELETED",
+
+                        (
+                            f"Student ID: {student_id}; "
+                            f"Enrolments: {enrollment_count}; "
+                            f"Reports: {report_count}; "
+                            f"Email logs: {email_log_count}"
+                        )
+
+                    )
+
+
+                    # -------------------------------------
+                    # CLEAN UP FILES AFTER DATABASE COMMIT
+                    # -------------------------------------
+
+                    def remove_report_files():
+
+                        failed_files = (
+                            cleanup_student_report_files(
+                                report_files
+                            )
+                        )
+
+                        if failed_files:
+
+                            messages.warning(
+
+                                request,
+
+                                f"{failed_files} report file "
+                                "cleanup operations failed. "
+                                "Contact the administrator."
+
+                            )
+
+                    transaction.on_commit(
+                        remove_report_files
+                    )
+
+
+            # ---------------------------------------------
+            # HANDLE PROTECTED DATABASE RELATIONSHIPS
+            # ---------------------------------------------
+
+            except (ProtectedError, RestrictedError):
+
+                messages.error(
+
+                    request,
+
+                    "The student could not be deleted "
+                    "because protected related records "
+                    "still exist."
+
+                )
+
+                return redirect(return_url)
+
+
+            # ---------------------------------------------
+            # HANDLE DATABASE ERRORS
+            # ---------------------------------------------
+
+            except DatabaseError:
+
+                student_logger.exception(
+                    "Student deletion failed."
+                )
+
+                messages.error(
+
+                    request,
+
+                    "Student deletion failed due to a "
+                    "database error. Please try again."
+
+                )
+
+                return redirect(return_url)
+
+
+            # ---------------------------------------------
+            # SUCCESS NOTIFICATION
+            # ---------------------------------------------
+
+            messages.success(
+
+                request,
+
+                "Student record and associated database "
+                "records deleted successfully."
+
+            )
+
+            return redirect(return_url)
+
+
+    # -----------------------------------------------------
+    # 22.4.8 STUDENT DELETION CONTEXT
+    # -----------------------------------------------------
+
+    context = {
+
+        "student": student,
+
+        "enrollments": enrollments,
+
+        "enrollment_count": enrollments.count(),
+
+        "report_count": reports.count(),
+
+        "email_log_count": email_logs.count(),
+
+        "return_enrollment": return_enrollment,
+
+        "return_url": return_url,
+
+        "distribution_active": (
+            student_distribution_active(student)
+        ),
+
+        "title": "Delete Student",
+
+        "subtitle": (
+            "Permanent student record removal."
+        ),
+
+    }
+
+
+    # -----------------------------------------------------
+    # 22.4.9 RENDER STUDENT DELETION PAGE
+    # -----------------------------------------------------
+
+    return render(
+
+        request,
+
+        "core/student_delete.html",
+
+        context
+
+    )
+
 
 
 # =========================================================

@@ -1,0 +1,722 @@
+
+/* =========================================================
+   DATUS REPORTCONNECT
+   FILE: static/css/student_delete.css
+   DESCRIPTION: Student deletion confirmation interface
+   ========================================================= */
+
+
+/* =========================================================
+   01. PAGE CONTAINER
+   ========================================================= */
+
+.student-delete-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    color: var(--text, #172033);
+}
+
+.student-delete-page * {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   02. BREADCRUMB NAVIGATION
+   ========================================================= */
+
+.student-delete-page .sdel-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted, #64748b);
+}
+
+.student-delete-page .sdel-breadcrumb a {
+    color: var(--muted, #64748b);
+    text-decoration: none;
+}
+
+.student-delete-page .sdel-breadcrumb a:hover {
+    color: var(--blue, #2563eb);
+}
+
+.student-delete-page .sdel-breadcrumb > i {
+    font-size: 9px;
+}
+
+.student-delete-page .sdel-breadcrumb span {
+    color: var(--text, #172033);
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   03. PAGE HEADER
+   ========================================================= */
+
+.student-delete-page .sdel-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 25px;
+    border-radius: 12px;
+    background: linear-gradient(
+        120deg,
+        #142943,
+        #203f65
+    );
+    color: #ffffff;
+}
+
+.student-delete-page .sdel-header-icon {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 26px;
+}
+
+.student-delete-page .sdel-header h1 {
+    margin: 0 0 6px;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.student-delete-page .sdel-header p {
+    margin: 0;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+
+/* =========================================================
+   04. GENERAL CARD DESIGN
+   ========================================================= */
+
+.student-delete-page .sdel-card {
+    padding: 22px;
+    background: var(--panel, #ffffff);
+    border: 1px solid var(--line, #e2e8f0);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+}
+
+
+/* =========================================================
+   05. STUDENT PROFILE
+   ========================================================= */
+
+.student-delete-page .sdel-student-profile {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.student-delete-page .sdel-student-avatar {
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(37, 99, 235, 0.09);
+    color: #2563eb;
+    border-radius: 14px;
+    font-size: 28px;
+}
+
+.student-delete-page .sdel-student-information {
+    min-width: 0;
+}
+
+.student-delete-page .sdel-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted, #64748b);
+}
+
+.student-delete-page .sdel-student-information h2 {
+    margin: 6px 0;
+    font-size: 21px;
+    color: var(--text, #172033);
+    overflow-wrap: anywhere;
+}
+
+.student-delete-page .sdel-student-information p {
+    margin: 4px 0;
+    font-size: 12px;
+    color: var(--muted, #64748b);
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   06. STATISTICS GRID
+   ========================================================= */
+
+.student-delete-page .sdel-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.student-delete-page .sdel-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: var(--panel, #ffffff);
+    border: 1px solid var(--line, #e2e8f0);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+}
+
+
+/* =========================================================
+   07. STATISTICS ICONS
+   ========================================================= */
+
+.student-delete-page .sdel-stat-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.student-delete-page .sdel-icon-blue {
+    background: rgba(37, 99, 235, 0.10);
+    color: #2563eb;
+}
+
+.student-delete-page .sdel-icon-purple {
+    background: rgba(124, 58, 237, 0.10);
+    color: #7c3aed;
+}
+
+.student-delete-page .sdel-icon-green {
+    background: rgba(5, 150, 105, 0.10);
+    color: #059669;
+}
+
+
+/* =========================================================
+   08. STATISTICS CONTENT
+   ========================================================= */
+
+.student-delete-page .sdel-stat-content h3 {
+    margin: 0 0 5px;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--text, #172033);
+}
+
+.student-delete-page .sdel-stat-content p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted, #64748b);
+}
+
+
+/* =========================================================
+   09. SECTION HEADINGS
+   ========================================================= */
+
+.student-delete-page .sdel-section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.student-delete-page .sdel-section-heading > i {
+    margin-top: 3px;
+    font-size: 19px;
+    color: var(--blue, #2563eb);
+}
+
+.student-delete-page .sdel-section-heading h2 {
+    margin: 0 0 5px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text, #172033);
+}
+
+.student-delete-page .sdel-section-heading p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted, #64748b);
+}
+
+
+/* =========================================================
+   10. ACADEMIC HISTORY TABLE
+   ========================================================= */
+
+.student-delete-page .sdel-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.student-delete-page .sdel-table {
+    width: 100%;
+    min-width: 580px;
+    border-collapse: collapse;
+}
+
+.student-delete-page .sdel-table th {
+    padding: 13px 15px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--panel-soft, #eef3fa);
+    color: var(--muted, #64748b);
+}
+
+.student-delete-page .sdel-table td {
+    padding: 15px;
+    font-size: 13px;
+    color: var(--text, #172033);
+    border-bottom: 1px solid var(--line, #e2e8f0);
+}
+
+.student-delete-page .sdel-table tr:last-child td {
+    border-bottom: none;
+}
+
+.student-delete-page .sdel-second-email {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted, #64748b);
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   11. ENROLMENT STATUS
+   ========================================================= */
+
+.student-delete-page .sdel-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.student-delete-page .sdel-status.active {
+    background: rgba(16, 185, 129, 0.10);
+    color: #047857;
+}
+
+.student-delete-page .sdel-status.inactive {
+    background: rgba(100, 116, 139, 0.12);
+    color: var(--muted, #64748b);
+}
+
+
+/* =========================================================
+   12. EMPTY TABLE STATE
+   ========================================================= */
+
+.student-delete-page .sdel-empty {
+    padding: 30px !important;
+    text-align: center;
+    color: var(--muted, #64748b) !important;
+}
+
+.student-delete-page .sdel-empty i {
+    margin-right: 6px;
+}
+
+
+/* =========================================================
+   13. PERMANENT DELETION WARNING
+   ========================================================= */
+
+.student-delete-page .sdel-warning {
+    padding: 22px;
+    border: 1px solid rgba(220, 38, 38, 0.20);
+    border-left: 4px solid #dc2626;
+    border-radius: 10px;
+    background: rgba(220, 38, 38, 0.045);
+    color: #991b1b;
+}
+
+.student-delete-page .sdel-warning-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.student-delete-page .sdel-warning-heading i {
+    font-size: 20px;
+    color: #dc2626;
+}
+
+.student-delete-page .sdel-warning-heading h2 {
+    margin: 0;
+    font-size: 16px;
+    color: inherit;
+}
+
+.student-delete-page .sdel-warning p {
+    margin: 8px 0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   14. WARNING INFORMATION LIST
+   ========================================================= */
+
+.student-delete-page .sdel-warning-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    margin: 18px 0;
+    list-style: none;
+}
+
+.student-delete-page .sdel-warning-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.student-delete-page .sdel-warning-list i {
+    color: #dc2626;
+    font-size: 12px;
+}
+
+.student-delete-page .sdel-warning-final {
+    font-weight: 700;
+}
+
+.student-delete-page .sdel-warning-note {
+    opacity: 0.9;
+    font-size: 12px !important;
+}
+
+
+/* =========================================================
+   15. ACTIVE DISTRIBUTION WARNING
+   ========================================================= */
+
+.student-delete-page .sdel-distribution-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid rgba(217, 119, 6, 0.25);
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.08);
+    color: #92400e;
+}
+
+.student-delete-page .sdel-distribution-warning > i {
+    font-size: 22px;
+}
+
+.student-delete-page .sdel-distribution-warning h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: inherit;
+}
+
+.student-delete-page .sdel-distribution-warning p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   16. CONFIRMATION FORM
+   ========================================================= */
+
+.student-delete-page .sdel-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.student-delete-page .sdel-form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text, #172033);
+}
+
+.student-delete-page .sdel-form-group label strong {
+    color: #dc2626;
+}
+
+.student-delete-page .sdel-input {
+    width: 100%;
+    max-width: 450px;
+    min-height: 44px;
+    padding: 12px 14px;
+    border: 1px solid var(--line, #e2e8f0);
+    border-radius: 8px;
+    background: var(--panel, #ffffff);
+    color: var(--text, #172033);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.student-delete-page .sdel-input:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.10);
+}
+
+.student-delete-page .sdel-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.student-delete-page .sdel-form-group small {
+    font-size: 11px;
+    color: var(--muted, #64748b);
+}
+
+
+/* =========================================================
+   17. FORM ACTION BUTTONS
+   ========================================================= */
+
+.student-delete-page .sdel-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line, #e2e8f0);
+}
+
+.student-delete-page .sdel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s,
+                opacity 0.2s;
+}
+
+
+/* =========================================================
+   18. CANCEL BUTTON
+   ========================================================= */
+
+.student-delete-page .sdel-btn-cancel {
+    border: 1px solid var(--line, #e2e8f0);
+    background: var(--panel, #ffffff);
+    color: var(--text, #172033);
+}
+
+.student-delete-page .sdel-btn-cancel:hover {
+    background: var(--panel-soft, #eef3fa);
+}
+
+
+/* =========================================================
+   19. PERMANENT DELETE BUTTON
+   ========================================================= */
+
+.student-delete-page .sdel-btn-danger {
+    border: 1px solid #dc2626;
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.student-delete-page .sdel-btn-danger:hover:not(:disabled) {
+    background: #b91c1c;
+    border-color: #b91c1c;
+}
+
+.student-delete-page .sdel-btn-danger:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.student-delete-page .sdel-btn:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   20. DARK MODE
+   ========================================================= */
+
+html[data-theme="dark"]
+.student-delete-page .sdel-warning {
+    background: rgba(239, 68, 68, 0.08);
+    border-color: rgba(239, 68, 68, 0.25);
+    border-left-color: #ef4444;
+    color: #fca5a5;
+}
+
+html[data-theme="dark"]
+.student-delete-page .sdel-warning i {
+    color: #f87171;
+}
+
+html[data-theme="dark"]
+.student-delete-page .sdel-icon-blue,
+
+html[data-theme="dark"]
+.student-delete-page .sdel-student-avatar {
+    color: #93c5fd;
+}
+
+html[data-theme="dark"]
+.student-delete-page .sdel-icon-purple {
+    color: #c4b5fd;
+}
+
+html[data-theme="dark"]
+.student-delete-page .sdel-icon-green,
+
+html[data-theme="dark"]
+.student-delete-page .sdel-status.active {
+    color: #34d399;
+}
+
+html[data-theme="dark"]
+.student-delete-page .sdel-distribution-warning {
+    color: #fcd34d;
+}
+
+html[data-theme="dark"]
+.student-delete-page .sdel-form-group label strong {
+    color: #f87171;
+}
+
+
+/* =========================================================
+   21. TABLET RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+    .student-delete-page .sdel-stat-card {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .student-delete-page .sdel-stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 17px;
+    }
+
+}
+
+
+/* =========================================================
+   22. MOBILE RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .student-delete-page {
+        gap: 14px;
+    }
+
+    .student-delete-page .sdel-header {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .student-delete-page .sdel-header h1 {
+        font-size: 21px;
+    }
+
+    .student-delete-page .sdel-header-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 21px;
+    }
+
+    .student-delete-page .sdel-card,
+    .student-delete-page .sdel-warning {
+        padding: 16px;
+    }
+
+    .student-delete-page .sdel-stat-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .student-delete-page .sdel-student-avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 22px;
+    }
+
+    .student-delete-page .sdel-student-information h2 {
+        font-size: 18px;
+    }
+
+    .student-delete-page .sdel-input {
+        max-width: 100%;
+        font-size: 16px;
+    }
+
+    .student-delete-page .sdel-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .student-delete-page .sdel-btn {
+        width: 100%;
+        min-height: 45px;
+    }
+
+}
+
+
+/* =========================================================
+   23. REDUCED MOTION ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .student-delete-page .sdel-btn,
+    .student-delete-page .sdel-input {
+        transition: none;
+    }
+
+}
