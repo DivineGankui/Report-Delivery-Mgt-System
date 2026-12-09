@@ -53,6 +53,19 @@ from .models import (
     AuditEvent,
 )
 
+# =========================================================
+# NOTIFICATION SERVICE IMPORTS
+# =========================================================
+
+from .models import Notification
+
+from .notification_service import (
+    notify_admins,
+    notify_class_teachers,
+    notify_class_activity,
+    notify_user,
+) 
+
 
 # =========================================================
 # 03. FORM IMPORTS
@@ -270,6 +283,29 @@ def clean_email_addresses(*addresses):
         recipients.append(address)
 
     return recipients
+
+# =========================================================
+# AUTOMATIC NOTIFICATION DISPATCH
+# =========================================================
+
+notification_logger = logging.getLogger(__name__)
+
+
+def dispatch_notification(notification_function, **kwargs):
+
+    def send_notification():
+
+        try:
+
+            notification_function(**kwargs)
+
+        except Exception:
+
+            notification_logger.exception(
+                "Failed to generate system notification."
+            )
+
+    transaction.on_commit(send_notification)
 
 
 # =========================================================
@@ -604,6 +640,87 @@ def student_create(request):
 
         if form.is_valid():
 
+            with transaction.atomic():
+
+                student = form.save()
+
+                # CREATE AUDIT RECORD
+
+                create_audit(
+                    request,
+                    "STUDENT_CREATED",
+                    student.full_name
+                )
+
+                # AUTOMATIC SYSTEM NOTIFICATION
+
+                dispatch_notification(
+                    notify_admins,
+                    title="New Student Registered",
+                    message=(
+                        "A new student identity record "
+                        "has been created successfully."
+                    ),
+                    category=Notification.Category.STUDENT,
+                    level=Notification.Level.SUCCESS,
+                    actor=request.user,
+                    link=reverse("dashboard"),
+                    exclude_actor=False
+                )
+
+            # SUCCESS MESSAGE
+
+            messages.success(
+                request,
+                "Student record created successfully."
+            )
+
+            return redirect("student_enrol")
+
+    else:
+
+        form = StudentForm()
+
+    # -----------------------------------------------------
+    # 09.2 ADD STUDENT CONTEXT
+    # -----------------------------------------------------
+
+    context = {
+        "form": form,
+        "title": "Add Student",
+        "subtitle": (
+            "Create a student identity record."
+        ),
+    }
+
+    # -----------------------------------------------------
+    # 09.3 RENDER ADD STUDENT TEMPLATE
+    # -----------------------------------------------------
+
+    return render(
+        request,
+        "core/add_student.html",
+        context
+    )
+
+# =========================================================
+# 09. ADD STUDENT
+# =========================================================
+
+@login_required
+@admin_required
+def student_create(request):
+
+    # -----------------------------------------------------
+    # 09.1 PROCESS STUDENT REGISTRATION
+    # -----------------------------------------------------
+
+    if request.method == "POST":
+
+        form = StudentForm(request.POST)
+
+        if form.is_valid():
+
             student = form.save()
 
 
@@ -683,62 +800,73 @@ def student_enrol(request):
 
         if form.is_valid():
 
-            enrollment = form.save()
+            with transaction.atomic():
 
+                enrollment = form.save()
 
-            # CREATE AUDIT RECORD
+                school_class = enrollment.school_class
+                year = enrollment.academic_year
 
-            create_audit(
-                request,
-                "ENROLLMENT_CREATED",
-                enrollment
-            )
+                class_url = (
+                    f"{reverse('class_detail', args=[school_class.pk])}"
+                    f"?year={year.pk}"
+                )
 
+                # CREATE AUDIT RECORD
 
-            # SUCCESS NOTIFICATION
+                create_audit(
+                    request,
+                    "ENROLLMENT_CREATED",
+                    enrollment
+                )
+
+                # AUTOMATIC SYSTEM NOTIFICATION
+
+                dispatch_notification(
+                    notify_class_activity,
+                    title="New Student Enrolled",
+                    message=(
+                        f"A new student has been enrolled "
+                        f"in {school_class.name} "
+                        f"for the {year.name} academic year."
+                    ),
+                    category=Notification.Category.STUDENT,
+                    level=Notification.Level.SUCCESS,
+                    actor=request.user,
+                    school_class=school_class,
+                    academic_year=year,
+                    link=class_url,
+                    exclude_actor=False
+                )
+
+            # SUCCESS MESSAGE
 
             messages.success(
                 request,
                 "Student enrolled successfully."
             )
 
-
-            # REDIRECT TO CLASS DETAILS
-
-            return redirect(
-                "class_detail",
-                pk=enrollment.school_class_id
-            )
+            return redirect(class_url)
 
     else:
 
         form = EnrollmentForm()
-
 
     # -----------------------------------------------------
     # 10.2 STUDENT ENROLMENT CONTEXT
     # -----------------------------------------------------
 
     context = {
-
         "form": form,
-
         "title": "Student Enrolment",
-
         "subtitle": (
             "Manage academic placement and "
             "parent contact information."
         ),
-
     }
 
-
     # -----------------------------------------------------
-    # 10.3 RENDER DEDICATED ENROLMENT TEMPLATE
-    #
-    # IMPORTANT:
-    # This view must render core/student_enrolment.html
-    # instead of the old generic core/form.html.
+    # 10.3 RENDER STUDENT ENROLMENT TEMPLATE
     # -----------------------------------------------------
 
     return render(
@@ -835,13 +963,34 @@ def year_create(request):
 
     if request.method == "POST" and form.is_valid():
 
-        year = form.save()
+        with transaction.atomic():
 
-        create_audit(
-            request,
-            "ACADEMIC_YEAR_CREATED",
-            year.name
-        )
+            year = form.save()
+
+            # CREATE AUDIT RECORD
+
+            create_audit(
+                request,
+                "ACADEMIC_YEAR_CREATED",
+                year.name
+            )
+
+            # AUTOMATIC SYSTEM NOTIFICATION
+
+            dispatch_notification(
+                notify_admins,
+                title="New Academic Year Created",
+                message=(
+                    f"The {year.name} academic year "
+                    "has been created successfully."
+                ),
+                category=Notification.Category.ACADEMIC,
+                level=Notification.Level.SUCCESS,
+                actor=request.user,
+                academic_year=year,
+                link=reverse("years"),
+                exclude_actor=False
+            )
 
         messages.success(
             request,
@@ -851,16 +1000,12 @@ def year_create(request):
         return redirect("years")
 
     context = {
-
         "form": form,
-
         "title": "Add Academic Year",
-
         "subtitle": (
             "Historical records remain attached "
             "to their original year."
         ),
-
     }
 
     return render(
@@ -888,19 +1033,50 @@ def users(request):
 
         if form.is_valid():
 
-            user = form.save()
+            with transaction.atomic():
 
+                user = form.save()
 
-            # CREATE AUDIT RECORD
+                # CREATE AUDIT RECORD
 
-            create_audit(
-                request,
-                "USER_CREATED",
-                f"{user.username} ({user.role})"
-            )
+                create_audit(
+                    request,
+                    "USER_CREATED",
+                    f"{user.username} ({user.role})"
+                )
 
+                # AUTOMATIC ADMIN NOTIFICATION
 
-            # SUCCESS NOTIFICATION
+                dispatch_notification(
+                    notify_admins,
+                    title="New User Account Created",
+                    message=(
+                        f"A new {user.get_role_display()} "
+                        "account has been created."
+                    ),
+                    category=Notification.Category.USER,
+                    level=Notification.Level.SUCCESS,
+                    actor=request.user,
+                    link=reverse("users"),
+                    exclude_actor=False
+                )
+
+                # WELCOME NOTIFICATION FOR NEW USER
+
+                dispatch_notification(
+                    notify_user,
+                    recipient=user,
+                    title="Welcome to Datus ReportConnect",
+                    message=(
+                        "Your account has been created "
+                        "successfully. Welcome to the "
+                        "academic report management system."
+                    ),
+                    category=Notification.Category.SYSTEM,
+                    level=Notification.Level.SUCCESS,
+                    actor=request.user,
+                    link=reverse("dashboard")
+                )
 
             messages.success(
                 request,
@@ -913,7 +1089,6 @@ def users(request):
 
         form = UserCreateForm()
 
-
     # -----------------------------------------------------
     # 12.2 RETRIEVE SYSTEM USERS
     # -----------------------------------------------------
@@ -922,33 +1097,22 @@ def users(request):
         "username"
     )
 
-
     # -----------------------------------------------------
     # 12.3 USER MANAGEMENT CONTEXT
     # -----------------------------------------------------
 
     context = {
-
         "form": form,
-
         "users": all_users,
-
         "all_users": all_users,
-
         "title": "User Management",
-
         "subtitle": (
             "Manage system users and access permissions."
         ),
-
     }
-
 
     # -----------------------------------------------------
     # 12.4 RENDER USER MANAGEMENT TEMPLATE
-    #
-    # IMPORTANT:
-    # This view must not render add_student.html.
     # -----------------------------------------------------
 
     return render(
@@ -972,13 +1136,64 @@ def assign_teacher(request):
 
     if request.method == "POST" and form.is_valid():
 
-        assignment = form.save()
+        with transaction.atomic():
 
-        create_audit(
-            request,
-            "TEACHER_ASSIGNED",
-            assignment
-        )
+            assignment = form.save()
+
+            school_class = assignment.school_class
+            year = assignment.academic_year
+            teacher = assignment.teacher
+
+            class_url = (
+                f"{reverse('class_detail', args=[school_class.pk])}"
+                f"?year={year.pk}"
+            )
+
+            # CREATE AUDIT RECORD
+
+            create_audit(
+                request,
+                "TEACHER_ASSIGNED",
+                assignment
+            )
+
+            # NOTIFY ADMINISTRATORS
+
+            dispatch_notification(
+                notify_admins,
+                title="Class Teacher Assigned",
+                message=(
+                    f"A teacher has been assigned to "
+                    f"{school_class.name} for the "
+                    f"{year.name} academic year."
+                ),
+                category=Notification.Category.USER,
+                level=Notification.Level.SUCCESS,
+                actor=request.user,
+                school_class=school_class,
+                academic_year=year,
+                link=reverse("users"),
+                exclude_actor=False
+            )
+
+            # NOTIFY ASSIGNED TEACHER
+
+            dispatch_notification(
+                notify_user,
+                recipient=teacher,
+                title="New Class Assignment",
+                message=(
+                    f"You have been assigned to "
+                    f"{school_class.name} for the "
+                    f"{year.name} academic year."
+                ),
+                category=Notification.Category.USER,
+                level=Notification.Level.INFO,
+                actor=request.user,
+                school_class=school_class,
+                academic_year=year,
+                link=class_url
+            )
 
         messages.success(
             request,
@@ -988,16 +1203,12 @@ def assign_teacher(request):
         return redirect("users")
 
     context = {
-
         "form": form,
-
         "title": "Assign Class Teacher",
-
         "subtitle": (
             "Teacher access is limited to assigned "
             "class and academic year."
         ),
-
     }
 
     return render(
