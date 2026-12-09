@@ -116,3 +116,270 @@ class AuditEvent(models.Model):
     created_at=models.DateTimeField(auto_now_add=True)
     class Meta: ordering=["-created_at"]
     def __str__(self): return f"{self.action} · {self.created_at:%Y-%m-%d %H:%M}"
+
+
+# =========================================================
+# NOTIFICATION MANAGEMENT MODEL
+# DATUS REPORTCONNECT
+# =========================================================
+
+class Notification(models.Model):
+
+    # -----------------------------------------------------
+    # 01. NOTIFICATION CATEGORIES
+    # -----------------------------------------------------
+
+    class Category(models.TextChoices):
+
+        STUDENT = "STUDENT", "Student Management"
+
+        REPORT = "REPORT", "Report Management"
+
+        EMAIL = "EMAIL", "Email Distribution"
+
+        USER = "USER", "User Management"
+
+        ACADEMIC = "ACADEMIC", "Academic Management"
+
+        SECURITY = "SECURITY", "Security"
+
+        SYSTEM = "SYSTEM", "System"
+
+
+    # -----------------------------------------------------
+    # 02. NOTIFICATION PRIORITY LEVELS
+    # -----------------------------------------------------
+
+    class Level(models.TextChoices):
+
+        INFO = "INFO", "Information"
+
+        SUCCESS = "SUCCESS", "Success"
+
+        WARNING = "WARNING", "Warning"
+
+        ERROR = "ERROR", "Error"
+
+
+    # -----------------------------------------------------
+    # 03. NOTIFICATION RECIPIENT
+    # -----------------------------------------------------
+
+    recipient = models.ForeignKey(
+
+        settings.AUTH_USER_MODEL,
+
+        on_delete=models.CASCADE,
+
+        related_name="notifications"
+
+    )
+
+
+    # -----------------------------------------------------
+    # 04. USER WHO TRIGGERED THE NOTIFICATION
+    # -----------------------------------------------------
+
+    actor = models.ForeignKey(
+
+        settings.AUTH_USER_MODEL,
+
+        on_delete=models.SET_NULL,
+
+        null=True,
+
+        blank=True,
+
+        related_name="triggered_notifications"
+
+    )
+
+
+    # -----------------------------------------------------
+    # 05. NOTIFICATION TITLE
+    # -----------------------------------------------------
+
+    title = models.CharField(
+
+        max_length=200
+
+    )
+
+
+    # -----------------------------------------------------
+    # 06. NOTIFICATION MESSAGE
+    # -----------------------------------------------------
+
+    message = models.TextField()
+
+
+    # -----------------------------------------------------
+    # 07. NOTIFICATION CATEGORY
+    # -----------------------------------------------------
+
+    category = models.CharField(
+
+        max_length=20,
+
+        choices=Category.choices,
+
+        default=Category.SYSTEM
+
+    )
+
+
+    # -----------------------------------------------------
+    # 08. NOTIFICATION PRIORITY LEVEL
+    # -----------------------------------------------------
+
+    level = models.CharField(
+
+        max_length=10,
+
+        choices=Level.choices,
+
+        default=Level.INFO
+
+    )
+
+
+    # -----------------------------------------------------
+    # 09. ASSOCIATED SCHOOL CLASS
+    # -----------------------------------------------------
+
+    school_class = models.ForeignKey(
+
+        SchoolClass,
+
+        on_delete=models.SET_NULL,
+
+        null=True,
+
+        blank=True,
+
+        related_name="notifications"
+
+    )
+
+
+    # -----------------------------------------------------
+    # 10. ASSOCIATED ACADEMIC YEAR
+    # -----------------------------------------------------
+
+    academic_year = models.ForeignKey(
+
+        AcademicYear,
+
+        on_delete=models.SET_NULL,
+
+        null=True,
+
+        blank=True,
+
+        related_name="notifications"
+
+    )
+
+
+    # -----------------------------------------------------
+    # 11. NOTIFICATION DESTINATION URL
+    # -----------------------------------------------------
+
+    link = models.CharField(
+
+        max_length=500,
+
+        blank=True,
+
+        default=""
+
+    )
+
+
+    # -----------------------------------------------------
+    # 12. NOTIFICATION READ STATUS
+    # -----------------------------------------------------
+
+    is_read = models.BooleanField(
+
+        default=False
+
+    )
+
+
+    # -----------------------------------------------------
+    # 13. DATE AND TIME NOTIFICATION WAS READ
+    # -----------------------------------------------------
+
+    read_at = models.DateTimeField(
+
+        null=True,
+
+        blank=True
+
+    )
+
+
+    # -----------------------------------------------------
+    # 14. NOTIFICATION CREATION DATE
+    # -----------------------------------------------------
+
+    created_at = models.DateTimeField(
+
+        auto_now_add=True
+
+    )
+
+
+    # -----------------------------------------------------
+    # 15. MODEL CONFIGURATION
+    # -----------------------------------------------------
+
+    class Meta:
+
+        ordering = ["-created_at", "-pk"]
+
+        verbose_name = "Notification"
+
+        verbose_name_plural = "Notifications"
+
+        indexes = [
+
+            models.Index(
+
+                fields=[
+                    "recipient",
+                    "is_read",
+                    "-created_at"
+                ],
+
+                name="notif_rec_read_date_idx"
+
+            ),
+
+            models.Index(
+
+                fields=[
+                    "recipient",
+                    "-created_at"
+                ],
+
+                name="notif_rec_date_idx"
+
+            ),
+
+        ]
+
+
+    # -----------------------------------------------------
+    # 16. NOTIFICATION STRING REPRESENTATION
+    # -----------------------------------------------------
+
+    def __str__(self):
+
+        return f"{self.recipient} - {self.title}"
+
+
+# =========================================================
+# END OF NOTIFICATION MODEL
+# =========================================================
