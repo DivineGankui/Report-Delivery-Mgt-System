@@ -202,7 +202,6 @@ LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/accounts/login/"
 
 
-# =========================================================
 # 16. EMAIL CONFIGURATION
 # GMAIL SMTP - DEVELOPMENT AND TESTING
 # =========================================================
@@ -211,9 +210,7 @@ LOGOUT_REDIRECT_URL = "/accounts/login/"
 # ---------------------------------------------------------
 # 16.1 EMAIL BACKEND
 # ---------------------------------------------------------
-
 EMAIL_BACKEND = os.getenv( "EMAIL_BACKEND","django.core.mail.backends.smtp.EmailBackend")
-
 
 # ---------------------------------------------------------
 # 16.2 GMAIL SMTP SERVER
