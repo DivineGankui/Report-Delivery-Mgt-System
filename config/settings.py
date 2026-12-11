@@ -212,34 +212,20 @@ LOGOUT_REDIRECT_URL = "/accounts/login/"
 # 16.1 EMAIL BACKEND
 # ---------------------------------------------------------
 
-EMAIL_BACKEND = os.getenv(
-    "EMAIL_BACKEND",
-    "django.core.mail.backends.smtp.EmailBackend"
-)
+EMAIL_BACKEND = os.getenv( "EMAIL_BACKEND","django.core.mail.backends.smtp.EmailBackend")
 
 
 # ---------------------------------------------------------
 # 16.2 GMAIL SMTP SERVER
 # ---------------------------------------------------------
-
-EMAIL_HOST = os.getenv(
-    "EMAIL_HOST",
-    "smtp.gmail.com"
-)
-
-EMAIL_PORT = int(
-    os.getenv("EMAIL_PORT", "587")
-)
-
+EMAIL_HOST = os.getenv("EMAIL_HOST","smtp.gmail.com")
+EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
 
 # ---------------------------------------------------------
 # 16.3 EMAIL CONNECTION SECURITY
 # ---------------------------------------------------------
-
 EMAIL_USE_TLS = (
-    os.getenv("EMAIL_USE_TLS", "True").lower() == "true"
-)
-
+    os.getenv("EMAIL_USE_TLS", "True").lower() == "true")
 EMAIL_USE_SSL = False
 
 
@@ -247,15 +233,8 @@ EMAIL_USE_SSL = False
 # 16.4 EMAIL AUTHENTICATION
 # ---------------------------------------------------------
 
-EMAIL_HOST_USER = os.getenv(
-    "EMAIL_HOST_USER",
-    ""
-)
-
-EMAIL_HOST_PASSWORD = os.getenv(
-    "EMAIL_HOST_PASSWORD",
-    ""
-)
+EMAIL_HOST_USER = os.getenv( "EMAIL_HOST_USER","")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD","")
 
 
 # ---------------------------------------------------------
@@ -283,7 +262,5 @@ EMAIL_TIMEOUT = 30
 # =========================================================
 
 SESSION_COOKIE_HTTPONLY = True
-
 CSRF_COOKIE_HTTPONLY = True
-
 X_FRAME_OPTIONS = "DENY"
