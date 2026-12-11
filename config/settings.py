@@ -9,7 +9,9 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-load_dotenv(BASE_DIR / ".env")
+# Load the project's .env file.
+# Give the .env file priority during local development.
+load_dotenv(BASE_DIR / ".env", override=True)
 
 
 # =========================================================
@@ -21,7 +23,9 @@ SECRET_KEY = os.getenv(
     "unsafe-development-key-change-me"
 )
 
-DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() == "true"
+DEBUG = os.getenv(
+    "DJANGO_DEBUG", "True"
+).lower() == "true"
 
 ALLOWED_HOSTS = [
     host.strip()
@@ -98,7 +102,7 @@ TEMPLATES = [
 
 
 # =========================================================
-# 7. WSGI AND ASGI
+# 7. WSGI AND ASGI CONFIGURATION
 # =========================================================
 
 WSGI_APPLICATION = "config.wsgi.application"
@@ -162,16 +166,23 @@ AUTH_PASSWORD_VALIDATORS = [
 # =========================================================
 
 LANGUAGE_CODE = "en-us"
-TIME_ZONE = os.getenv("TIME_ZONE", "Africa/Accra")
+
+TIME_ZONE = os.getenv(
+    "TIME_ZONE",
+    "Africa/Accra"
+)
+
 USE_I18N = True
+
 USE_TZ = True
 
 
 # =========================================================
-# 12. STATIC FILES
+# 12. STATIC FILES CONFIGURATION
 # =========================================================
 
 STATIC_URL = "static/"
+
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
@@ -180,10 +191,11 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 
 # =========================================================
-# 13. MEDIA FILES
+# 13. MEDIA FILES CONFIGURATION
 # =========================================================
 
 MEDIA_URL = "media/"
+
 MEDIA_ROOT = BASE_DIR / "media"
 
 
@@ -197,41 +209,84 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # =========================================================
 # 15. AUTHENTICATION AND REDIRECTION
 # =========================================================
+
 LOGIN_URL = "/accounts/login/"
+
 LOGIN_REDIRECT_URL = "/"
+
 LOGOUT_REDIRECT_URL = "/accounts/login/"
 
 
+# =========================================================
 # 16. EMAIL CONFIGURATION
-# GMAIL SMTP - DEVELOPMENT AND TESTING
+# DATUS REPORT DELIVERY MANAGEMENT SYSTEM
 # =========================================================
 
 
 # ---------------------------------------------------------
 # 16.1 EMAIL BACKEND
 # ---------------------------------------------------------
-EMAIL_BACKEND = os.getenv( "EMAIL_BACKEND","django.core.mail.backends.smtp.EmailBackend")
+
+EMAIL_BACKEND = os.getenv(
+    "EMAIL_BACKEND",
+    "django.core.mail.backends.smtp.EmailBackend"
+)
+
 
 # ---------------------------------------------------------
-# 16.2 GMAIL SMTP SERVER
+# 16.2 SMTP SERVER CONFIGURATION
 # ---------------------------------------------------------
-EMAIL_HOST = os.getenv("EMAIL_HOST","smtp.gmail.com")
-EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
+
+EMAIL_HOST = os.getenv(
+    "EMAIL_HOST",
+    "smtp.gmail.com"
+).strip()
+
+EMAIL_PORT = int(
+    os.getenv("EMAIL_PORT", "587")
+)
+
 
 # ---------------------------------------------------------
 # 16.3 EMAIL CONNECTION SECURITY
 # ---------------------------------------------------------
+
+# ---------------------------------------------------------
+# 16.3 EMAIL CONNECTION SECURITY
+# ---------------------------------------------------------
+
 EMAIL_USE_TLS = (
-    os.getenv("EMAIL_USE_TLS", "True").lower() == "true")
-EMAIL_USE_SSL = False
+    os.getenv("EMAIL_USE_TLS", "True").lower() == "true"
+)
+
+EMAIL_USE_SSL = (
+    os.getenv("EMAIL_USE_SSL", "False").lower() == "true"
+)
+
+
+# Prevent TLS and SSL from being enabled simultaneously
+if EMAIL_USE_TLS and EMAIL_USE_SSL:
+    raise ValueError(
+        "EMAIL_USE_TLS and EMAIL_USE_SSL "
+        "cannot both be enabled."
+    )
 
 
 # ---------------------------------------------------------
 # 16.4 EMAIL AUTHENTICATION
 # ---------------------------------------------------------
 
-EMAIL_HOST_USER = os.getenv( "EMAIL_HOST_USER","")
-EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD","")
+EMAIL_HOST_USER = os.getenv(
+    "EMAIL_HOST_USER",
+    ""
+).strip()
+
+
+# Remove spaces from the Gmail app password
+EMAIL_HOST_PASSWORD = os.getenv(
+    "EMAIL_HOST_PASSWORD",
+    ""
+).replace(" ", "").strip()
 
 
 # ---------------------------------------------------------
@@ -241,7 +296,7 @@ EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD","")
 DEFAULT_FROM_EMAIL = os.getenv(
     "DEFAULT_FROM_EMAIL",
     f"Datus International School <{EMAIL_HOST_USER}>"
-)
+).strip()
 
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
@@ -250,8 +305,9 @@ SERVER_EMAIL = DEFAULT_FROM_EMAIL
 # 16.6 EMAIL CONNECTION TIMEOUT
 # ---------------------------------------------------------
 
-EMAIL_TIMEOUT = 30
-
+EMAIL_TIMEOUT = int(
+    os.getenv("EMAIL_TIMEOUT", "30")
+)
 
 
 # =========================================================
@@ -259,5 +315,7 @@ EMAIL_TIMEOUT = 30
 # =========================================================
 
 SESSION_COOKIE_HTTPONLY = True
+
 CSRF_COOKIE_HTTPONLY = True
+
 X_FRAME_OPTIONS = "DENY"
