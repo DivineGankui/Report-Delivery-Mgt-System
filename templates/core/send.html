@@ -2,6 +2,7 @@
 {% extends "base.html" %}
 {% load static %}
 
+
 <!-- =====================================================
      DATUS REPORTCONNECT
      DATUS INTERNATIONAL SCHOOL
@@ -11,24 +12,32 @@
 ====================================================== -->
 
 
-<!-- 01. PAGE TITLE -->
+<!-- =====================================================
+     01. PAGE TITLE
+====================================================== -->
 
 {% block title %}
+
 Report Distribution | Datus ReportConnect
+
 {% endblock %}
 
 
-<!-- 02. PAGE STYLESHEET -->
+<!-- =====================================================
+     02. PAGE STYLESHEET
+====================================================== -->
 
 {% block extra_css %}
 
 <link rel="stylesheet"
-      href="{% static 'css/send.css' %}?v=2">
+      href="{% static 'css/send.css' %}?v=3">
 
 {% endblock %}
 
 
-<!-- 03. MAIN PAGE CONTENT -->
+<!-- =====================================================
+     03. MAIN PAGE CONTENT
+====================================================== -->
 
 {% block content %}
 
@@ -120,8 +129,19 @@ Report Distribution | Datus ReportConnect
 
             <p>
 
-                Review outstanding student reports and
-                eligible parent email addresses.
+                {% if mode == "selected" %}
+
+                    Review outstanding reports for your
+                    selected students and their eligible
+                    parent email addresses.
+
+                {% else %}
+
+                    Review all outstanding student reports
+                    and eligible parent email addresses
+                    in this class.
+
+                {% endif %}
 
                 Previously successful deliveries are
                 automatically excluded.
@@ -147,7 +167,7 @@ Report Distribution | Datus ReportConnect
     <section class="sd-stats">
 
 
-        <!-- 06.1 ELIGIBLE STUDENTS -->
+        <!-- 06.1 STUDENTS READY -->
 
         <article class="sd-stat-card">
 
@@ -170,7 +190,7 @@ Report Distribution | Datus ReportConnect
         </article>
 
 
-        <!-- 06.2 ELIGIBLE RECIPIENTS -->
+        <!-- 06.2 OUTSTANDING RECIPIENTS -->
 
         <article class="sd-stat-card">
 
@@ -193,7 +213,7 @@ Report Distribution | Datus ReportConnect
         </article>
 
 
-        <!-- 06.3 PREVIOUSLY COMPLETED -->
+        <!-- 06.3 FULLY SENT STUDENTS -->
 
         <article class="sd-stat-card">
 
@@ -235,7 +255,8 @@ Report Distribution | Datus ReportConnect
             <strong>Duplicate Prevention Active.</strong>
 
             Previously successful deliveries for the
-            current report and recipient are excluded.
+            current report and recipient are excluded
+            from this distribution.
 
             Only eligible outstanding emails are
             included below.
@@ -243,6 +264,64 @@ Report Distribution | Datus ReportConnect
         </span>
 
     </div>
+
+
+    <!-- =================================================
+         07A. DISTRIBUTION TESTING MODE
+    ================================================== -->
+
+    {% if test_mode %}
+
+        <div class="sd-warning">
+
+            <i class="fa-solid fa-flask"></i>
+
+            <div>
+
+                <strong>Distribution Testing Mode</strong>
+
+                <p>
+
+                    The system is currently using the
+                    console email backend.
+
+                    No actual emails will be delivered
+                    to parents or guardians.
+
+                    Use dummy student records and sample
+                    reports only, because test deliveries
+                    can still update the delivery history.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="sd-warning">
+
+            <i class="fa-solid fa-lock"></i>
+
+            <div>
+
+                <strong>Live Bulk Distribution Restricted</strong>
+
+                <p>
+
+                    Live bulk email distribution is
+                    temporarily disabled until system
+                    verification and safety testing
+                    are completed.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    {% endif %}
 
 
     <!-- =================================================
@@ -291,21 +370,22 @@ Report Distribution | Datus ReportConnect
 
         <div class="sd-table-wrap">
 
-            <table class="sd-table">
+            <table class="sd-table"
+                   aria-label="Outstanding report distribution">
 
                 <thead>
 
                     <tr>
 
-                        <th>#</th>
+                        <th scope="col">#</th>
 
-                        <th>Student Name</th>
+                        <th scope="col">Student Name</th>
 
-                        <th>Recipients to Send</th>
+                        <th scope="col">Recipients to Send</th>
 
-                        <th>Report Status</th>
+                        <th scope="col">Report Status</th>
 
-                        <th>PDF Attachment</th>
+                        <th scope="col">PDF Attachment</th>
 
                     </tr>
 
@@ -318,7 +398,7 @@ Report Distribution | Datus ReportConnect
                         <tr>
 
 
-                            <!-- ROW NUMBER -->
+                            <!-- STUDENT ROW NUMBER -->
 
                             <td class="sd-row-number">
 
@@ -350,7 +430,7 @@ Report Distribution | Datus ReportConnect
                             </td>
 
 
-                            <!-- ELIGIBLE RECIPIENTS ONLY -->
+                            <!-- OUTSTANDING RECIPIENTS -->
 
                             <td>
 
@@ -381,7 +461,7 @@ Report Distribution | Datus ReportConnect
                             </td>
 
 
-                            <!-- VERIFIED REPORT -->
+                            <!-- VERIFIED REPORT STATUS -->
 
                             <td>
 
@@ -396,7 +476,7 @@ Report Distribution | Datus ReportConnect
                             </td>
 
 
-                            <!-- REPORT ATTACHMENT -->
+                            <!-- PDF ATTACHMENT -->
 
                             <td>
 
@@ -415,7 +495,7 @@ Report Distribution | Datus ReportConnect
                     {% empty %}
 
 
-                        <!-- 08.2 EMPTY DISTRIBUTION -->
+                        <!-- 08.2 EMPTY DISTRIBUTION STATE -->
 
                         <tr>
 
@@ -429,13 +509,20 @@ Report Distribution | Datus ReportConnect
 
                                     </div>
 
-                                    <h3>No outstanding reports ready</h3>
+                                    <h3>
+
+                                        No outstanding reports ready
+
+                                    </h3>
 
                                     <p>
 
-                                        Reports may have already been sent,
-                                        may require verification, or may
-                                        require manual delivery review.
+                                        Reports may have already
+                                        been sent, may require
+                                        verification, may have
+                                        missing recipient addresses,
+                                        or may require manual
+                                        delivery review.
 
                                     </p>
 
@@ -450,7 +537,7 @@ Report Distribution | Datus ReportConnect
 
                                         </a>
 
-                                        <a href="{% url 'reports' %}"
+                                        <a href="{% url 'reports' %}?year={{ year.pk }}"
                                            class="sd-btn sd-btn-secondary">
 
                                             <i class="fa-solid fa-clipboard-check"></i>
@@ -482,313 +569,372 @@ Report Distribution | Datus ReportConnect
          09. DISTRIBUTION FORM
     ================================================== -->
 
-    <form method="POST"
-          class="sd-form"
-          id="distributionForm">
+    {% if ready %}
 
-        {% csrf_token %}
+        <form method="POST"
+              action="{% url 'send_class_reports' school_class.pk %}"
+              class="sd-form"
+              id="distributionForm">
 
-        <input type="hidden"
-               name="year"
-               value="{{ year.pk }}">
+            {% csrf_token %}
 
-        <input type="hidden"
-               name="confirmation_token"
-               value="{{ confirmation_token }}">
 
+            <!-- 09.1 ACADEMIC YEAR -->
 
-        <!-- =============================================
-             10. EMAIL COMPOSITION
-        ============================================== -->
+            <input type="hidden"
+                   name="year"
+                   value="{{ year.pk }}">
 
-        <section class="sd-panel">
 
-            <div class="sd-panel-heading">
+            <!-- 09.2 SIGNED DISTRIBUTION CONFIRMATION -->
 
-                <div class="sd-heading-group">
-
-                    <div class="sd-heading-icon">
-
-                        <i class="fa-solid fa-envelope-open-text"></i>
-
-                    </div>
-
-                    <div>
-
-                        <h2>Email Composition</h2>
-
-                        <p>
-
-                            Customise the message parents
-                            and guardians will receive.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="sd-form-body">
-
-
-                <!-- 10.1 EMAIL SUBJECT -->
-
-                <div class="sd-field">
-
-                    <label for="emailSubject">
-
-                        Email Subject
-
-                        <span class="sd-required">*</span>
-
-                    </label>
-
-                    <div class="sd-input-wrap">
-
-                        <i class="fa-solid fa-heading"></i>
-
-                        <input type="text"
-                               name="subject"
-                               id="emailSubject"
-                               value="{{ subject }}"
-                               maxlength="200"
-                               required>
-
-                    </div>
-
-                    <small>
-
-                        The subject will appear in each
-                        recipient's email inbox.
-
-                    </small>
-
-                </div>
-
-
-                <!-- 10.2 EMAIL MESSAGE -->
-
-                <div class="sd-field">
-
-                    <label for="emailMessage">
-
-                        Email Message
-
-                        <span class="sd-required">*</span>
-
-                    </label>
-
-                    <textarea name="message"
-                              id="emailMessage"
-                              rows="7"
-                              required>{{ message }}</textarea>
-
-                    <small>
-
-                        This message accompanies each
-                        student's individual report.
-
-                    </small>
-
-                </div>
-
-
-                <!-- 10.3 ATTACHMENT INFORMATION -->
-
-                <div class="sd-attachment-note">
-
-                    <div class="sd-attachment-icon">
-
-                        <i class="fa-solid fa-paperclip"></i>
-
-                    </div>
-
-                    <div>
-
-                        <strong>Automatic PDF Attachments</strong>
-
-                        <p>
-
-                            Each recipient will receive
-                            only the verified report
-                            associated with their student.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =============================================
-             11. DISTRIBUTION CONFIRMATION
-        ============================================== -->
-
-        <section class="sd-panel">
-
-            <div class="sd-panel-heading">
-
-                <div class="sd-heading-group">
-
-                    <div class="sd-heading-icon">
-
-                        <i class="fa-solid fa-shield-halved"></i>
-
-                    </div>
-
-                    <div>
-
-                        <h2>Distribution Confirmation</h2>
-
-                        <p>
-
-                            Review the distribution list
-                            before sending.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="sd-form-body">
-
-
-                <!-- 11.1 CONFIRMATION CHECKBOX -->
-
-                <label class="sd-confirmation"
-                       for="confirmSend">
-
-                    <input type="checkbox"
-                           name="confirm_send"
-                           id="confirmSend"
-                           value="yes"
-                           required
-                           {% if not ready %}disabled{% endif %}>
-
-                    <span>
-
-                        <strong>
-
-                            I confirm that I have reviewed
-                            the distribution list.
-
-                        </strong>
-
-                        <small>
-
-                            The listed students, reports
-                            and recipient email addresses
-                            are correct.
-
-                        </small>
-
-                    </span>
-
-                </label>
-
-
-                <!-- 11.2 DISTRIBUTION WARNING -->
-
-                <div class="sd-warning">
-
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-
-                    <div>
-
-                        <strong>Important Distribution Notice</strong>
-
-                        <p>
-
-                            Emails cannot be recalled through
-                            this system once sent.
-
-                            The distribution list must be
-                            reviewed again if the reports,
-                            recipients or delivery statuses
-                            change before confirmation.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <!-- 11.3 MANUAL REVIEW NOTICE -->
-
-                {% if delivery_totals.review_students %}
-
-                    <div class="sd-information">
-
-                        <i class="fa-solid fa-circle-info"></i>
-
-                        <span>
-
-                            {{ delivery_totals.review_students }}
-
-                            student{{ delivery_totals.review_students|pluralize }}
-
-                            in this class require delivery review.
-
-                            Uncertain recipient deliveries
-                            are excluded from automatic sending.
-
-                        </span>
-
-                    </div>
-
-                {% endif %}
-
-            </div>
+            <input type="hidden"
+                   name="confirmation_token"
+                   value="{{ confirmation_token }}">
 
 
             <!-- =========================================
-                 12. FORM ACTIONS
+                 10. EMAIL COMPOSITION
             ========================================== -->
 
-            <div class="sd-form-footer">
+            <section class="sd-panel">
 
-                <a href="{{ class_url }}"
-                   class="sd-btn sd-btn-secondary">
+                <div class="sd-panel-heading">
 
-                    <i class="fa-solid fa-arrow-left"></i>
+                    <div class="sd-heading-group">
 
-                    Back to Class
+                        <div class="sd-heading-icon">
 
-                </a>
+                            <i class="fa-solid fa-envelope-open-text"></i>
 
-                <button type="submit"
-                        class="sd-btn sd-btn-primary sd-send-button"
-                        id="sendButton"
-                        data-ready-count="{{ recipient_count }}"
-                        {% if not ready %}disabled{% endif %}>
+                        </div>
 
-                    <i class="fa-solid fa-paper-plane"></i>
+                        <div>
 
-                    <span id="sendButtonText">
+                            <h2>Email Composition</h2>
 
-                        Confirm &amp; Send
-                        {{ recipient_count }}
-                        Email{{ recipient_count|pluralize }}
+                            <p>
 
-                    </span>
+                                Customise the message parents
+                                and guardians will receive.
 
-                </button>
+                            </p>
 
-            </div>
+                        </div>
 
-        </section>
+                    </div>
 
-    </form>
+                </div>
+
+                <div class="sd-form-body">
+
+
+                    <!-- 10.1 EMAIL SUBJECT -->
+
+                    <div class="sd-field">
+
+                        <label for="emailSubject">
+
+                            Email Subject
+
+                            <span class="sd-required">*</span>
+
+                        </label>
+
+                        <div class="sd-input-wrap">
+
+                            <i class="fa-solid fa-heading"></i>
+
+                            <input type="text"
+                                   name="subject"
+                                   id="emailSubject"
+                                   value="{{ subject }}"
+                                   maxlength="200"
+                                   placeholder="Enter email subject"
+                                   required
+                                   {% if not test_mode %}disabled{% endif %}>
+
+                        </div>
+
+                        <small>
+
+                            The subject will appear in each
+                            recipient's email inbox.
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- 10.2 EMAIL MESSAGE -->
+
+                    <div class="sd-field">
+
+                        <label for="emailMessage">
+
+                            Email Message
+
+                            <span class="sd-required">*</span>
+
+                        </label>
+
+                        <textarea name="message"
+                                  id="emailMessage"
+                                  rows="7"
+                                  placeholder="Enter your email message"
+                                  required
+                                  {% if not test_mode %}disabled{% endif %}>{{ message }}</textarea>
+
+                        <small>
+
+                            This message accompanies each
+                            student's individual report.
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- 10.3 AUTOMATIC PDF ATTACHMENTS -->
+
+                    <div class="sd-attachment-note">
+
+                        <div class="sd-attachment-icon">
+
+                            <i class="fa-solid fa-paperclip"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+
+                                Automatic PDF Attachments
+
+                            </strong>
+
+                            <p>
+
+                                Each email will contain only
+                                the verified assessment report
+                                associated with the respective
+                                student.
+
+                                Recipients are processed
+                                individually.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                 11. DISTRIBUTION CONFIRMATION
+            ========================================== -->
+
+            <section class="sd-panel">
+
+                <div class="sd-panel-heading">
+
+                    <div class="sd-heading-group">
+
+                        <div class="sd-heading-icon">
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h2>Distribution Confirmation</h2>
+
+                            <p>
+
+                                Review the distribution list
+                                before proceeding.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="sd-form-body">
+
+
+                    <!-- 11.1 CONFIRMATION CHECKBOX -->
+
+                    <label class="sd-confirmation"
+                           for="confirmSend">
+
+                        <input type="checkbox"
+                               name="confirm_send"
+                               id="confirmSend"
+                               value="yes"
+                               required
+                               {% if not test_mode %}disabled{% endif %}>
+
+                        <span>
+
+                            <strong>
+
+                                I confirm that I have reviewed
+                                the distribution list.
+
+                            </strong>
+
+                            <small>
+
+                                The listed students, verified
+                                reports and recipient email
+                                addresses are correct.
+
+                                {% if test_mode %}
+
+                                    I confirm that these are
+                                    test records.
+
+                                {% endif %}
+
+                            </small>
+
+                        </span>
+
+                    </label>
+
+
+                    <!-- 11.2 DISTRIBUTION WARNING -->
+
+                    <div class="sd-warning">
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        <div>
+
+                            <strong>
+
+                                Important Distribution Notice
+
+                            </strong>
+
+                            <p>
+
+                                Emails cannot be recalled
+                                through this system once sent.
+
+                                If any report, recipient or
+                                delivery status changes before
+                                confirmation, the distribution
+                                must be reviewed again.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- 11.3 MANUAL DELIVERY REVIEW -->
+
+                    {% if delivery_totals.review_students %}
+
+                        <div class="sd-information">
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            <span>
+
+                                <strong>
+
+                                    Manual Delivery Review
+
+                                </strong>
+
+                                {{ delivery_totals.review_students }}
+
+                                student{{ delivery_totals.review_students|pluralize }}
+
+                                in this class require delivery
+                                review.
+
+                                Uncertain recipient deliveries
+                                are excluded from automatic
+                                sending.
+
+                            </span>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- =====================================
+                     12. FORM ACTIONS
+                ====================================== -->
+
+                <div class="sd-form-footer">
+
+                    <a href="{{ class_url }}"
+                       class="sd-btn sd-btn-secondary">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                        Back to Class
+
+                    </a>
+
+                    <button type="submit"
+                            class="sd-btn sd-btn-primary sd-send-button"
+                            id="sendButton"
+                            data-ready-count="{{ recipient_count }}"
+                            data-test-mode="{{ test_mode|yesno:'true,false' }}"
+                            {% if not ready or not test_mode %}disabled{% endif %}>
+
+                        {% if test_mode %}
+
+                            <i class="fa-solid fa-paper-plane"></i>
+
+                        {% else %}
+
+                            <i class="fa-solid fa-lock"></i>
+
+                        {% endif %}
+
+                        <span id="sendButtonText"
+                              aria-live="polite">
+
+                            {% if test_mode %}
+
+                                Test Distribution
+                                ({{ recipient_count }})
+
+                            {% else %}
+
+                                Distribution Restricted
+
+                            {% endif %}
+
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </form>
+
+    {% endif %}
 
 
     <!-- =================================================
@@ -819,6 +965,10 @@ Report Distribution | Datus ReportConnect
 
     (function () {
 
+        // =================================================
+        // 14.1 RETRIEVE FORM ELEMENTS
+        // =================================================
+
         const form = document.getElementById(
             "distributionForm"
         );
@@ -835,26 +985,41 @@ Report Distribution | Datus ReportConnect
             "sendButtonText"
         );
 
+
         if (!form || !confirmation || !sendButton) {
 
             return;
 
         }
 
+
+        // =================================================
+        // 14.2 DISTRIBUTION CONFIGURATION
+        // =================================================
+
         const readyCount = Number(
             sendButton.dataset.readyCount || 0
         );
 
+        const testMode =
+            sendButton.dataset.testMode === "true";
+
         let submitting = false;
 
 
-        // 14.1 BUTTON AVAILABILITY
+        // =================================================
+        // 14.3 CONTROL SEND BUTTON AVAILABILITY
+        // =================================================
 
         function updateSendButton() {
 
             sendButton.disabled =
 
-                readyCount === 0 ||
+                !testMode ||
+
+                !Number.isFinite(readyCount) ||
+
+                readyCount <= 0 ||
 
                 !confirmation.checked ||
 
@@ -862,22 +1027,37 @@ Report Distribution | Datus ReportConnect
 
         }
 
+
         confirmation.addEventListener(
+
             "change",
+
             updateSendButton
+
         );
+
 
         updateSendButton();
 
 
-        // 14.2 PREVENT ACCIDENTAL DOUBLE SUBMISSION
+        // =================================================
+        // 14.4 PREVENT ACCIDENTAL DOUBLE SUBMISSION
+        // =================================================
 
         form.addEventListener("submit", function (event) {
 
             if (
+
+                !testMode ||
+
                 submitting ||
-                readyCount === 0 ||
+
+                !Number.isFinite(readyCount) ||
+
+                readyCount <= 0 ||
+
                 !confirmation.checked
+
             ) {
 
                 event.preventDefault();
@@ -886,22 +1066,35 @@ Report Distribution | Datus ReportConnect
 
             }
 
+
+            // LOCK THE SUBMIT BUTTON
+
             submitting = true;
 
             sendButton.disabled = true;
 
+            form.setAttribute("aria-busy", "true");
+
+
+            // UPDATE BUTTON TEXT
+
             if (sendButtonText) {
 
                 sendButtonText.textContent =
-                    "Sending Reports...";
+
+                    "Processing Test Distribution...";
 
             }
+
+
+            // DISPLAY LOADING ICON
 
             const icon = sendButton.querySelector("i");
 
             if (icon) {
 
                 icon.className =
+
                     "fa-solid fa-spinner fa-spin";
 
             }
@@ -909,7 +1102,9 @@ Report Distribution | Datus ReportConnect
         });
 
 
-        // 14.3 BROWSER BACK NAVIGATION
+        // =================================================
+        // 14.5 BROWSER BACK NAVIGATION PROTECTION
+        // =================================================
 
         window.addEventListener("pageshow", function (event) {
 
@@ -924,5 +1119,13 @@ Report Distribution | Datus ReportConnect
     })();
 
 </script>
+
+
+<!-- =====================================================
+     END OF REPORT DISTRIBUTION PAGE
+
+     DATUS INTERNATIONAL SCHOOL
+     DATUS REPORTCONNECT
+====================================================== -->
 
 {% endblock %}

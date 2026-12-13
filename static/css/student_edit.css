@@ -1,0 +1,1669 @@
+
+/* =========================================================
+   DATUS REPORTCONNECT
+   DATUS INTERNATIONAL SCHOOL
+
+   FILE: student_edit.css
+   DESCRIPTION: Student information editing interface
+========================================================= */
+
+
+/* =========================================================
+   01. PAGE VARIABLES AND CONTAINER
+========================================================= */
+
+.se-page {
+
+    --se-primary: #2563eb;
+    --se-primary-hover: #1d4ed8;
+    --se-navy: #142943;
+    --se-success: #059669;
+    --se-warning: #d97706;
+    --se-danger: #dc2626;
+
+    --se-panel: var(--panel, #ffffff);
+    --se-soft: var(--panel-soft, #f8fafc);
+    --se-text: var(--text, #172033);
+    --se-muted: var(--muted, #64748b);
+    --se-border: var(--line, #e2e8f0);
+
+    width: 100%;
+    min-width: 0;
+    color: var(--se-text);
+
+    animation: seFadeIn 0.25s ease;
+
+}
+
+.se-page,
+.se-page * {
+
+    box-sizing: border-box;
+
+}
+
+.se-page [hidden] {
+
+    display: none !important;
+
+}
+
+@keyframes seFadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   02. BREADCRUMB NAVIGATION
+========================================================= */
+
+.se-page .se-breadcrumb {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    margin-bottom: 20px;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    color: var(--se-muted);
+
+}
+
+.se-page .se-breadcrumb a {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: var(--se-muted);
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+
+}
+
+.se-page .se-breadcrumb a:hover {
+
+    color: var(--se-primary);
+
+}
+
+.se-page .se-breadcrumb > i {
+
+    font-size: 9px;
+
+}
+
+.se-page .se-breadcrumb > span {
+
+    color: var(--se-text);
+    font-weight: 600;
+
+}
+
+
+/* =========================================================
+   03. PAGE HEADER BANNER
+========================================================= */
+
+.se-page .se-banner {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 28px 30px;
+    margin-bottom: 24px;
+
+    border-radius: 16px;
+
+    background: linear-gradient(
+        115deg,
+        #142943 0%,
+        #1c3c61 65%,
+        #24517d 100%
+    );
+
+    color: #ffffff;
+
+    overflow: hidden;
+
+}
+
+.se-page .se-banner::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 260px;
+    height: 260px;
+
+    right: -70px;
+    top: -140px;
+
+    border: 35px solid rgba(255, 255, 255, 0.04);
+    border-radius: 50%;
+
+    pointer-events: none;
+
+}
+
+.se-page .se-banner-content {
+
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    min-width: 0;
+
+}
+
+.se-page .se-banner-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    flex-shrink: 0;
+
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    color: #bfdbfe;
+
+    font-size: 27px;
+
+}
+
+.se-page .se-banner-label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    color: #93c5fd;
+
+}
+
+.se-page .se-banner h1 {
+
+    margin: 0 0 7px;
+
+    font-size: 25px;
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    color: #ffffff;
+
+}
+
+.se-page .se-banner p {
+
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    color: #cbd5e1;
+
+}
+
+
+/* =========================================================
+   04. BACK TO CLASS BUTTON
+========================================================= */
+
+.se-page .se-banner-back {
+
+    position: relative;
+    z-index: 1;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 11px 16px;
+
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 9px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: background 0.2s ease;
+
+}
+
+.se-page .se-banner-back:hover {
+
+    background: rgba(255, 255, 255, 0.17);
+    color: #ffffff;
+
+}
+
+
+/* =========================================================
+   05. MAIN TWO-COLUMN LAYOUT
+========================================================= */
+
+.se-page .se-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(260px, 300px)
+        minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 24px;
+
+}
+
+.se-page .se-sidebar {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+
+    min-width: 0;
+
+}
+
+.se-page .se-form-panel {
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+}
+
+
+/* =========================================================
+   06. GENERAL CARD DESIGN
+========================================================= */
+
+.se-page .se-card {
+
+    min-width: 0;
+
+    background: var(--se-panel);
+
+    border: 1px solid var(--se-border);
+    border-radius: 14px;
+
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+
+    overflow: hidden;
+
+}
+
+.se-page .se-card-header {
+
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 19px 22px;
+
+    border-bottom: 1px solid var(--se-border);
+
+}
+
+.se-page .se-card-header > i {
+
+    font-size: 16px;
+
+    color: var(--se-primary);
+
+}
+
+.se-page .se-card-header h2 {
+
+    margin: 0;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    color: var(--se-text);
+
+}
+
+
+/* =========================================================
+   07. STUDENT PROFILE
+========================================================= */
+
+.se-page .se-student-profile {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 26px 18px 23px;
+
+    text-align: center;
+
+}
+
+.se-page .se-avatar {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 82px;
+    height: 82px;
+
+    margin-bottom: 16px;
+
+    border-radius: 50%;
+
+    background: #eff6ff;
+    border: 5px solid #dbeafe;
+
+    color: #2563eb;
+
+    font-size: 30px;
+
+}
+
+.se-page .se-student-profile h3 {
+
+    margin: 0 0 7px;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    line-height: 1.5;
+
+    color: var(--se-text);
+
+    overflow-wrap: anywhere;
+
+}
+
+.se-page .se-student-profile > span {
+
+    font-size: 12px;
+
+    color: var(--se-muted);
+
+}
+
+
+/* =========================================================
+   08. STUDENT ACADEMIC DETAILS
+========================================================= */
+
+.se-page .se-profile-details {
+
+    padding: 0 20px 10px;
+
+}
+
+.se-page .se-detail-item {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 15px 0;
+
+    border-top: 1px solid var(--se-border);
+
+}
+
+.se-page .se-detail-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 37px;
+    height: 37px;
+
+    flex-shrink: 0;
+
+    border-radius: 9px;
+
+    background: var(--se-soft);
+
+    color: var(--se-primary);
+
+    font-size: 14px;
+
+}
+
+.se-page .se-detail-item > div:last-child {
+
+    min-width: 0;
+
+}
+
+.se-page .se-detail-item span {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 11px;
+
+    color: var(--se-muted);
+
+}
+
+.se-page .se-detail-item strong {
+
+    display: block;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--se-text);
+
+    overflow-wrap: anywhere;
+
+}
+
+.se-page .se-text-success {
+
+    color: var(--se-success) !important;
+
+}
+
+.se-page .se-text-danger {
+
+    color: var(--se-danger) !important;
+
+}
+
+
+/* =========================================================
+   09. REPORT DISTRIBUTION PANEL
+========================================================= */
+
+.se-page .se-delivery-content {
+
+    padding: 20px;
+
+}
+
+.se-page .se-status {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    max-width: 100%;
+
+    padding: 7px 11px;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+}
+
+.se-page .se-status-success {
+
+    background: #ecfdf5;
+    color: #047857;
+
+}
+
+.se-page .se-status-warning {
+
+    background: #fffbeb;
+    color: #b45309;
+
+}
+
+.se-page .se-status-danger {
+
+    background: #fef2f2;
+    color: #b91c1c;
+
+}
+
+.se-page .se-status-neutral {
+
+    background: var(--se-soft);
+    color: var(--se-muted);
+
+}
+
+
+/* =========================================================
+   10. REPORT DISTRIBUTION STATISTICS
+========================================================= */
+
+.se-page .se-delivery-stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+
+    margin-top: 18px;
+
+}
+
+.se-page .se-delivery-stat {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 16px 10px;
+
+    border: 1px solid var(--se-border);
+    border-radius: 10px;
+
+    background: var(--se-soft);
+
+}
+
+.se-page .se-delivery-stat strong {
+
+    font-size: 25px;
+    font-weight: 700;
+
+    color: var(--se-text);
+
+}
+
+.se-page .se-delivery-stat span {
+
+    font-size: 11px;
+    font-weight: 500;
+
+    color: var(--se-muted);
+
+}
+
+
+/* =========================================================
+   11. RECORD PROTECTION NOTICE
+========================================================= */
+
+.se-page .se-protection {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 17px;
+
+    background: #f0fdf4;
+
+    border: 1px solid #bbf7d0;
+    border-radius: 11px;
+
+}
+
+.se-page .se-protection > i {
+
+    margin-top: 3px;
+
+    font-size: 19px;
+
+    color: #059669;
+
+}
+
+.se-page .se-protection h4 {
+
+    margin: 0 0 6px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    color: #166534;
+
+}
+
+.se-page .se-protection p {
+
+    margin: 0;
+
+    font-size: 11px;
+    line-height: 1.8;
+
+    color: #15803d;
+
+}
+
+
+/* =========================================================
+   12. EDIT STUDENT FORM
+========================================================= */
+
+.se-page .se-edit-form {
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+}
+
+.se-page .se-form-body {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    padding: 25px;
+
+}
+
+.se-page .se-form-section {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid var(--se-border);
+
+}
+
+
+/* =========================================================
+   13. FORM SECTION HEADINGS
+========================================================= */
+
+.se-page .se-section-heading {
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+}
+
+.se-page .se-section-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 41px;
+    height: 41px;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    font-size: 16px;
+
+}
+
+.se-page .se-section-heading h3 {
+
+    margin: 0 0 5px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: var(--se-text);
+
+}
+
+.se-page .se-section-heading p {
+
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    color: var(--se-muted);
+
+}
+
+
+/* =========================================================
+   14. FORM FIELD STRUCTURE
+========================================================= */
+
+.se-page .se-field {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    min-width: 0;
+
+}
+
+.se-page .se-field label {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin: 0;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    color: var(--se-text);
+
+}
+
+.se-page .se-required {
+
+    color: var(--se-danger);
+
+}
+
+.se-page .se-optional {
+
+    padding: 3px 7px;
+
+    border-radius: 4px;
+
+    background: var(--se-soft);
+
+    color: var(--se-muted);
+
+    font-size: 10px;
+    font-weight: 500;
+
+}
+
+.se-page .se-field small {
+
+    display: block;
+
+    font-size: 11px;
+    line-height: 1.7;
+
+    color: var(--se-muted);
+
+}
+
+
+/* =========================================================
+   15. FORM INPUT DESIGN
+========================================================= */
+
+.se-page .se-field input.se-input,
+.se-page .se-field input[type="text"],
+.se-page .se-field input[type="email"] {
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 45px;
+
+    margin: 0;
+    padding: 11px 14px;
+
+    border: 1px solid var(--se-border);
+    border-radius: 8px;
+
+    background: var(--se-panel);
+
+    color: var(--se-text);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+
+    outline: none;
+
+    box-shadow: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+.se-page .se-field input::placeholder {
+
+    color: #94a3b8;
+
+}
+
+.se-page .se-field input:hover {
+
+    border-color: #94a3b8;
+
+}
+
+.se-page .se-field input:focus {
+
+    border-color: var(--se-primary);
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.12);
+
+}
+
+
+/* =========================================================
+   16. ACADEMIC INFORMATION GRID
+========================================================= */
+
+.se-page .se-field-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+}
+
+.se-page .se-readonly {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    min-height: 45px;
+
+    padding: 11px 14px;
+
+    border: 1px solid var(--se-border);
+    border-radius: 8px;
+
+    background: var(--se-soft);
+
+    color: var(--se-muted);
+
+    font-size: 13px;
+
+}
+
+.se-page .se-readonly span {
+
+    overflow-wrap: anywhere;
+
+}
+
+.se-page .se-readonly i {
+
+    flex-shrink: 0;
+
+    font-size: 11px;
+
+    opacity: 0.7;
+
+}
+
+.se-page .se-section-note {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 7px;
+
+    color: var(--se-muted);
+
+    font-size: 11px;
+    line-height: 1.7;
+
+}
+
+.se-page .se-section-note i {
+
+    margin-top: 3px;
+
+}
+
+
+/* =========================================================
+   17. FORM VALIDATION ERRORS
+========================================================= */
+
+.se-page .se-field-error {
+
+    display: block;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    line-height: 1.6;
+
+    color: var(--se-danger);
+
+}
+
+.se-page .se-field input[aria-invalid="true"] {
+
+    border-color: var(--se-danger);
+
+    background: rgba(220, 38, 38, 0.025);
+
+}
+
+.se-page .se-field input[aria-invalid="true"]:focus {
+
+    box-shadow:
+        0 0 0 3px rgba(220, 38, 38, 0.10);
+
+}
+
+.se-page .errorlist {
+
+    margin: 8px 0 0;
+    padding-left: 17px;
+
+    color: inherit;
+
+    font-size: 12px;
+
+}
+
+
+/* =========================================================
+   18. INFORMATION AND ALERT MESSAGES
+========================================================= */
+
+.se-page .se-alert {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 15px 17px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+}
+
+.se-page .se-alert > i {
+
+    flex-shrink: 0;
+
+    margin-top: 3px;
+
+    font-size: 17px;
+
+}
+
+.se-page .se-alert strong {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+}
+
+.se-page .se-alert p {
+
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.7;
+
+}
+
+.se-page .se-alert-info {
+
+    background: #eff6ff;
+    border-color: #bfdbfe;
+
+    color: #1d4ed8;
+
+}
+
+.se-page .se-alert-warning {
+
+    background: #fffbeb;
+    border-color: #fde68a;
+
+    color: #92400e;
+
+}
+
+.se-page .se-alert-danger {
+
+    background: #fef2f2;
+    border-color: #fecaca;
+
+    color: #b91c1c;
+
+}
+
+
+/* =========================================================
+   19. FORM FOOTER
+========================================================= */
+
+.se-page .se-form-footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    padding: 20px 25px;
+
+    border-top: 1px solid var(--se-border);
+
+    background: var(--se-soft);
+
+}
+
+.se-page .se-save-note {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    font-size: 11px;
+    line-height: 1.6;
+
+    color: var(--se-muted);
+
+}
+
+.se-page .se-save-note i {
+
+    color: var(--se-success);
+
+}
+
+.se-page .se-save-note.se-unsaved,
+.se-page .se-save-note.se-unsaved i {
+
+    color: var(--se-warning);
+
+}
+
+
+/* =========================================================
+   20. FORM ACTION BUTTONS
+========================================================= */
+
+.se-page .se-form-actions {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-left: auto;
+
+}
+
+.se-page .se-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 42px;
+
+    padding: 11px 17px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+.se-page .se-btn-primary {
+
+    background: var(--se-primary);
+
+    color: #ffffff;
+
+    box-shadow:
+        0 3px 8px rgba(37, 99, 235, 0.18);
+
+}
+
+.se-page .se-btn-primary:hover {
+
+    background: var(--se-primary-hover);
+
+    color: #ffffff;
+
+}
+
+.se-page .se-btn-secondary {
+
+    background: var(--se-panel);
+
+    border-color: var(--se-border);
+
+    color: var(--se-text);
+
+}
+
+.se-page .se-btn-secondary:hover {
+
+    background: var(--se-soft);
+
+    border-color: #94a3b8;
+
+    color: var(--se-text);
+
+}
+
+.se-page .se-btn:disabled {
+
+    opacity: 0.65;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+
+}
+
+.se-page a:focus-visible,
+.se-page button:focus-visible {
+
+    outline: 2px solid #60a5fa;
+    outline-offset: 3px;
+
+}
+
+
+/* =========================================================
+   21. DARK MODE VARIABLES
+========================================================= */
+
+html[data-theme="dark"] .se-page {
+
+    --se-panel: var(--panel, #1f2937);
+    --se-soft: var(--panel-soft, #253449);
+    --se-text: var(--text, #f8fafc);
+    --se-muted: var(--muted, #9ca3af);
+    --se-border: var(--line, rgba(148, 163, 184, 0.17));
+
+    --se-success: #34d399;
+    --se-warning: #fbbf24;
+    --se-danger: #f87171;
+
+}
+
+
+/* =========================================================
+   22. DARK MODE CARDS AND ICONS
+========================================================= */
+
+html[data-theme="dark"] .se-page .se-card {
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+
+}
+
+html[data-theme="dark"] .se-page .se-banner {
+
+    background: linear-gradient(
+        115deg,
+        #142943,
+        #1e3a5f
+    );
+
+}
+
+html[data-theme="dark"] .se-page .se-avatar {
+
+    background: rgba(37, 99, 235, 0.15);
+
+    border-color: rgba(96, 165, 250, 0.15);
+
+    color: #93c5fd;
+
+}
+
+html[data-theme="dark"] .se-page .se-section-icon {
+
+    background: rgba(37, 99, 235, 0.14);
+
+    color: #60a5fa;
+
+}
+
+html[data-theme="dark"] .se-page .se-card-header > i,
+html[data-theme="dark"] .se-page .se-detail-icon {
+
+    color: #60a5fa;
+
+}
+
+
+/* =========================================================
+   23. DARK MODE STATUS INDICATORS
+========================================================= */
+
+html[data-theme="dark"] .se-page .se-status-success {
+
+    background: rgba(16, 185, 129, 0.12);
+
+    color: #34d399;
+
+}
+
+html[data-theme="dark"] .se-page .se-status-warning {
+
+    background: rgba(245, 158, 11, 0.12);
+
+    color: #fbbf24;
+
+}
+
+html[data-theme="dark"] .se-page .se-status-danger {
+
+    background: rgba(239, 68, 68, 0.12);
+
+    color: #f87171;
+
+}
+
+
+/* =========================================================
+   24. DARK MODE ALERTS AND PROTECTION
+========================================================= */
+
+html[data-theme="dark"] .se-page .se-protection {
+
+    background: rgba(16, 185, 129, 0.08);
+
+    border-color: rgba(16, 185, 129, 0.20);
+
+}
+
+html[data-theme="dark"] .se-page .se-protection h4,
+html[data-theme="dark"] .se-page .se-protection > i {
+
+    color: #34d399;
+
+}
+
+html[data-theme="dark"] .se-page .se-protection p {
+
+    color: #a7f3d0;
+
+}
+
+html[data-theme="dark"] .se-page .se-alert-info {
+
+    background: rgba(37, 99, 235, 0.10);
+
+    border-color: rgba(96, 165, 250, 0.20);
+
+    color: #93c5fd;
+
+}
+
+html[data-theme="dark"] .se-page .se-alert-warning {
+
+    background: rgba(245, 158, 11, 0.08);
+
+    border-color: rgba(245, 158, 11, 0.20);
+
+    color: #fcd34d;
+
+}
+
+html[data-theme="dark"] .se-page .se-alert-danger {
+
+    background: rgba(239, 68, 68, 0.08);
+
+    border-color: rgba(239, 68, 68, 0.20);
+
+    color: #fca5a5;
+
+}
+
+
+/* =========================================================
+   25. DARK MODE FORM INPUTS
+========================================================= */
+
+html[data-theme="dark"] .se-page .se-field input {
+
+    color-scheme: dark;
+
+}
+
+html[data-theme="dark"] .se-page .se-field input:focus {
+
+    border-color: #60a5fa;
+
+    box-shadow:
+        0 0 0 3px rgba(96, 165, 250, 0.10);
+
+}
+
+html[data-theme="dark"] .se-page .se-field input::placeholder {
+
+    color: #64748b;
+
+}
+
+
+/* =========================================================
+   26. SMALL DESKTOP RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 1200px) {
+
+    .se-page .se-layout {
+
+        grid-template-columns:
+            minmax(240px, 270px)
+            minmax(0, 1fr);
+
+        gap: 18px;
+
+    }
+
+    .se-page .se-form-body {
+
+        padding: 22px;
+
+    }
+
+    .se-page .se-form-footer {
+
+        padding: 18px 22px;
+
+    }
+
+}
+
+
+/* =========================================================
+   27. TABLET RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 992px) {
+
+    .se-page .se-layout {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .se-page .se-sidebar {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        align-items: start;
+
+        gap: 16px;
+
+    }
+
+    .se-page .se-protection {
+
+        grid-column: 1 / -1;
+
+    }
+
+    .se-page .se-banner {
+
+        padding: 24px;
+
+    }
+
+}
+
+
+/* =========================================================
+   28. MOBILE RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .se-page .se-breadcrumb {
+
+        font-size: 11px;
+
+        gap: 7px;
+
+    }
+
+    .se-page .se-banner {
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 18px;
+
+        padding: 20px;
+
+        border-radius: 12px;
+
+    }
+
+    .se-page .se-banner-content {
+
+        gap: 13px;
+
+    }
+
+    .se-page .se-banner-icon {
+
+        width: 48px;
+        height: 48px;
+
+        border-radius: 11px;
+
+        font-size: 21px;
+
+    }
+
+    .se-page .se-banner h1 {
+
+        font-size: 19px;
+
+    }
+
+    .se-page .se-banner p {
+
+        font-size: 11px;
+
+    }
+
+    .se-page .se-banner-label {
+
+        font-size: 9px;
+
+    }
+
+    .se-page .se-banner-back {
+
+        width: 100%;
+
+    }
+
+    .se-page .se-sidebar {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .se-page .se-card-header {
+
+        padding: 17px;
+
+    }
+
+    .se-page .se-form-body {
+
+        padding: 18px;
+
+        gap: 20px;
+
+    }
+
+    .se-page .se-field-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+    .se-page .se-form-footer {
+
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 18px;
+
+    }
+
+    .se-page .se-form-actions {
+
+        width: 100%;
+
+        margin-left: 0;
+
+    }
+
+    .se-page .se-form-actions .se-btn {
+
+        flex: 1;
+
+        padding: 11px 10px;
+
+    }
+
+    .se-page .se-field input.se-input,
+    .se-page .se-field input[type="text"],
+    .se-page .se-field input[type="email"] {
+
+        font-size: 16px;
+
+        min-height: 46px;
+
+    }
+
+}
+
+
+/* =========================================================
+   29. ACCESSIBILITY AND REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .se-page,
+    .se-page *,
+    .se-page *::before,
+    .se-page *::after {
+
+        animation: none !important;
+        transition: none !important;
+
+    }
+
+}
+
+
+/* =========================================================
+   END OF STUDENT EDIT STYLESHEET
+
+   DATUS INTERNATIONAL SCHOOL
+   DATUS REPORTCONNECT
+========================================================= */

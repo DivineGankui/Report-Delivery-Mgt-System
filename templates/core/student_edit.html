@@ -1,0 +1,966 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block title %}
+    Edit Student Information | Datus ReportConnect
+{% endblock %}
+
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/student_edit.css' %}?v=1">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="se-page">
+
+    <!-- =================================================
+         01. BREADCRUMB NAVIGATION
+    ================================================== -->
+
+    <nav class="se-breadcrumb">
+
+        <a href="{% url 'dashboard' %}?year={{ year.pk }}">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </a>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <a href="{{ class_url }}">
+            {{ school_class.name }}
+        </a>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <span>Edit Student</span>
+
+    </nav>
+
+
+    <!-- =================================================
+         02. PAGE HEADER
+    ================================================== -->
+
+    <section class="se-banner">
+
+        <div class="se-banner-content">
+
+            <div class="se-banner-icon">
+
+                <i class="fa-solid fa-user-pen"></i>
+
+            </div>
+
+            <div>
+
+                <span class="se-banner-label">
+                    STUDENT MANAGEMENT
+                </span>
+
+                <h1>Edit Student Information</h1>
+
+                <p>
+                    Manage student records and parent
+                    contact information.
+                </p>
+
+            </div>
+
+        </div>
+
+        <a href="{{ class_url }}"
+           class="se-banner-back">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Class
+
+        </a>
+
+    </section>
+
+
+    <!-- =================================================
+         03. MAIN PAGE LAYOUT
+    ================================================== -->
+
+    <div class="se-layout">
+
+
+        <!-- =============================================
+             04. STUDENT PROFILE PANEL
+        ============================================== -->
+
+        <aside class="se-sidebar">
+
+            <section class="se-card">
+
+                <div class="se-card-header">
+
+                    <i class="fa-solid fa-id-card"></i>
+
+                    <h2>Student Profile</h2>
+
+                </div>
+
+
+                <!-- STUDENT AVATAR -->
+
+                <div class="se-student-profile">
+
+                    <div class="se-avatar">
+
+                        <i class="fa-solid fa-user-graduate"></i>
+
+                    </div>
+
+                    <h3>{{ student.full_name }}</h3>
+
+                    <span>Registered Student</span>
+
+                </div>
+
+
+                <!-- STUDENT ACADEMIC DETAILS -->
+
+                <div class="se-profile-details">
+
+                    <div class="se-detail-item">
+
+                        <div class="se-detail-icon">
+
+                            <i class="fa-solid fa-school"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>School Class</span>
+
+                            <strong>
+                                {{ school_class.name }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="se-detail-item">
+
+                        <div class="se-detail-icon">
+
+                            <i class="fa-solid fa-calendar-days"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>Academic Year</span>
+
+                            <strong>{{ year.name }}</strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="se-detail-item">
+
+                        <div class="se-detail-icon">
+
+                            <i class="fa-solid fa-user-check"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>Enrolment Status</span>
+
+                            {% if enrollment.active %}
+
+                                <strong class="se-text-success">
+                                    Active
+                                </strong>
+
+                            {% else %}
+
+                                <strong class="se-text-danger">
+                                    Inactive
+                                </strong>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                 05. REPORT DELIVERY STATUS
+            ========================================== -->
+
+            <section class="se-card">
+
+                <div class="se-card-header">
+
+                    <i class="fa-solid fa-envelope-circle-check"></i>
+
+                    <h2>Report Distribution</h2>
+
+                </div>
+
+                <div class="se-delivery-content">
+
+                    {% if delivery_summary.status == "SENT" %}
+
+                        <span class="se-status se-status-success">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            Sent
+
+                        </span>
+
+                    {% elif delivery_summary.status == "PARTIAL" %}
+
+                        <span class="se-status se-status-warning">
+
+                            <i class="fa-solid fa-circle-half-stroke"></i>
+
+                            Partially Sent
+
+                        </span>
+
+                    {% elif delivery_summary.status == "FAILED" %}
+
+                        <span class="se-status se-status-danger">
+
+                            <i class="fa-solid fa-circle-xmark"></i>
+
+                            Delivery Failed
+
+                        </span>
+
+                    {% elif delivery_summary.status == "REQUIRES_REVIEW" %}
+
+                        <span class="se-status se-status-warning">
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                            Requires Review
+
+                        </span>
+
+                    {% elif delivery_summary.status == "NO_EMAIL" %}
+
+                        <span class="se-status se-status-warning">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            No Valid Email
+
+                        </span>
+
+                    {% elif delivery_summary.status == "NOT_SENT" %}
+
+                        <span class="se-status se-status-neutral">
+
+                            <i class="fa-solid fa-clock"></i>
+
+                            Not Sent
+
+                        </span>
+
+                    {% elif delivery_summary.status == "FILE_ERROR" %}
+
+                        <span class="se-status se-status-danger">
+
+                            <i class="fa-solid fa-file-circle-xmark"></i>
+
+                            Report File Error
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="se-status se-status-neutral">
+
+                            <i class="fa-solid fa-file-circle-exclamation"></i>
+
+                            Report Not Ready
+
+                        </span>
+
+                    {% endif %}
+
+
+                    <div class="se-delivery-stats">
+
+                        <div class="se-delivery-stat">
+
+                            <strong>
+                                {{ delivery_summary.sent_count|default:0 }}
+                            </strong>
+
+                            <span>Sent</span>
+
+                        </div>
+
+                        <div class="se-delivery-stat">
+
+                            <strong>
+                                {{ delivery_summary.unsent_count|default:0 }}
+                            </strong>
+
+                            <span>Outstanding</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                 06. RECORD PROTECTION NOTICE
+            ========================================== -->
+
+            <div class="se-protection">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <div>
+
+                    <h4>Record Protection</h4>
+
+                    <p>
+                        Updating student information will
+                        not delete existing reports,
+                        academic records or previous
+                        email delivery history.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =============================================
+             07. STUDENT EDITING FORM
+        ============================================== -->
+
+        <main class="se-form-panel">
+
+            <form method="post"
+                  id="studentEditForm"
+                  class="se-card se-edit-form">
+
+                {% csrf_token %}
+
+                {% for hidden in form.hidden_fields %}
+                    {{ hidden }}
+                {% endfor %}
+
+
+                <!-- FORM HEADER -->
+
+                <div class="se-card-header">
+
+                    <i class="fa-solid fa-user-pen"></i>
+
+                    <h2>Edit Student Details</h2>
+
+                </div>
+
+
+                <div class="se-form-body">
+
+
+                    <!-- FORM VALIDATION ERRORS -->
+
+                    {% if form.errors %}
+
+                        <div class="se-alert se-alert-danger">
+
+                            <i class="fa-solid fa-circle-exclamation"></i>
+
+                            <div>
+
+                                <strong>
+                                    Unable to save changes.
+                                </strong>
+
+                                <p>
+                                    Please correct the
+                                    highlighted fields.
+                                </p>
+
+                                {{ form.non_field_errors }}
+
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- =================================
+                         08. PERSONAL INFORMATION
+                    ================================== -->
+
+                    <section class="se-form-section">
+
+                        <div class="se-section-heading">
+
+                            <div class="se-section-icon">
+
+                                <i class="fa-solid fa-user"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3>Personal Information</h3>
+
+                                <p>
+                                    Update the student's
+                                    registered full name.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="se-field">
+
+                            <label for="{{ form.full_name.id_for_label }}">
+
+                                Student Full Name
+
+                                <span class="se-required">*</span>
+
+                            </label>
+
+                            {{ form.full_name }}
+
+                            {% for error in form.full_name.errors %}
+
+                                <span class="se-field-error">
+                                    {{ error }}
+                                </span>
+
+                            {% endfor %}
+
+                            <small>
+                                Name changes apply to the
+                                student's identity across
+                                all academic years.
+                            </small>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =================================
+                         09. ACADEMIC INFORMATION
+                    ================================== -->
+
+                    <section class="se-form-section">
+
+                        <div class="se-section-heading">
+
+                            <div class="se-section-icon">
+
+                                <i class="fa-solid fa-graduation-cap"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3>Academic Information</h3>
+
+                                <p>
+                                    Existing academic placement.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="se-field-grid">
+
+                            <div class="se-field">
+
+                                <label>School Class</label>
+
+                                <div class="se-readonly">
+
+                                    <span>
+                                        {{ school_class.name }}
+                                    </span>
+
+                                    <i class="fa-solid fa-lock"></i>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="se-field">
+
+                                <label>Academic Year</label>
+
+                                <div class="se-readonly">
+
+                                    <span>{{ year.name }}</span>
+
+                                    <i class="fa-solid fa-lock"></i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <small class="se-section-note">
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            Class and academic year cannot
+                            be changed from this page.
+
+                        </small>
+
+                    </section>
+
+
+                    <!-- =================================
+                         10. PARENT CONTACT INFORMATION
+                    ================================== -->
+
+                    <section class="se-form-section">
+
+                        <div class="se-section-heading">
+
+                            <div class="se-section-icon">
+
+                                <i class="fa-solid fa-envelope"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h3>Parent Contact Information</h3>
+
+                                <p>
+                                    Manage report delivery
+                                    email addresses.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PRIMARY PARENT EMAIL -->
+
+                        <div class="se-field">
+
+                            <label for="{{ form.parent_email.id_for_label }}">
+
+                                Parent / Guardian Email
+
+                            </label>
+
+                            {{ form.parent_email }}
+
+                            {% for error in form.parent_email.errors %}
+
+                                <span class="se-field-error">
+                                    {{ error }}
+                                </span>
+
+                            {% endfor %}
+
+                            <small>
+                                Primary report delivery address.
+                            </small>
+
+                        </div>
+
+
+                        <!-- SECOND PARENT EMAIL -->
+
+                        <div class="se-field">
+
+                            <label for="{{ form.second_parent_email.id_for_label }}">
+
+                                Second Parent / Guardian Email
+
+                                <span class="se-optional">
+                                    Optional
+                                </span>
+
+                            </label>
+
+                            {{ form.second_parent_email }}
+
+                            {% for error in form.second_parent_email.errors %}
+
+                                <span class="se-field-error">
+                                    {{ error }}
+                                </span>
+
+                            {% endfor %}
+
+                            <small>
+                                Additional report delivery address.
+                            </small>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =================================
+                         11. EMAIL CHANGE NOTICE
+                    ================================== -->
+
+                    <div class="se-alert se-alert-warning"
+                         id="emailChangeNotice"
+                         hidden>
+
+                        <i class="fa-solid fa-envelope-circle-check"></i>
+
+                        <div>
+
+                            <strong>
+                                Parent email information changed
+                            </strong>
+
+                            <p>
+                                Please verify the new email
+                                address belongs to an authorized
+                                parent or guardian.
+                                Saving will not automatically
+                                send any report.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================
+                         12. GENERAL DELIVERY NOTICE
+                    ================================== -->
+
+                    <div class="se-alert se-alert-info">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        <div>
+
+                            <strong>
+                                Intelligent Report Distribution
+                            </strong>
+
+                            <p>
+                                After saving, the system will
+                                recalculate outstanding report
+                                recipients using existing
+                                delivery history.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+                     13. FORM ACTIONS
+                ====================================== -->
+
+                <div class="se-form-footer">
+
+                    <span class="se-save-note"
+                          id="studentEditStatus"
+                          aria-live="polite">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        Changes are recorded in the audit log.
+
+                    </span>
+
+                    <div class="se-form-actions">
+
+                        <a href="{{ class_url }}"
+                           class="se-btn se-btn-secondary">
+
+                            <i class="fa-solid fa-xmark"></i>
+
+                            Cancel
+
+                        </a>
+
+                        <button type="submit"
+                                class="se-btn se-btn-primary"
+                                id="saveStudentButton">
+
+                            <i class="fa-solid fa-floppy-disk"></i>
+
+                            Save Changes
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </main>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // =================================================
+    // 01. STUDENT EDIT FORM ELEMENTS
+    // =================================================
+
+    const form = document.getElementById(
+        "studentEditForm"
+    );
+
+    const nameInput = document.getElementById(
+        "id_full_name"
+    );
+
+    const parentEmail = document.getElementById(
+        "id_parent_email"
+    );
+
+    const secondEmail = document.getElementById(
+        "id_second_parent_email"
+    );
+
+    const emailNotice = document.getElementById(
+        "emailChangeNotice"
+    );
+
+    const saveButton = document.getElementById(
+        "saveStudentButton"
+    );
+
+    const editStatus = document.getElementById(
+        "studentEditStatus"
+    );
+
+    if (
+        !form ||
+        !nameInput ||
+        !parentEmail ||
+        !secondEmail ||
+        !emailNotice ||
+        !saveButton ||
+        !editStatus
+    ) {
+        return;
+    }
+
+
+    // =================================================
+    // 02. STORE ORIGINAL STUDENT INFORMATION
+    // =================================================
+
+    const originalName =
+        "{{ student.full_name|escapejs }}";
+
+    const originalParent =
+        "{{ original_parent_email|escapejs }}";
+
+    const originalSecond =
+        "{{ original_second_parent_email|escapejs }}";
+
+    let hasChanges = false;
+
+    let isSubmitting = false;
+
+
+    // =================================================
+    // 03. DETECT STUDENT INFORMATION CHANGES
+    // =================================================
+
+    function detectChanges() {
+
+        const nameChanged =
+            nameInput.value.trim() !== originalName.trim();
+
+        const parentChanged =
+            parentEmail.value.trim() !== originalParent.trim();
+
+        const secondChanged =
+            secondEmail.value.trim() !== originalSecond.trim();
+
+        const emailChanged =
+            parentChanged || secondChanged;
+
+        hasChanges =
+            nameChanged || emailChanged;
+
+        emailNotice.hidden = !emailChanged;
+
+        if (hasChanges) {
+
+            editStatus.innerHTML =
+                '<i class="fa-solid fa-circle-info"></i> ' +
+                'You have unsaved changes.';
+
+            editStatus.classList.add(
+                "se-unsaved"
+            );
+
+        } else {
+
+            editStatus.innerHTML =
+                '<i class="fa-solid fa-shield-halved"></i> ' +
+                'Changes are recorded in the audit log.';
+
+            editStatus.classList.remove(
+                "se-unsaved"
+            );
+
+        }
+
+    }
+
+
+    // =================================================
+    // 04. MONITOR FORM INPUTS
+    // =================================================
+
+    [
+        nameInput,
+        parentEmail,
+        secondEmail
+
+    ].forEach(function (field) {
+
+        field.addEventListener(
+            "input",
+            detectChanges
+        );
+
+    });
+
+    detectChanges();
+
+
+    // =================================================
+    // 05. PREVENT ACCIDENTAL PAGE EXIT
+    // =================================================
+
+    window.addEventListener(
+        "beforeunload",
+        function (event) {
+
+            if (hasChanges && !isSubmitting) {
+
+                event.preventDefault();
+
+                event.returnValue = "";
+
+            }
+
+        }
+    );
+
+
+    // =================================================
+    // 06. PREVENT MULTIPLE FORM SUBMISSIONS
+    // =================================================
+
+    form.addEventListener(
+        "submit",
+        function (event) {
+
+            if (isSubmitting) {
+
+                event.preventDefault();
+
+                return;
+
+            }
+
+            isSubmitting = true;
+
+            saveButton.disabled = true;
+
+            saveButton.innerHTML =
+                '<i class="fa-solid fa-spinner fa-spin"></i> ' +
+                'Saving Changes...';
+
+        }
+    );
+
+
+    // =================================================
+    // 07. RESTORE BUTTON AFTER BROWSER NAVIGATION
+    // =================================================
+
+    window.addEventListener(
+        "pageshow",
+        function (event) {
+
+            if (event.persisted) {
+
+                isSubmitting = false;
+
+                saveButton.disabled = false;
+
+                saveButton.innerHTML =
+                    '<i class="fa-solid fa-floppy-disk"></i> ' +
+                    'Save Changes';
+
+                detectChanges();
+
+            }
+
+        }
+    );
+
+});
+
+</script>
+
+{% endblock %}

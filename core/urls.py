@@ -49,36 +49,51 @@ urlpatterns = [
         name="class_detail"
     ),
 
+# =========================================================
+# STUDENT MANAGEMENT
+# =========================================================
 
-    # -----------------------------------------------------
-    # 05. STUDENT MANAGEMENT
-    # -----------------------------------------------------
+path(
+    "students/add/",
+    views.student_create,
+    name="student_create"
+),
 
-    path(
-        "students/add/",
-        views.student_create,
-        name="student_create"
-    ),
+path(
+    "students/enrol/",
+    views.student_enrol,
+    name="student_enrol"
+),
 
-    path(
-        "students/enrol/",
-        views.student_enrol,
-        name="student_enrol"
-    ),
+path(
+    "students/import/",
+    views.import_students,
+    name="import_students"
+),
 
-    path(
-        "students/import/",
-        views.import_students,
-        name="import_students"
-    ),
+path(
+    "students/template/",
+    views.download_template,
+    name="download_template"
+),
 
-    path(
-        "students/template/",
-        views.download_template,
-        name="download_template"
-    ),
+path(
+    "students/<int:pk>/edit/",
+    views.student_edit,
+    name="student_edit"
+),
 
+path(
+    "students/<uuid:pk>/delete/",
+    views.student_delete,
+    name="student_delete"
+),
 
+path(
+    "students/<int:pk>/send-report/",
+    views.send_individual_report,
+    name="send_individual_report"
+),
     # -----------------------------------------------------
     # 06. STUDENT PERMANENT DELETION
     # -----------------------------------------------------

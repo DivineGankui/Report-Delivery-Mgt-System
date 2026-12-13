@@ -35,6 +35,7 @@ from django.core.exceptions import PermissionDenied
 from django.db import DatabaseError
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods
+
 # =========================================================
 # 02. MODEL IMPORTS
 # =========================================================
@@ -70,7 +71,10 @@ from .notification_service import (
 # INTELLIGENT REPORT DELIVERY IMPORTS
 # =========================================================
 
+from django.core import signing
+
 from .models import ReportDelivery
+
 from .delivery_service import (
     normalize_email,
     get_parent_recipients,
@@ -81,6 +85,13 @@ from .delivery_service import (
     get_unsent_recipients,
     get_student_delivery_summary,
     get_class_delivery_summary,
+    prepare_student_delivery_plans,
+    create_delivery_batch,
+    send_student_report,
+    send_multiple_student_reports,
+    finalize_delivery_batch,
+    validate_email_content,
+    validate_delivery_access,
 )
 
 
@@ -90,6 +101,7 @@ from .delivery_service import (
 
 from .forms import (
     StudentForm,
+    StudentEditForm,
     EnrollmentForm,
     AcademicYearForm,
     UserCreateForm,
@@ -97,7 +109,6 @@ from .forms import (
     ReportUploadForm,
     ReportReviewForm,
 )
-
 
 # =========================================================
 # 04. DECORATORS AND UTILITIES
@@ -2003,10 +2014,11 @@ def report_review(request, pk):
 
 
 # =========================================================
-# 18. SEND CLASS REPORTS
+# 18. INTELLIGENT CLASS REPORT DISTRIBUTION
 # =========================================================
 
 @login_required
+@require_http_methods(["GET", "POST"])
 def send_class_reports(request, pk):
 
     # -----------------------------------------------------
@@ -2014,11 +2026,8 @@ def send_class_reports(request, pk):
     # -----------------------------------------------------
 
     school_class = get_object_or_404(
-
         SchoolClass,
-
         pk=pk
-
     )
 
     year = get_selected_year(request)
@@ -2026,486 +2035,871 @@ def send_class_reports(request, pk):
     if not year:
 
         messages.error(
-
             request,
-
             "Select an academic year first."
-
         )
 
         return redirect("dashboard")
 
 
     # -----------------------------------------------------
-    # 18.2 VALIDATE TEACHER ACCESS
+    # 18.2 VALIDATE USER ACCESS
     # -----------------------------------------------------
 
     if not teacher_has_access(
-
         request.user,
-
         school_class,
-
         year
-
     ):
 
-        messages.error(
-
-            request,
-
-            "You are not assigned to this class."
-
-        )
-
-        return redirect("dashboard")
+        raise PermissionDenied
 
 
-    # -----------------------------------------------------
-    # 18.3 RETRIEVE ACTIVE ENROLMENTS
-    # -----------------------------------------------------
-
-    enrollments = Enrollment.objects.filter(
-
-        school_class=school_class,
-
-        academic_year=year,
-
-        active=True
-
-    ).select_related(
-
-        "student"
-
-    ).prefetch_related(
-
-        "reports"
-
+    class_url = (
+        f"{reverse('class_detail', args=[school_class.pk])}"
+        f"?year={year.pk}"
     )
 
 
     # -----------------------------------------------------
-    # 18.4 PREPARE VERIFIED REPORTS
+    # 18.3 DEFAULT EMAIL CONTENT
     # -----------------------------------------------------
 
-    ready = []
+    subject = "Academic Assessment Report"
 
-    for enrollment in enrollments:
-
-        report = enrollment.reports.filter(
-
-            status=AcademicReport.Status.VERIFIED
-
-        ).first()
-
-        if report and (
-
-            enrollment.parent_email
-
-            or enrollment.second_parent_email
-
-        ):
-
-            ready.append((
-
-                enrollment,
-
-                report
-
-            ))
+    message = (
+        "Dear Parent/Guardian,\n\n"
+        "Please find attached your child's academic "
+        "assessment report.\n\n"
+        "Kind regards,\n"
+        "Datus International School"
+    )
 
 
-    # -----------------------------------------------------
-    # 18.5 PROCESS EMAIL DELIVERY REQUEST
-    # -----------------------------------------------------
+    # =====================================================
+    # 18.4 PROCESS CONFIRMED DISTRIBUTION
+    # =====================================================
 
     if request.method == "POST":
 
-        subject = request.POST.get(
+        # TEMPORARY TESTING PROTECTION
+        # Prevent real email distribution until testing
+        # and the remaining safety checks are completed.
 
-            "subject",
-
-            "Academic Assessment Report"
-
-        ).strip()
-
-        email_message = request.POST.get(
-
-            "message",
-
-            (
-                "Please find attached your child's "
-                "academic assessment report."
-            )
-
-        ).strip()
-
-
-        # -------------------------------------------------
-        # 18.6 CONFIRM EMAIL DELIVERY
-        # -------------------------------------------------
-
-        if not request.POST.get("confirm_send"):
-
-            messages.error(
-
-                request,
-
-                "Tick the confirmation box before sending."
-
-            )
-
-            return redirect(
-
-                f"{request.path}?year={year.pk}"
-
-            )
-
-
-        # -------------------------------------------------
-        # 18.7 VALIDATE EMAIL SUBJECT AND MESSAGE
-        # -------------------------------------------------
-
-        if (
-
-            not subject
-
-            or len(subject) > 200
-
-            or not email_message
-
+        if settings.EMAIL_BACKEND != (
+            "django.core.mail.backends.console.EmailBackend"
         ):
 
-            messages.error(
-
+            messages.warning(
                 request,
-
-                "Enter a valid subject and email message."
-
+                "Bulk distribution is currently restricted "
+                "to console email testing."
             )
 
-            return redirect(
-
-                f"{request.path}?year={year.pk}"
-
-            )
+            return redirect(class_url)
 
 
-        # -------------------------------------------------
-        # 18.8 VERIFY REPORTS ARE READY
-        # -------------------------------------------------
+        subject = request.POST.get(
+            "subject",
+            ""
+        ).strip()
 
-        if not ready:
+        message = request.POST.get(
+            "message",
+            ""
+        ).strip()
 
-            messages.error(
-
-                request,
-
-                (
-                    "There are no verified reports with "
-                    "parent email addresses ready to send."
-                )
-
-            )
-
-            return redirect(
-
-                f"{request.path}?year={year.pk}"
-
-            )
-
-
-        # -------------------------------------------------
-        # 18.9 CREATE EMAIL BATCH
-        # -------------------------------------------------
-
-        batch = EmailBatch.objects.create(
-
-            academic_year=year,
-
-            school_class=school_class,
-
-            initiated_by=request.user,
-
-            subject=subject,
-
-            message=email_message,
-
-            status=EmailBatch.Status.SENDING
-
+        confirmation_token = request.POST.get(
+            "confirmation_token",
+            ""
         )
 
-        success = 0
-
-        failed = 0
-
 
         # -------------------------------------------------
-        # 18.10 PROCESS STUDENT REPORTS
+        # 18.5 VALIDATE DISTRIBUTION CONFIRMATION
         # -------------------------------------------------
 
-        for enrollment, report in ready:
+        try:
 
-            try:
+            preview = signing.loads(
+                confirmation_token,
+                salt="datus.class.distribution",
+                max_age=900
+            )
 
-                recipients = clean_email_addresses(
+            if (
+                preview["user_id"] != str(request.user.pk)
+                or preview["class_id"] != str(school_class.pk)
+                or preview["year_id"] != str(year.pk)
+            ):
 
-                    enrollment.parent_email,
-
-                    enrollment.second_parent_email
-
+                raise ValidationError(
+                    "The distribution confirmation is invalid."
                 )
 
 
-            # INVALID EMAIL ADDRESS
+            mode = preview["mode"]
 
-            except ValidationError:
+            if mode not in {"unsent", "selected"}:
 
-                recipients = []
-
-                EmailLog.objects.create(
-
-                    batch=batch,
-
-                    report=report,
-
-                    student_name=(
-                        enrollment.student.full_name
-                    ),
-
-                    recipient=(
-
-                        enrollment.parent_email
-
-                        or enrollment.second_parent_email
-
-                    ),
-
-                    status=EmailLog.Status.FAILED,
-
-                    error="Invalid parent email address."
-
+                raise ValidationError(
+                    "Invalid distribution mode."
                 )
 
-                failed += 1
 
-                continue
+            subject, message = validate_email_content(
+                subject,
+                message
+            )
+
+
+            if request.POST.get("confirm_send") != "yes":
+
+                raise ValidationError(
+                    "Please confirm the email distribution."
+                )
+
+
+            approved_plans = preview["plans"]
+
+            if not approved_plans:
+
+                raise ValidationError(
+                    "There are no outstanding reports to send."
+                )
 
 
             # ---------------------------------------------
-            # 18.11 SEND EMAIL TO EACH RECIPIENT
+            # 18.6 RETRIEVE APPROVED STUDENT IDS
             # ---------------------------------------------
 
-            for recipient in recipients:
+            enrollment_ids = [
 
-                log = EmailLog.objects.create(
+                int(item["enrollment_id"])
 
-                    batch=batch,
-
-                    report=report,
-
-                    student_name=(
-                        enrollment.student.full_name
-                    ),
-
-                    recipient=recipient,
-
-                    status=EmailLog.Status.PENDING
-
-                )
-
-                try:
-
-
-                    # READ PDF ATTACHMENT
-
-                    with report.pdf.open("rb") as pdf_file:
-
-                        pdf_content = pdf_file.read()
-
-
-                    # CREATE EMAIL MESSAGE
-
-                    email = EmailMessage(
-
-                        subject=subject,
-
-                        body=email_message,
-
-                        from_email=getattr(
-
-                            settings,
-
-                            "DEFAULT_FROM_EMAIL",
-
-                            None
-
-                        ),
-
-                        to=[recipient]
-
-                    )
-
-
-                    # ATTACH STUDENT REPORT
-
-                    email.attach(
-
-                        report.original_filename
-
-                        or "assessment_report.pdf",
-
-                        pdf_content,
-
-                        "application/pdf"
-
-                    )
-
-
-                    # SEND EMAIL
-
-                    sent_count = email.send(
-                        fail_silently=False
-                    )
-
-                    if sent_count != 1:
-                        raise RuntimeError("Email backend did not confirm sending.")
-
-
-                    # UPDATE SUCCESSFUL EMAIL LOG
-
-                    log.status = EmailLog.Status.SENT
-
-                    log.sent_at = timezone.now()
-
-                    log.save(
-
-                        update_fields=[
-
-                            "status",
-
-                            "sent_at"
-
-                        ]
-
-                    )
-
-                    success += 1
-
-
-                # -----------------------------------------
-                # 18.12 HANDLE EMAIL DELIVERY FAILURE
-                # -----------------------------------------
-
-                except Exception as exc:
-
-                    log.status = EmailLog.Status.FAILED
-
-                    log.error = str(exc)
-
-                    log.save(
-
-                        update_fields=[
-
-                            "status",
-
-                            "error"
-
-                        ]
-
-                    )
-
-                    failed += 1
-
-
-        # -------------------------------------------------
-        # 18.13 UPDATE EMAIL BATCH STATUS
-        # -------------------------------------------------
-
-        if failed == 0:
-
-            batch.status = EmailBatch.Status.COMPLETE
-
-        elif success > 0:
-
-            batch.status = EmailBatch.Status.PARTIAL
-
-        else:
-
-            batch.status = EmailBatch.Status.FAILED
-
-        batch.completed_at = timezone.now()
-
-        batch.save(
-
-            update_fields=[
-
-                "status",
-
-                "completed_at"
+                for item in approved_plans
 
             ]
 
-        )
+
+            # ---------------------------------------------
+            # 18.7 RECHECK CURRENT DELIVERY ELIGIBILITY
+            # ---------------------------------------------
+
+            current_plans = prepare_student_delivery_plans(
+
+                school_class=school_class,
+
+                academic_year=year,
+
+                enrollment_ids=enrollment_ids
+
+            )
+
+
+            current_plan_map = {
+
+                str(item["enrollment"].pk): item
+
+                for item in current_plans
+
+            }
+
+
+            final_plans = []
+
+
+            # ---------------------------------------------
+            # 18.8 VERIFY APPROVED REPORTS AND RECIPIENTS
+            # ---------------------------------------------
+
+            for approved in approved_plans:
+
+                current = current_plan_map.get(
+                    str(approved["enrollment_id"])
+                )
+
+                if current is None:
+
+                    raise ValidationError(
+                        "A student's delivery eligibility "
+                        "has changed. Preview the reports again."
+                    )
+
+
+                if (
+                    str(current["report_id"])
+                    != str(approved["report_id"])
+
+                    or current["fingerprint"]
+                    != approved["fingerprint"]
+
+                    or set(current["recipients"])
+                    != set(approved["recipients"])
+                ):
+
+                    raise ValidationError(
+                        "A report or parent email address "
+                        "has changed. Preview the reports again."
+                    )
+
+
+                final_plans.append({
+
+                    "enrollment": current["enrollment"],
+
+                    "report_id": current["report_id"],
+
+                    "fingerprint": current["fingerprint"],
+
+                    "recipients": approved["recipients"],
+
+                })
 
 
         # -------------------------------------------------
-        # 18.14 CREATE EMAIL DELIVERY AUDIT
+        # 18.9 HANDLE INVALID CONFIRMATIONS
+        # -------------------------------------------------
+
+        except signing.BadSignature:
+
+            messages.error(
+                request,
+                "Your distribution confirmation has expired. "
+                "Please preview the reports again."
+            )
+
+            return redirect(class_url)
+
+
+        except ValidationError as exc:
+
+            for error in exc.messages:
+
+                messages.error(
+                    request,
+                    error
+                )
+
+            return redirect(class_url)
+
+
+        except (KeyError, TypeError, ValueError):
+
+            messages.error(
+                request,
+                "Invalid distribution information."
+            )
+
+            return redirect(class_url)
+
+
+        # -------------------------------------------------
+        # 18.10 CREATE EMAIL DISTRIBUTION BATCH
+        # -------------------------------------------------
+
+        try:
+
+            batch = create_delivery_batch(
+
+                school_class=school_class,
+
+                academic_year=year,
+
+                user=request.user,
+
+                subject=subject,
+
+                message=message
+
+            )
+
+        except ValidationError as exc:
+
+            for error in exc.messages:
+
+                messages.error(request, error)
+
+            return redirect(class_url)
+
+        except DatabaseError:
+
+            notification_logger.exception(
+                "Unable to create distribution batch."
+            )
+
+            messages.error(
+                request,
+                "The distribution could not be started."
+            )
+
+            return redirect(class_url)
+
+
+        result = {
+
+            "sent": 0,
+
+            "failed": 0,
+
+            "skipped": 0,
+
+            "review": 0,
+
+            "students_processed": 0,
+
+        }
+
+
+        # -------------------------------------------------
+        # 18.11 SEND ONLY APPROVED OUTSTANDING REPORTS
+        # -------------------------------------------------
+
+        try:
+
+            delivery_result = send_multiple_student_reports(
+
+                batch=batch,
+
+                user=request.user,
+
+                student_plans=final_plans
+
+            )
+
+            for key in result:
+
+                result[key] = delivery_result.get(
+                    key,
+                    0
+                )
+
+
+        except Exception:
+
+            notification_logger.exception(
+                "Class report distribution interrupted."
+            )
+
+            result["review"] += 1
+
+            messages.warning(
+                request,
+                "Distribution was interrupted. "
+                "Review email history before retrying."
+            )
+
+
+        # -------------------------------------------------
+        # 18.12 RECONCILE EMAIL DELIVERY RESULTS
+        # -------------------------------------------------
+
+        try:
+
+            log_counts = batch.logs.aggregate(
+
+                sent=Count(
+                    "id",
+                    filter=Q(
+                        status=EmailLog.Status.SENT
+                    )
+                ),
+
+                failed=Count(
+                    "id",
+                    filter=Q(
+                        status=EmailLog.Status.FAILED
+                    )
+                ),
+
+                pending=Count(
+                    "id",
+                    filter=Q(
+                        status=EmailLog.Status.PENDING
+                    )
+                )
+
+            )
+
+
+            result["sent"] = max(
+                result["sent"],
+                log_counts["sent"]
+            )
+
+            result["failed"] = max(
+                result["failed"],
+                log_counts["failed"]
+            )
+
+            result["review"] = max(
+                result["review"],
+                log_counts["pending"]
+            )
+
+
+            # FINALISE DISTRIBUTION BATCH
+
+            finalize_delivery_batch(
+                batch,
+                result
+            )
+
+
+        except DatabaseError:
+
+            notification_logger.exception(
+                "Distribution finalisation failed."
+            )
+
+            messages.error(
+                request,
+                "The distribution result could not be "
+                "finalised. Do not retry until the "
+                "administrator reviews the email history."
+            )
+
+            return redirect("email_history")
+
+
+        # -------------------------------------------------
+        # 18.13 CREATE DISTRIBUTION AUDIT RECORD
         # -------------------------------------------------
 
         create_audit(
 
             request,
 
-            "EMAIL_BATCH_SENT",
+            "INTELLIGENT_CLASS_DISTRIBUTION",
 
             (
-                f"{school_class} {year}: "
-                f"{success} sent, {failed} failed"
+                f"Batch: {batch.pk}; "
+                f"Class: {school_class}; "
+                f"Year: {year}; "
+                f"Mode: {mode}; "
+                f"Sent: {result['sent']}; "
+                f"Failed: {result['failed']}; "
+                f"Skipped: {result['skipped']}; "
+                f"Review: {result['review']}"
             )
 
         )
 
 
         # -------------------------------------------------
-        # 18.15 EMAIL DELIVERY NOTIFICATION
+        # 18.14 DETERMINE NOTIFICATION STATUS
         # -------------------------------------------------
 
-        messages.success(
+        if (
 
-            request,
+            result["sent"] > 0
 
-            (
-                f"Email run finished: {success} sent, "
-                f"{failed} failed. Check email history "
-                "for details."
+            and result["failed"] == 0
+
+            and result["review"] == 0
+
+            and result["skipped"] == 0
+
+        ):
+
+            notification_title = (
+                "Report Distribution Completed"
             )
 
+            notification_level = (
+                Notification.Level.SUCCESS
+            )
+
+
+        elif (
+
+            result["sent"] > 0
+
+            or result["review"] > 0
+
+            or result["skipped"] > 0
+
+        ):
+
+            notification_title = (
+                "Report Distribution Requires Attention"
+            )
+
+            notification_level = (
+                Notification.Level.WARNING
+            )
+
+
+        else:
+
+            notification_title = (
+                "Report Distribution Failed"
+            )
+
+            notification_level = (
+                Notification.Level.ERROR
+            )
+
+
+        # -------------------------------------------------
+        # 18.15 AUTOMATIC SYSTEM NOTIFICATION
+        # -------------------------------------------------
+
+        dispatch_notification(
+
+            notify_class_activity,
+
+            school_class=school_class,
+
+            academic_year=year,
+
+            title=notification_title,
+
+            message=(
+
+                f"Report distribution for "
+                f"{school_class} ({year}). "
+
+                f"{result['sent']} accepted by email backend, "
+
+                f"{result['failed']} failed, "
+
+                f"{result['skipped']} skipped, "
+
+                f"{result['review']} require review."
+
+            ),
+
+            category=Notification.Category.EMAIL,
+
+            level=notification_level,
+
+            actor=request.user,
+
+            link=reverse("email_history"),
+
+            exclude_actor=False
+
         )
+
+
+        # -------------------------------------------------
+        # 18.16 DISPLAY DISTRIBUTION RESULTS
+        # -------------------------------------------------
+
+        if result["sent"] > 0:
+
+            messages.success(
+
+                request,
+
+                f"{result['sent']} report email(s) "
+                "accepted by the email backend."
+
+            )
+
+
+        if result["failed"] > 0:
+
+            messages.error(
+
+                request,
+
+                f"{result['failed']} email delivery "
+                "attempt(s) failed."
+
+            )
+
+
+        if result["skipped"] > 0:
+
+            messages.info(
+
+                request,
+
+                f"{result['skipped']} delivery attempt(s) "
+                "were skipped."
+
+            )
+
+
+        if result["review"] > 0:
+
+            messages.warning(
+
+                request,
+
+                f"{result['review']} delivery attempt(s) "
+                "require manual review."
+
+            )
+
 
         return redirect("email_history")
 
 
+    # =====================================================
+    # 18.17 IDENTIFY DISTRIBUTION MODE
+    # =====================================================
+
+    mode = request.GET.get(
+        "mode",
+        "unsent"
+    ).strip().lower()
+
+
+    if mode not in {"unsent", "selected"}:
+
+        messages.error(
+            request,
+            "Invalid report distribution mode."
+        )
+
+        return redirect(class_url)
+
+
+    enrollment_ids = None
+
+
     # -----------------------------------------------------
-    # 18.16 RENDER SEND REPORTS PAGE
+    # 18.18 PROCESS SELECTED STUDENTS
     # -----------------------------------------------------
 
+    if mode == "selected":
+
+        raw_ids = request.GET.getlist(
+            "students"
+        )
+
+        try:
+
+            enrollment_ids = list(
+
+                dict.fromkeys(
+
+                    int(value)
+
+                    for value in raw_ids
+
+                )
+
+            )
+
+            if any(
+                value <= 0
+                for value in enrollment_ids
+            ):
+
+                raise ValueError
+
+        except (TypeError, ValueError):
+
+            messages.error(
+                request,
+                "Invalid student selection."
+            )
+
+            return redirect(class_url)
+
+
+        if not enrollment_ids:
+
+            messages.warning(
+                request,
+                "Select at least one student."
+            )
+
+            return redirect(class_url)
+
+
+        # VALIDATE SELECTED STUDENT MEMBERSHIP
+
+        valid_ids = set(
+
+            Enrollment.objects.filter(
+
+                pk__in=enrollment_ids,
+
+                school_class=school_class,
+
+                academic_year=year,
+
+                active=True
+
+            ).values_list(
+
+                "pk",
+
+                flat=True
+
+            )
+
+        )
+
+
+        if valid_ids != set(enrollment_ids):
+
+            messages.error(
+                request,
+                "One or more selected students do not "
+                "belong to this class and academic year."
+            )
+
+            return redirect(class_url)
+
+
+    # -----------------------------------------------------
+    # 18.19 PREPARE INTELLIGENT DELIVERY PLANS
+    # -----------------------------------------------------
+
+    student_plans = prepare_student_delivery_plans(
+
+        school_class=school_class,
+
+        academic_year=year,
+
+        enrollment_ids=enrollment_ids
+
+    )
+
+
+    # -----------------------------------------------------
+    # 18.20 PREPARE DISTRIBUTION PREVIEW
+    # -----------------------------------------------------
+
+    ready = []
+
+    approved_plans = []
+
+    recipient_count = 0
+
+
+    for plan in student_plans:
+
+        enrollment = plan["enrollment"]
+
+        report = get_verified_report(
+            enrollment
+        )
+
+        if report is None:
+
+            continue
+
+
+        if str(report.pk) != str(plan["report_id"]):
+
+            continue
+
+
+        recipients = list(
+            plan["recipients"]
+        )
+
+
+        if not recipients:
+
+            continue
+
+
+        ready.append({
+
+            "enrollment": enrollment,
+
+            "student": enrollment.student,
+
+            "report": report,
+
+            "recipients": recipients,
+
+            "recipient_count": len(recipients),
+
+        })
+
+
+        approved_plans.append({
+
+            "enrollment_id": str(enrollment.pk),
+
+            "report_id": str(plan["report_id"]),
+
+            "fingerprint": plan["fingerprint"],
+
+            "recipients": recipients,
+
+        })
+
+
+        recipient_count += len(recipients)
+
+
+    # -----------------------------------------------------
+    # 18.21 RETRIEVE CLASS DELIVERY STATISTICS
+    # -----------------------------------------------------
+
+    delivery_summary = get_class_delivery_summary(
+
+        school_class,
+
+        year
+
+    )
+
+    delivery_totals = delivery_summary["totals"]
+
+
+    # -----------------------------------------------------
+    # 18.22 GENERATE SIGNED CONFIRMATION TOKEN
+    # -----------------------------------------------------
+
+    confirmation_token = signing.dumps(
+        {
+            "user_id": str(request.user.pk),
+            "class_id": str(school_class.pk),
+            "year_id": str(year.pk),
+            "mode": mode,
+            "plans": approved_plans,
+
+        },
+
+        salt="datus.class.distribution",
+
+        compress=True
+
+    )
+
+
+    # -----------------------------------------------------
+    # 18.23 PREPARE DISTRIBUTION PAGE CONTEXT
+    # -----------------------------------------------------
     context = {
 
-        "school_class": school_class,
+        "title": (
+            "Send Selected Reports"
+            if mode == "selected"
+            else "Send Unsent Reports"
 
-        "year": year,
-
-        "ready": ready,
-
-        "subject": "Academic Assessment Report",
-
-        "message": (
-            "Please find attached your child's "
-            "academic assessment report."
         ),
 
+        "school_class": school_class,
+        "year": year,
+        "ready": ready,
+        "ready_count": len(ready),
+        "recipient_count": recipient_count,
+        "subject": subject,
+        "message": message,
+        "mode": mode,
+        "class_url": class_url,
+        "delivery_totals": delivery_totals,
+        "confirmation_token": confirmation_token,
+        "is_admin": is_admin(request.user),
+
     }
+
+
+    # -----------------------------------------------------
+    # 18.24 RENDER DISTRIBUTION CONFIRMATION PAGE
+    # -----------------------------------------------------
 
     return render(
 
@@ -2516,6 +2910,11 @@ def send_class_reports(request, pk):
         context
 
     )
+
+
+# =========================================================
+# END OF INTELLIGENT CLASS REPORT DISTRIBUTION
+# =========================================================
 
 # =========================================================
 # 19. EMAIL HISTORY
@@ -3961,8 +4360,449 @@ def send_individual_report(request, pk):
     )
 
 
+
 # =========================================================
 # END OF INDIVIDUAL STUDENT REPORT DISTRIBUTION
+# =========================================================
+
+
+# =========================================================
+# 24. STUDENT INFORMATION EDITING
+# =========================================================
+
+@login_required
+@admin_required
+@require_http_methods(["GET", "POST"])
+def student_edit(request, pk):
+
+    # -----------------------------------------------------
+    # 24.1 VALIDATE ADMINISTRATOR ACCESS
+    # -----------------------------------------------------
+
+    if not is_admin(request.user):
+
+        raise PermissionDenied
+
+
+    # -----------------------------------------------------
+    # 24.2 RETRIEVE STUDENT ENROLMENT
+    # -----------------------------------------------------
+
+    enrollment = get_object_or_404(
+
+        Enrollment.objects.select_related(
+            "student",
+            "school_class",
+            "academic_year"
+        ),
+
+        pk=pk
+
+    )
+
+    student = enrollment.student
+
+    school_class = enrollment.school_class
+
+    year = enrollment.academic_year
+
+    class_url = (
+        f"{reverse('class_detail', args=[school_class.pk])}"
+        f"?year={year.pk}"
+    )
+
+
+    # -----------------------------------------------------
+    # 24.3 PROCESS STUDENT UPDATE
+    # -----------------------------------------------------
+
+    if request.method == "POST":
+
+        try:
+
+            with transaction.atomic():
+
+                # LOCK STUDENT RECORD
+
+                student = get_object_or_404(
+
+                    Student.objects.select_for_update(),
+
+                    pk=student.pk
+
+                )
+
+                # LOCK ENROLMENT RECORD
+
+                enrollment = get_object_or_404(
+
+                    Enrollment.objects.select_for_update(),
+
+                    pk=pk,
+
+                    student=student
+
+                )
+
+                enrollment.student = student
+
+                school_class = enrollment.school_class
+
+                year = enrollment.academic_year
+
+                class_url = (
+                    f"{reverse('class_detail', args=[school_class.pk])}"
+                    f"?year={year.pk}"
+                )
+
+
+                # -----------------------------------------
+                # 24.4 CHECK ACTIVE REPORT DISTRIBUTION
+                # -----------------------------------------
+
+                distribution_active = (
+
+                    student_distribution_active(student)
+
+                    or ReportDelivery.objects.filter(
+
+                        enrollment__student=student,
+
+                        status=ReportDelivery.Status.SENDING
+
+                    ).exists()
+
+                )
+
+                if distribution_active:
+
+                    messages.warning(
+
+                        request,
+
+                        "Student information cannot be "
+                        "updated while report distribution "
+                        "is in progress."
+
+                    )
+
+                    return redirect(
+                        "student_edit",
+                        pk=pk
+                    )
+
+
+                # -----------------------------------------
+                # 24.5 VALIDATE STUDENT EDIT FORM
+                # -----------------------------------------
+
+                form = StudentEditForm(
+
+                    request.POST,
+
+                    enrollment=enrollment
+
+                )
+
+                if form.is_valid():
+
+                    changed_fields = []
+
+                    enrollment_fields = []
+
+
+                    # -------------------------------------
+                    # 24.6 UPDATE STUDENT FULL NAME
+                    # -------------------------------------
+
+                    new_name = form.cleaned_data[
+                        "full_name"
+                    ]
+
+                    if student.full_name != new_name:
+
+                        student.full_name = new_name
+
+                        student.save(
+                            update_fields=["full_name"]
+                        )
+
+                        changed_fields.append(
+                            "Student full name"
+                        )
+
+
+                    # -------------------------------------
+                    # 24.7 UPDATE PRIMARY PARENT EMAIL
+                    # -------------------------------------
+
+                    new_parent_email = form.cleaned_data[
+                        "parent_email"
+                    ]
+
+                    if (
+                        (enrollment.parent_email or "")
+                        != new_parent_email
+                    ):
+
+                        enrollment.parent_email = (
+                            new_parent_email
+                        )
+
+                        enrollment_fields.append(
+                            "parent_email"
+                        )
+
+                        changed_fields.append(
+                            "Parent email"
+                        )
+
+
+                    # -------------------------------------
+                    # 24.8 UPDATE SECOND PARENT EMAIL
+                    # -------------------------------------
+
+                    new_second_email = form.cleaned_data[
+                        "second_parent_email"
+                    ]
+
+                    if (
+                        (enrollment.second_parent_email or "")
+                        != new_second_email
+                    ):
+
+                        enrollment.second_parent_email = (
+                            new_second_email
+                        )
+
+                        enrollment_fields.append(
+                            "second_parent_email"
+                        )
+
+                        changed_fields.append(
+                            "Second parent email"
+                        )
+
+
+                    # -------------------------------------
+                    # 24.9 HANDLE UNCHANGED INFORMATION
+                    # -------------------------------------
+
+                    if not changed_fields:
+
+                        messages.info(
+
+                            request,
+
+                            "No changes were made to "
+                            "the student information."
+
+                        )
+
+                        return redirect(class_url)
+
+
+                    # -------------------------------------
+                    # 24.10 SAVE UPDATED ENROLMENT
+                    # -------------------------------------
+
+                    if enrollment_fields:
+
+                        enrollment.save(
+
+                            update_fields=enrollment_fields
+
+                        )
+
+
+                    # -------------------------------------
+                    # 24.11 CREATE AUDIT RECORD
+                    # -------------------------------------
+
+                    create_audit(
+
+                        request,
+
+                        "STUDENT_INFORMATION_UPDATED",
+
+                        (
+                            f"Student ID: {student.pk}; "
+                            f"Enrollment ID: {enrollment.pk}; "
+                            f"Class: {school_class}; "
+                            f"Academic Year: {year}; "
+                            f"Updated fields: "
+                            f"{', '.join(changed_fields)}"
+                        )
+
+                    )
+
+
+                    # -------------------------------------
+                    # 24.12 AUTOMATIC SYSTEM NOTIFICATION
+                    # -------------------------------------
+
+                    dispatch_notification(
+
+                        notify_class_activity,
+
+                        school_class=school_class,
+
+                        academic_year=year,
+
+                        title="Student Information Updated",
+
+                        message=(
+
+                            f"A student record in "
+                            f"{school_class} ({year}) "
+                            "has been updated."
+
+                        ),
+
+                        category=Notification.Category.STUDENT,
+
+                        level=Notification.Level.INFO,
+
+                        actor=request.user,
+
+                        link=class_url,
+
+                        exclude_actor=True
+
+                    )
+
+
+                    # -------------------------------------
+                    # 24.13 SUCCESS MESSAGE
+                    # -------------------------------------
+
+                    messages.success(
+
+                        request,
+
+                        f"{student.full_name}'s information "
+                        "has been updated successfully."
+
+                    )
+
+
+                    # -------------------------------------
+                    # 24.14 EMAIL CHANGE INFORMATION
+                    # -------------------------------------
+
+                    if enrollment_fields:
+
+                        messages.info(
+
+                            request,
+
+                            "Parent email information has "
+                            "changed. Report delivery "
+                            "eligibility will be recalculated. "
+                            "Previous delivery history "
+                            "has been preserved."
+
+                        )
+
+                    return redirect(class_url)
+
+
+        # -------------------------------------------------
+        # 24.15 HANDLE DATABASE ERRORS
+        # -------------------------------------------------
+
+        except DatabaseError:
+
+            student_logger.exception(
+                "Student information update failed."
+            )
+
+            messages.error(
+
+                request,
+
+                "Student information could not be "
+                "updated. Please try again."
+
+            )
+
+            return redirect(
+                "student_edit",
+                pk=pk
+            )
+
+
+    # -----------------------------------------------------
+    # 24.16 LOAD EXISTING STUDENT INFORMATION
+    # -----------------------------------------------------
+
+    else:
+
+        form = StudentEditForm(
+            enrollment=enrollment
+        )
+
+
+    # -----------------------------------------------------
+    # 24.17 RETRIEVE REPORT DELIVERY SUMMARY
+    # -----------------------------------------------------
+
+    delivery_summary = get_student_delivery_summary(
+        enrollment
+    )
+
+
+    # -----------------------------------------------------
+    # 24.18 STUDENT EDIT PAGE CONTEXT
+    # -----------------------------------------------------
+
+    context = {
+
+        "title": "Edit Student Information",
+
+        "subtitle": (
+            "Manage student and parent contact information."
+        ),
+
+        "form": form,
+        "student": student,
+        "enrollment": enrollment,
+        "school_class": school_class,
+        "year": year,
+        "class_url": class_url,
+        "delivery_summary": delivery_summary,
+        "original_parent_email": (
+            enrollment.parent_email or ""
+        ),
+
+        "original_second_parent_email": (
+            enrollment.second_parent_email or ""
+        ),
+        "is_admin": is_admin(request.user),
+
+    }
+
+
+    # -----------------------------------------------------
+    # 24.19 RENDER STUDENT EDIT PAGE
+    # -----------------------------------------------------
+
+    return render(
+
+        request,
+
+        "core/student_edit.html",
+
+        context
+
+    )
+
+
+# =========================================================
+# END OF VIEWS.PY
+#
+# DATUS INTERNATIONAL SCHOOL
+# DATUS REPORTCONNECT
 # =========================================================
 
 
