@@ -1,0 +1,601 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+
+<!-- =====================================================
+     DATUS REPORTCONNECT
+     DATUS INTERNATIONAL SCHOOL
+
+     FILE: send_individual.html
+     DESCRIPTION: Individual student report distribution
+====================================================== -->
+
+
+<!-- 01. PAGE TITLE -->
+
+{% block title %}
+Send Student Report | Datus ReportConnect
+{% endblock %}
+
+
+<!-- 02. PAGE STYLESHEET -->
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/send_individual.css' %}?v=1">
+
+{% endblock %}
+
+
+<!-- 03. MAIN CONTENT -->
+
+{% block content %}
+
+<div class="si-page">
+
+
+    <!-- =================================================
+         04. BREADCRUMB NAVIGATION
+    ================================================== -->
+
+    <nav class="si-breadcrumb">
+
+        <a href="{% url 'dashboard' %}?year={{ year.pk }}">
+
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+
+        </a>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <a href="{{ class_url }}">
+
+            {{ school_class.name }}
+
+        </a>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <span>Send Report</span>
+
+    </nav>
+
+
+    <!-- =================================================
+         05. PAGE BANNER
+    ================================================== -->
+
+    <section class="si-banner">
+
+        <div class="si-banner-content">
+
+            <div class="si-banner-icon">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+            </div>
+
+            <div>
+
+                <span class="si-eyebrow">
+
+                    REPORT DISTRIBUTION
+
+                </span>
+
+                <h1>Send Student Report</h1>
+
+                <p>
+
+                    Send an assessment report to selected
+                    parent or guardian email addresses.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <a href="{{ class_url }}"
+           class="si-btn si-btn-outline">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Class
+
+        </a>
+
+    </section>
+
+
+    <!-- =================================================
+         06. MAIN DISTRIBUTION LAYOUT
+    ================================================== -->
+
+    <div class="si-layout">
+
+
+        <!-- =============================================
+             07. STUDENT INFORMATION PANEL
+        ============================================== -->
+
+        <aside class="si-sidebar">
+
+            <section class="si-card">
+
+                <div class="si-card-heading">
+
+                    <i class="fa-solid fa-user-graduate"></i>
+
+                    <h2>Student Information</h2>
+
+                </div>
+
+                <div class="si-student-profile">
+
+                    <div class="si-avatar">
+
+                        <i class="fa-solid fa-user-graduate"></i>
+
+                    </div>
+
+                    <h3>{{ student.full_name }}</h3>
+
+                    <span>{{ school_class.name }}</span>
+
+                </div>
+
+                <div class="si-info-row">
+
+                    <span>Academic Year</span>
+
+                    <strong>{{ year }}</strong>
+
+                </div>
+
+                <div class="si-info-row">
+
+                    <span>Report Status</span>
+
+                    <span class="si-badge verified">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        Verified
+
+                    </span>
+
+                </div>
+
+                <div class="si-info-row">
+
+                    <span>Total Recipients</span>
+
+                    <strong>
+
+                        {{ summary.total_recipients }}
+
+                    </strong>
+
+                </div>
+
+                <div class="si-info-row">
+
+                    <span>Previously Sent</span>
+
+                    <strong class="si-success-text">
+
+                        {{ summary.sent_count }}
+
+                    </strong>
+
+                </div>
+
+                <div class="si-info-row">
+
+                    <span>Outstanding</span>
+
+                    <strong>
+
+                        {{ summary.unsent_count }}
+
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                 08. REPORT ATTACHMENT
+            ========================================== -->
+
+            <section class="si-card">
+
+                <div class="si-card-heading">
+
+                    <i class="fa-solid fa-paperclip"></i>
+
+                    <h2>Report Attachment</h2>
+
+                </div>
+
+                <div class="si-attachment">
+
+                    <div class="si-pdf-icon">
+
+                        <i class="fa-solid fa-file-pdf"></i>
+
+                    </div>
+
+                    <div class="si-file-details">
+
+                        <strong>
+
+                            {{ report.original_filename|default:"Assessment Report.pdf" }}
+
+                        </strong>
+
+                        <small>PDF Document</small>
+
+                    </div>
+
+                </div>
+
+                <div class="si-attachment-notice">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    This verified report will be
+                    attached automatically.
+
+                </div>
+
+            </section>
+
+        </aside>
+
+
+        <!-- =============================================
+             09. EMAIL DISTRIBUTION FORM
+        ============================================== -->
+
+        <form method="post"
+              class="si-card si-form">
+
+            {% csrf_token %}
+
+            <input type="hidden"
+                   name="confirmation_token"
+                   value="{{ confirmation_token }}">
+
+
+            <!-- 09.1 FORM HEADING -->
+
+            <div class="si-card-heading">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                <h2>Email Distribution</h2>
+
+            </div>
+
+            <p class="si-description">
+
+                Review the recipient information and
+                email content before sending the report.
+
+            </p>
+
+
+            <!-- =========================================
+                 10. RECIPIENT SELECTION
+            ========================================== -->
+
+            <div class="si-section-heading">
+
+                <h3>
+
+                    <i class="fa-solid fa-users"></i>
+
+                    Select Recipients
+
+                </h3>
+
+                <span>
+
+                    {{ summary.total_recipients }} available
+
+                </span>
+
+            </div>
+
+            <div class="si-recipients">
+
+                {% for recipient in recipients %}
+
+                    <label class="si-recipient">
+
+                        <input type="checkbox"
+                               name="recipients"
+                               value="{{ recipient.email }}"
+
+                               {% if recipient.can_send %}
+                                   checked
+                               {% endif %}
+
+                               {% if not recipient.can_send and not recipient.can_resend %}
+                                   disabled
+                               {% endif %}>
+
+                        <div class="si-recipient-icon">
+
+                            <i class="fa-regular fa-envelope"></i>
+
+                        </div>
+
+                        <div class="si-recipient-details">
+
+                            <strong>{{ recipient.email }}</strong>
+
+                            {% if recipient.status == "SENT" %}
+
+                                <small class="si-success-text">
+
+                                    Already sent — resend optional
+
+                                </small>
+
+                            {% elif recipient.status == "NEW_RECIPIENT" %}
+
+                                <small class="si-blue-text">
+
+                                    New or changed email address
+
+                                </small>
+
+                            {% elif recipient.status == "REPORT_UPDATED" %}
+
+                                <small class="si-blue-text">
+
+                                    Updated report available
+
+                                </small>
+
+                            {% elif recipient.status == "FAILED" %}
+
+                                <small class="si-danger-text">
+
+                                    Previous attempt failed
+
+                                </small>
+
+                            {% elif recipient.status == "SENDING" %}
+
+                                <small class="si-warning-text">
+
+                                    Sending in progress
+
+                                </small>
+
+                            {% elif recipient.status == "UNKNOWN" %}
+
+                                <small class="si-warning-text">
+
+                                    Delivery requires manual review
+
+                                </small>
+
+                            {% elif recipient.status == "LEGACY_REVIEW" %}
+
+                                <small class="si-warning-text">
+
+                                    Historical delivery requires review
+
+                                </small>
+
+                            {% else %}
+
+                                <small class="si-blue-text">
+
+                                    Not sent — ready for distribution
+
+                                </small>
+
+                            {% endif %}
+
+                        </div>
+
+                    </label>
+
+                {% empty %}
+
+                    <div class="si-warning-box">
+
+                        No valid parent email addresses available.
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- =========================================
+                 11. EMAIL SUBJECT
+            ========================================== -->
+
+            <div class="si-field">
+
+                <label for="subject">
+
+                    Email Subject
+
+                    <span>*</span>
+
+                </label>
+
+                <input type="text"
+                       id="subject"
+                       name="subject"
+                       value="{{ subject }}"
+                       maxlength="200"
+                       required>
+
+            </div>
+
+
+            <!-- =========================================
+                 12. EMAIL MESSAGE
+            ========================================== -->
+
+            <div class="si-field">
+
+                <label for="message">
+
+                    Email Message
+
+                    <span>*</span>
+
+                </label>
+
+                <textarea id="message"
+                          name="message"
+                          rows="7"
+                          required>{{ message }}</textarea>
+
+            </div>
+
+
+            <!-- =========================================
+                 13. INTENTIONAL RESEND CONFIRMATION
+            ========================================== -->
+
+            {% if summary.sent_count > 0 %}
+
+                <div class="si-warning-box">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                    <div>
+
+                        <strong>Previously Sent Report</strong>
+
+                        <p>
+
+                            Previously sent recipients are not
+                            selected automatically.
+
+                        </p>
+
+                        <label class="si-confirmation">
+
+                            <input type="checkbox"
+                                   name="confirm_resend"
+                                   value="1">
+
+                            I intentionally want to resend
+                            the report to selected recipients
+                            who have already received it.
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- =========================================
+                 14. FINAL DISTRIBUTION CONFIRMATION
+            ========================================== -->
+
+            <div class="si-confirm-box">
+
+                <label class="si-confirmation">
+
+                    <input type="checkbox"
+                           name="confirm_send"
+                           value="1"
+                           required>
+
+                    <span>
+
+                        I confirm that I have reviewed
+                        the report and selected the
+                        correct parent email addresses.
+
+                    </span>
+
+                </label>
+
+            </div>
+
+
+            <!-- =========================================
+                 15. FORM ACTIONS
+            ========================================== -->
+
+            <div class="si-form-actions">
+
+                <a href="{{ class_url }}"
+                   class="si-btn si-btn-secondary">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        class="si-btn si-btn-primary"
+
+                        {% if not summary.can_send and not summary.sent_count %}
+                            disabled
+                        {% endif %}>
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    Send Report
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- =================================================
+         16. CONFIDENTIALITY NOTICE
+    ================================================== -->
+
+    <div class="si-security-notice">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        <div>
+
+            <strong>Secure Report Distribution</strong>
+
+            <p>
+
+                Student assessment reports contain confidential
+                information. Always verify the recipient email
+                addresses before sending.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

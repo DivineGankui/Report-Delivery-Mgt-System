@@ -1349,5 +1349,397 @@ html[data-theme="dark"]
 
 
 /* =========================================================
+   24. INTELLIGENT EMAIL DISTRIBUTION STATISTICS
+========================================================= */
+
+.class-detail-page .cd-delivery-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0 0 24px;
+}
+
+.class-detail-page .cd-delivery-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 14px;
+    min-width: 0;
+    background: var(--panel, #ffffff);
+    border: 1px solid var(--line, #e2e8f0);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+}
+
+.class-detail-page .cd-delivery-card > div:last-child {
+    min-width: 0;
+}
+
+.class-detail-page .cd-delivery-card span {
+    display: block;
+    color: var(--muted, #64748b);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.class-detail-page .cd-delivery-card h3 {
+    margin: 4px 0;
+    color: var(--text, #172033);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.class-detail-page .cd-delivery-card small {
+    color: var(--muted, #64748b);
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   25. DISTRIBUTION STATISTIC ICONS
+========================================================= */
+
+.class-detail-page .cd-delivery-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 17px;
+}
+
+.class-detail-page .cd-delivery-icon.sent {
+    background: rgba(16, 185, 129, 0.12);
+    color: #059669;
+}
+
+.class-detail-page .cd-delivery-icon.pending {
+    background: rgba(37, 99, 235, 0.12);
+    color: #2563eb;
+}
+
+.class-detail-page .cd-delivery-icon.partial {
+    background: rgba(245, 158, 11, 0.12);
+    color: #d97706;
+}
+
+.class-detail-page .cd-delivery-icon.failed {
+    background: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+}
+
+.class-detail-page .cd-delivery-icon.review {
+    background: rgba(139, 92, 246, 0.12);
+    color: #7c3aed;
+}
+
+
+/* =========================================================
+   26. STUDENT DELIVERY STATUS
+========================================================= */
+
+.class-detail-page .cd-delivery-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.class-detail-page .cd-delivery-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+
+.class-detail-page .cd-delivery-badge.sent {
+    background: rgba(16, 185, 129, 0.12);
+    color: #047857;
+}
+
+.class-detail-page .cd-delivery-badge.pending {
+    background: rgba(37, 99, 235, 0.10);
+    color: #1d4ed8;
+}
+
+.class-detail-page .cd-delivery-badge.partial {
+    background: rgba(245, 158, 11, 0.12);
+    color: #b45309;
+}
+
+.class-detail-page .cd-delivery-badge.failed {
+    background: rgba(239, 68, 68, 0.12);
+    color: #b91c1c;
+}
+
+.class-detail-page .cd-delivery-badge.review {
+    background: rgba(139, 92, 246, 0.12);
+    color: #6d28d9;
+}
+
+.class-detail-page .cd-delivery-badge.neutral {
+    background: rgba(100, 116, 139, 0.12);
+    color: var(--muted, #64748b);
+}
+
+
+/* =========================================================
+   27. RECIPIENT COUNTS AND DELIVERY HINTS
+========================================================= */
+
+.class-detail-page .cd-delivery-count {
+    display: block;
+    color: var(--muted, #64748b);
+    font-size: 11px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.class-detail-page .cd-delivery-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--blue, #2563eb);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   28. INDIVIDUAL STUDENT ACTION BUTTONS
+========================================================= */
+
+.class-detail-page .cd-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.class-detail-page .cd-icon-btn.send,
+.class-detail-page .cd-icon-btn.resend,
+.class-detail-page .cd-icon-btn.review,
+.class-detail-page .cd-icon-btn.unavailable {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
+}
+
+
+/* 28.1 SEND REPORT */
+
+.class-detail-page .cd-icon-btn.send {
+    background: rgba(37, 99, 235, 0.10);
+    color: #2563eb;
+}
+
+.class-detail-page .cd-icon-btn.send:hover {
+    background: #2563eb;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+
+/* 28.2 RESEND REPORT */
+
+.class-detail-page .cd-icon-btn.resend {
+    background: rgba(16, 185, 129, 0.10);
+    color: #059669;
+}
+
+.class-detail-page .cd-icon-btn.resend:hover {
+    background: #059669;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+
+/* 28.3 REVIEW DELIVERY */
+
+.class-detail-page .cd-icon-btn.review {
+    background: rgba(245, 158, 11, 0.12);
+    color: #d97706;
+}
+
+.class-detail-page .cd-icon-btn.review:hover {
+    background: #d97706;
+    color: #ffffff;
+}
+
+
+/* 28.4 DISABLED SEND BUTTON */
+
+.class-detail-page .cd-icon-btn.unavailable {
+    background: var(--panel-soft, #f1f5f9);
+    color: var(--muted, #94a3b8);
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.class-detail-page .cd-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.class-detail-page .cd-icon-btn:focus-visible {
+    outline: 2px solid var(--blue, #2563eb);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   29. DISTRIBUTION INFORMATION NOTICE
+========================================================= */
+
+.class-detail-page .cd-distribution-notice {
+    margin-top: 20px;
+    margin-bottom: 14px;
+    background: rgba(37, 99, 235, 0.06);
+    border-color: rgba(37, 99, 235, 0.18);
+}
+
+.class-detail-page .cd-distribution-notice > i {
+    color: var(--blue, #2563eb);
+}
+
+
+/* =========================================================
+   30. DARK MODE DISTRIBUTION STYLES
+========================================================= */
+
+html[data-theme="dark"] .class-detail-page
+.cd-delivery-badge.sent,
+html[data-theme="dark"] .class-detail-page
+.cd-delivery-icon.sent,
+html[data-theme="dark"] .class-detail-page
+.cd-icon-btn.resend {
+    color: #34d399;
+}
+
+html[data-theme="dark"] .class-detail-page
+.cd-delivery-badge.pending,
+html[data-theme="dark"] .class-detail-page
+.cd-delivery-icon.pending,
+html[data-theme="dark"] .class-detail-page
+.cd-icon-btn.send,
+html[data-theme="dark"] .class-detail-page
+.cd-delivery-hint {
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .class-detail-page
+.cd-delivery-badge.partial,
+html[data-theme="dark"] .class-detail-page
+.cd-delivery-icon.partial,
+html[data-theme="dark"] .class-detail-page
+.cd-icon-btn.review {
+    color: #fbbf24;
+}
+
+html[data-theme="dark"] .class-detail-page
+.cd-delivery-badge.failed,
+html[data-theme="dark"] .class-detail-page
+.cd-delivery-icon.failed {
+    color: #fca5a5;
+}
+
+html[data-theme="dark"] .class-detail-page
+.cd-delivery-badge.review,
+html[data-theme="dark"] .class-detail-page
+.cd-delivery-icon.review {
+    color: #c4b5fd;
+}
+
+html[data-theme="dark"] .class-detail-page
+.cd-icon-btn.send:hover,
+html[data-theme="dark"] .class-detail-page
+.cd-icon-btn.resend:hover,
+html[data-theme="dark"] .class-detail-page
+.cd-icon-btn.review:hover {
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   31. RESPONSIVE DISTRIBUTION LAYOUT
+========================================================= */
+
+@media (max-width: 1300px) {
+
+    .class-detail-page .cd-delivery-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .class-detail-page .cd-delivery-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .class-detail-page .cd-delivery-card {
+        padding: 14px 10px;
+    }
+
+    .class-detail-page .cd-delivery-card h3 {
+        font-size: 22px;
+    }
+
+    .class-detail-page .cd-delivery-icon {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        font-size: 15px;
+    }
+
+    .class-detail-page .cd-table-wrap {
+        overflow-x: auto;
+    }
+
+    .class-detail-page .cd-table {
+        min-width: 950px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .class-detail-page .cd-delivery-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================================
+   END OF INTELLIGENT DISTRIBUTION STYLES
+========================================================= */
+
+
+
+/* =========================================================
    END OF CLASS_DETAIL.CSS
 ========================================================= */

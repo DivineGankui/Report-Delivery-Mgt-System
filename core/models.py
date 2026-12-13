@@ -383,3 +383,231 @@ class Notification(models.Model):
 # =========================================================
 # END OF NOTIFICATION MODEL
 # =========================================================
+
+
+# =========================================================
+# REPORT DELIVERY TRACKING MODEL
+# DATUS REPORTCONNECT
+# =========================================================
+
+class ReportDelivery(models.Model):
+
+    # -----------------------------------------------------
+    # 01. DELIVERY STATUS
+    # -----------------------------------------------------
+
+    class Status(models.TextChoices):
+
+        PENDING = "PENDING", "Pending"
+
+        SENDING = "SENDING", "Sending"
+
+        SENT = "SENT", "Sent to mail server"
+
+        FAILED = "FAILED", "Failed"
+
+        UNKNOWN = "UNKNOWN", "Requires confirmation"
+
+
+    # -----------------------------------------------------
+    # 02. ASSOCIATED ACADEMIC REPORT
+    # -----------------------------------------------------
+
+    report = models.ForeignKey(
+        AcademicReport,
+        on_delete=models.CASCADE,
+        related_name="deliveries"
+    )
+
+
+    # -----------------------------------------------------
+    # 03. STUDENT ENROLMENT
+    # -----------------------------------------------------
+
+    enrollment = models.ForeignKey(
+        Enrollment,
+        on_delete=models.CASCADE,
+        related_name="report_deliveries"
+    )
+
+
+    # -----------------------------------------------------
+    # 04. PARENT OR GUARDIAN EMAIL ADDRESS
+    # -----------------------------------------------------
+
+    recipient = models.EmailField(
+        max_length=254
+    )
+
+
+    # -----------------------------------------------------
+    # 05. REPORT CONTENT FINGERPRINT
+    # -----------------------------------------------------
+
+    report_fingerprint = models.CharField(
+        max_length=64
+    )
+
+
+    # -----------------------------------------------------
+    # 06. CURRENT DELIVERY STATUS
+    # -----------------------------------------------------
+
+    status = models.CharField(
+        max_length=12,
+        choices=Status.choices,
+        default=Status.PENDING
+    )
+
+
+    # -----------------------------------------------------
+    # 07. USER WHO INITIATED THE LATEST ATTEMPT
+    # -----------------------------------------------------
+
+    sent_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="report_deliveries"
+    )
+
+
+    # -----------------------------------------------------
+    # 08. NUMBER OF SENDING ATTEMPTS
+    # -----------------------------------------------------
+
+    attempt_count = models.PositiveIntegerField(
+        default=0
+    )
+
+
+    # -----------------------------------------------------
+    # 09. FIRST SUCCESSFUL SEND
+    # -----------------------------------------------------
+
+    first_sent_at = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+
+    # -----------------------------------------------------
+    # 10. MOST RECENT SUCCESSFUL SEND
+    # -----------------------------------------------------
+
+    last_sent_at = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+
+    # -----------------------------------------------------
+    # 11. MOST RECENT SENDING ATTEMPT
+    # -----------------------------------------------------
+
+    last_attempt_at = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+
+    # -----------------------------------------------------
+    # 12. DELIVERY ERROR INFORMATION
+    # -----------------------------------------------------
+
+    last_error = models.TextField(
+        blank=True,
+        default=""
+    )
+
+
+    # -----------------------------------------------------
+    # 13. RECORD CREATION DATE
+    # -----------------------------------------------------
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+
+    # -----------------------------------------------------
+    # 14. RECORD UPDATE DATE
+    # -----------------------------------------------------
+
+    updated_at = models.DateTimeField(
+        auto_now=True
+    )
+
+
+    # -----------------------------------------------------
+    # 15. MODEL CONFIGURATION
+    # -----------------------------------------------------
+
+    class Meta:
+
+        ordering = ["-updated_at", "-pk"]
+
+        verbose_name = "Report Delivery"
+
+        verbose_name_plural = "Report Deliveries"
+
+        constraints = [
+
+            models.UniqueConstraint(
+                fields=[
+                    "report",
+                    "enrollment",
+                    "recipient",
+                    "report_fingerprint"
+                ],
+                name="unique_report_delivery"
+            ),
+
+        ]
+
+        indexes = [
+
+            models.Index(
+                fields=["report", "status"],
+                name="delivery_report_status_idx"
+            ),
+
+            models.Index(
+                fields=["enrollment", "status"],
+                name="delivery_enrol_status_idx"
+            ),
+
+            models.Index(
+                fields=["recipient", "status"],
+                name="delivery_email_status_idx"
+            ),
+
+        ]
+
+
+    # -----------------------------------------------------
+    # 16. PREVIOUS SUCCESSFUL DISTRIBUTION CHECK
+    # -----------------------------------------------------
+
+    @property
+    def has_been_sent(self):
+
+        return self.last_sent_at is not None
+
+
+    # -----------------------------------------------------
+    # 17. MODEL STRING REPRESENTATION
+    # -----------------------------------------------------
+
+    def __str__(self):
+
+        return (
+            f"Report {self.report_id} - "
+            f"{self.get_status_display()}"
+        )
+
+
+# =========================================================
+# END OF REPORT DELIVERY TRACKING MODEL
+# =========================================================

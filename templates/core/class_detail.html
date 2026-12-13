@@ -9,7 +9,7 @@
      IB PYP REPORT MANAGEMENT SYSTEM
 
      FILE: class_detail.html
-     DESCRIPTION: Class and student management
+     DESCRIPTION: Class, student and report distribution
 ====================================================== -->
 
 
@@ -29,7 +29,7 @@
 {% block extra_css %}
 
 <link rel="stylesheet"
-      href="{% static 'css/class_detail.css' %}?v=2">
+      href="{% static 'css/class_detail.css' %}?v=4">
 
 {% endblock %}
 
@@ -111,9 +111,7 @@
         </div>
 
 
-        <!-- =============================================
-             05.1 CLASS ACTION BUTTONS
-        ============================================== -->
+        <!-- 05.1 CLASS ACTION BUTTONS -->
 
         <div class="cd-banner-actions">
 
@@ -135,14 +133,18 @@
 
             </a>
 
-            <a class="cd-btn cd-btn-primary"
-               href="{% url 'send_class_reports' school_class.pk %}?year={{ year.pk }}">
+            <!-- BULK DISTRIBUTION TEMPORARILY DISABLED -->
+
+            <button type="button"
+                    class="cd-btn cd-btn-primary"
+                    title="Bulk distribution upgrade in progress"
+                    disabled>
 
                 <i class="fa-solid fa-paper-plane"></i>
 
-                Review &amp; Send Reports
+                Send Unsent Reports
 
-            </a>
+            </button>
 
         </div>
 
@@ -156,9 +158,7 @@
     <section class="cd-stats">
 
 
-        <!-- =============================================
-             06.1 ENROLLED STUDENTS
-        ============================================== -->
+        <!-- 06.1 ENROLLED STUDENTS -->
 
         <article class="cd-stat-card">
 
@@ -172,18 +172,14 @@
 
                 <span>Enrolled Students</span>
 
-                <h2>
-                    {{ total_students|default_if_none:"—" }}
-                </h2>
+                <h2>{{ total_students|default_if_none:"0" }}</h2>
 
             </div>
 
         </article>
 
 
-        <!-- =============================================
-             06.2 UPLOADED REPORTS
-        ============================================== -->
+        <!-- 06.2 UPLOADED REPORTS -->
 
         <article class="cd-stat-card">
 
@@ -197,18 +193,14 @@
 
                 <span>Uploaded Reports</span>
 
-                <h2>
-                    {{ total_reports|default_if_none:"—" }}
-                </h2>
+                <h2>{{ total_reports|default_if_none:"0" }}</h2>
 
             </div>
 
         </article>
 
 
-        <!-- =============================================
-             06.3 VERIFIED REPORTS
-        ============================================== -->
+        <!-- 06.3 VERIFIED REPORTS -->
 
         <article class="cd-stat-card">
 
@@ -222,9 +214,7 @@
 
                 <span>Verified Reports</span>
 
-                <h2>
-                    {{ verified_reports|default_if_none:"—" }}
-                </h2>
+                <h2>{{ verified_reports|default_if_none:"0" }}</h2>
 
             </div>
 
@@ -234,15 +224,137 @@
 
 
     <!-- =================================================
-         07. STUDENT MANAGEMENT PANEL
+         07. EMAIL DISTRIBUTION STATISTICS
+    ================================================== -->
+
+    <section class="cd-delivery-stats">
+
+
+        <!-- 07.1 SUCCESSFULLY SENT -->
+
+        <article class="cd-delivery-card">
+
+            <div class="cd-delivery-icon sent">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+            </div>
+
+            <div>
+
+                <span>Fully Sent</span>
+
+                <h3>{{ sent_students|default:"0" }}</h3>
+
+                <small>Students</small>
+
+            </div>
+
+        </article>
+
+
+        <!-- 07.2 OUTSTANDING DISTRIBUTION -->
+
+        <article class="cd-delivery-card">
+
+            <div class="cd-delivery-icon pending">
+
+                <i class="fa-solid fa-envelope-open-text"></i>
+
+            </div>
+
+            <div>
+
+                <span>Ready to Send</span>
+
+                <h3>{{ sendable_students|default:"0" }}</h3>
+
+                <small>Students</small>
+
+            </div>
+
+        </article>
+
+
+        <!-- 07.3 PARTIALLY SENT -->
+
+        <article class="cd-delivery-card">
+
+            <div class="cd-delivery-icon partial">
+
+                <i class="fa-solid fa-circle-half-stroke"></i>
+
+            </div>
+
+            <div>
+
+                <span>Partially Sent</span>
+
+                <h3>{{ partial_students|default:"0" }}</h3>
+
+                <small>Students</small>
+
+            </div>
+
+        </article>
+
+
+        <!-- 07.4 FAILED DISTRIBUTION -->
+
+        <article class="cd-delivery-card">
+
+            <div class="cd-delivery-icon failed">
+
+                <i class="fa-solid fa-circle-xmark"></i>
+
+            </div>
+
+            <div>
+
+                <span>Failed</span>
+
+                <h3>{{ failed_students|default:"0" }}</h3>
+
+                <small>Students</small>
+
+            </div>
+
+        </article>
+
+
+        <!-- 07.5 MANUAL REVIEW -->
+
+        <article class="cd-delivery-card">
+
+            <div class="cd-delivery-icon review">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+            </div>
+
+            <div>
+
+                <span>Requires Review</span>
+
+                <h3>{{ review_students|default:"0" }}</h3>
+
+                <small>Students</small>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- =================================================
+         08. STUDENT MANAGEMENT PANEL
     ================================================== -->
 
     <section class="cd-student-panel">
 
 
-        <!-- =============================================
-             07.1 PANEL HEADING
-        ============================================== -->
+        <!-- 08.1 PANEL HEADING -->
 
         <div class="cd-panel-heading">
 
@@ -258,8 +370,8 @@
 
                 <p>
 
-                    Manage enrolled students and
-                    assessment reports.
+                    Manage students, assessment reports
+                    and individual email distribution.
 
                 </p>
 
@@ -284,9 +396,9 @@
         </div>
 
 
-        <!-- =============================================
-             08. STUDENT SEARCH
-        ============================================== -->
+        <!-- =================================================
+             09. STUDENT SEARCH
+        ================================================== -->
 
         <form method="GET"
               class="cd-search">
@@ -314,9 +426,6 @@
 
             </button>
 
-
-            <!-- CLEAR SEARCH -->
-
             {% if q %}
 
                 <a class="cd-btn cd-btn-secondary"
@@ -333,16 +442,16 @@
         </form>
 
 
-        <!-- =============================================
-             09. STUDENT RECORDS TABLE
-        ============================================== -->
+        <!-- =================================================
+             10. STUDENT RECORDS TABLE
+        ================================================== -->
 
         <div class="cd-table-wrap">
 
             <table class="cd-table">
 
 
-                <!-- 09.1 TABLE HEADINGS -->
+                <!-- 10.1 TABLE HEADINGS -->
 
                 <thead>
 
@@ -358,18 +467,14 @@
 
                         <th>Distribution</th>
 
-                        {% if is_admin %}
-
-                            <th>Actions</th>
-
-                        {% endif %}
+                        <th>Actions</th>
 
                     </tr>
 
                 </thead>
 
 
-                <!-- 09.2 TABLE CONTENT -->
+                <!-- 10.2 TABLE CONTENT -->
 
                 <tbody>
 
@@ -378,9 +483,7 @@
                         <tr>
 
 
-                            <!-- =========================
-                                 09.3 STUDENT NAME
-                            ========================== -->
+                            <!-- 10.3 STUDENT NAME -->
 
                             <td>
 
@@ -403,9 +506,7 @@
                             </td>
 
 
-                            <!-- =========================
-                                 09.4 PARENT EMAIL
-                            ========================== -->
+                            <!-- 10.4 PARENT EMAIL -->
 
                             <td>
 
@@ -414,9 +515,7 @@
                             </td>
 
 
-                            <!-- =========================
-                                 09.5 SECOND PARENT EMAIL
-                            ========================== -->
+                            <!-- 10.5 SECOND PARENT EMAIL -->
 
                             <td>
 
@@ -425,9 +524,7 @@
                             </td>
 
 
-                            <!-- =========================
-                                 09.6 REPORT STATUS
-                            ========================== -->
+                            <!-- 10.6 REPORT STATUS -->
 
                             <td>
 
@@ -457,37 +554,257 @@
 
 
                             <!-- =========================
-                                 09.7 EMAIL DISTRIBUTION
+                                 10.7 DISTRIBUTION STATUS
                             ========================== -->
 
                             <td>
 
-                                <span class="cd-distribution"
-                                      title="Successfully sent emails">
+                                <div class="cd-delivery-cell">
 
-                                    <i class="fa-regular fa-envelope"></i>
 
-                                    {{ e.sent_email_count|default_if_none:"0" }}
+                                    <!-- SUCCESSFULLY SENT -->
 
-                                </span>
+                                    {% if e.delivery_status == "SENT" %}
+
+                                        <span class="cd-delivery-badge sent">
+
+                                            <i class="fa-solid fa-circle-check"></i>
+
+                                            Sent
+
+                                        </span>
+
+
+                                    <!-- PARTIALLY SENT -->
+
+                                    {% elif e.delivery_status == "PARTIAL" %}
+
+                                        <span class="cd-delivery-badge partial">
+
+                                            <i class="fa-solid fa-circle-half-stroke"></i>
+
+                                            Partially Sent
+
+                                        </span>
+
+
+                                    <!-- NOT SENT -->
+
+                                    {% elif e.delivery_status == "NOT_SENT" %}
+
+                                        <span class="cd-delivery-badge pending">
+
+                                            <i class="fa-regular fa-clock"></i>
+
+                                            Not Sent
+
+                                        </span>
+
+
+                                    <!-- FAILED -->
+
+                                    {% elif e.delivery_status == "FAILED" %}
+
+                                        <span class="cd-delivery-badge failed">
+
+                                            <i class="fa-solid fa-circle-xmark"></i>
+
+                                            Failed
+
+                                        </span>
+
+
+                                    <!-- REQUIRES REVIEW -->
+
+                                    {% elif e.delivery_status == "REQUIRES_REVIEW" %}
+
+                                        <span class="cd-delivery-badge review">
+
+                                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                                            Requires Review
+
+                                        </span>
+
+
+                                    <!-- NO EMAIL ADDRESS -->
+
+                                    {% elif e.delivery_status == "NO_EMAIL" %}
+
+                                        <span class="cd-delivery-badge neutral">
+
+                                            <i class="fa-solid fa-envelope-circle-check"></i>
+
+                                            No Valid Email
+
+                                        </span>
+
+
+                                    <!-- PDF FILE ERROR -->
+
+                                    {% elif e.delivery_status == "FILE_ERROR" %}
+
+                                        <span class="cd-delivery-badge failed">
+
+                                            <i class="fa-solid fa-file-circle-exclamation"></i>
+
+                                            File Error
+
+                                        </span>
+
+
+                                    <!-- REPORT NOT READY -->
+
+                                    {% else %}
+
+                                        <span class="cd-delivery-badge neutral">
+
+                                            <i class="fa-solid fa-hourglass-half"></i>
+
+                                            Not Ready
+
+                                        </span>
+
+                                    {% endif %}
+
+
+                                    <!-- RECIPIENT COUNTS -->
+
+                                    {% if e.delivery_summary.total_recipients %}
+
+                                        <small class="cd-delivery-count">
+
+                                            {{ e.sent_recipient_count|default:"0" }}
+                                            of
+                                            {{ e.delivery_summary.total_recipients }}
+                                            recipients sent
+
+                                        </small>
+
+                                    {% endif %}
+
+
+                                    <!-- INDIVIDUAL RECIPIENT STATUS -->
+
+                                    {% for recipient in e.delivery_summary.recipients %}
+
+                                        {% if recipient.status == "NEW_RECIPIENT" %}
+
+                                            <small class="cd-delivery-hint">
+
+                                                <i class="fa-solid fa-envelope"></i>
+
+                                                New email address
+
+                                            </small>
+
+                                        {% elif recipient.status == "REPORT_UPDATED" %}
+
+                                            <small class="cd-delivery-hint">
+
+                                                <i class="fa-solid fa-file-circle-check"></i>
+
+                                                Report updated
+
+                                            </small>
+
+                                        {% endif %}
+
+                                    {% endfor %}
+
+                                </div>
 
                             </td>
 
 
                             <!-- =========================
-                                 09.8 ADMINISTRATIVE ACTIONS
+                                 10.8 STUDENT ACTIONS
                             ========================== -->
 
-                            {% if is_admin %}
+                            <td>
 
-                                <td>
-
-                                    <div class="cd-row-actions">
+                                <div class="cd-row-actions">
 
 
-                                        <!-- =================
-                                             09.8.1 EDIT STUDENT
-                                        ================== -->
+                                    <!-- =================
+                                         10.8.1 SEND REPORT
+                                    ================== -->
+
+                                    {% if e.can_send_report %}
+
+                                        <a href="{% url 'send_individual_report' e.pk %}"
+                                           class="cd-icon-btn send"
+                                           title="Send individual report"
+                                           aria-label="Send report to {{ e.student.full_name }}">
+
+                                            <i class="fa-solid fa-paper-plane"
+                                               aria-hidden="true"></i>
+
+                                        </a>
+
+
+                                    <!-- =================
+                                         10.8.2 RESEND REPORT
+                                    ================== -->
+
+                                    {% elif e.delivery_status == "SENT" %}
+
+                                        <a href="{% url 'send_individual_report' e.pk %}"
+                                           class="cd-icon-btn resend"
+                                           title="Review or resend report"
+                                           aria-label="Review or resend report for {{ e.student.full_name }}">
+
+                                            <i class="fa-solid fa-rotate-right"
+                                               aria-hidden="true"></i>
+
+                                        </a>
+
+
+                                    <!-- =================
+                                         10.8.3 REVIEW DELIVERY
+                                    ================== -->
+
+                                    {% elif e.delivery_status == "REQUIRES_REVIEW" %}
+
+                                        <a href="{% url 'send_individual_report' e.pk %}"
+                                           class="cd-icon-btn review"
+                                           title="Review delivery status"
+                                           aria-label="Review delivery for {{ e.student.full_name }}">
+
+                                            <i class="fa-solid fa-triangle-exclamation"
+                                               aria-hidden="true"></i>
+
+                                        </a>
+
+
+                                    <!-- =================
+                                         10.8.4 DISABLED SEND
+                                    ================== -->
+
+                                    {% else %}
+
+                                        <button type="button"
+                                                class="cd-icon-btn unavailable"
+                                                title="Report is not ready for distribution"
+                                                aria-label="Report unavailable for sending"
+                                                disabled>
+
+                                            <i class="fa-solid fa-paper-plane"
+                                               aria-hidden="true"></i>
+
+                                        </button>
+
+                                    {% endif %}
+
+
+                                    <!-- =================
+                                         10.8.5 ADMIN ACTIONS
+                                    ================== -->
+
+                                    {% if is_admin %}
+
+
+                                        <!-- EDIT STUDENT -->
 
                                         {% url 'student_edit' e.pk as edit_url %}
 
@@ -506,10 +823,7 @@
                                         {% endif %}
 
 
-                                        <!-- =================
-                                             09.8.2 PERMANENTLY
-                                             DELETE STUDENT
-                                        ================== -->
+                                        <!-- DELETE STUDENT -->
 
                                         <a href="{% url 'student_delete' e.student.pk %}?enrollment={{ e.pk }}"
                                            class="cd-icon-btn delete"
@@ -521,12 +835,11 @@
 
                                         </a>
 
+                                    {% endif %}
 
-                                    </div>
+                                </div>
 
-                                </td>
-
-                            {% endif %}
+                            </td>
 
                         </tr>
 
@@ -535,12 +848,12 @@
 
 
                         <!-- =============================
-                             10. EMPTY STUDENT RECORDS
+                             11. EMPTY STUDENT RECORDS
                         ============================== -->
 
                         <tr>
 
-                            <td colspan="{% if is_admin %}6{% else %}5{% endif %}">
+                            <td colspan="6">
 
                                 <div class="cd-empty">
 
@@ -572,9 +885,6 @@
 
                                     {% endif %}
 
-
-                                    <!-- EMPTY STATE ACTION -->
-
                                     {% if is_admin and not q %}
 
                                         <a href="{% url 'student_enrol' %}"
@@ -603,9 +913,9 @@
         </div>
 
 
-        <!-- =============================================
-             11. TABLE FOOTER
-        ============================================== -->
+        <!-- =================================================
+             12. TABLE FOOTER
+        ================================================== -->
 
         <div class="cd-table-footer">
 
@@ -630,7 +940,36 @@
 
 
     <!-- =================================================
-         12. SECURITY NOTICE
+         13. DISTRIBUTION INFORMATION
+    ================================================== -->
+
+    <div class="cd-notice cd-distribution-notice">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        <div>
+
+            <strong>Intelligent Report Distribution</strong>
+
+            <p>
+
+                Individual distribution skips previously
+                sent reports by default. New parent email
+                addresses and updated verified reports
+                are eligible for sending.
+
+                Previously sent reports require explicit
+                confirmation before resending.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         14. SECURITY NOTICE
     ================================================== -->
 
     <div class="cd-notice">

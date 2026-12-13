@@ -1,0 +1,734 @@
+
+/* =========================================================
+   DATUS REPORTCONNECT
+   INDIVIDUAL STUDENT REPORT DISTRIBUTION
+
+   FILE: send_individual.css
+========================================================= */
+
+
+/* =========================================================
+   01. PAGE CONTAINER
+========================================================= */
+
+.si-page {
+    width: 100%;
+    min-width: 0;
+    color: var(--text, #172033);
+}
+
+.si-page * {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   02. BREADCRUMB NAVIGATION
+========================================================= */
+
+.si-page .si-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--muted, #64748b);
+}
+
+.si-page .si-breadcrumb a {
+    color: var(--muted, #64748b);
+    text-decoration: none;
+}
+
+.si-page .si-breadcrumb a:hover {
+    color: var(--blue, #2563eb);
+}
+
+.si-page .si-breadcrumb > i {
+    font-size: 10px;
+}
+
+.si-page .si-breadcrumb span {
+    color: var(--blue, #2563eb);
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   03. PAGE BANNER
+========================================================= */
+
+.si-page .si-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 30px;
+    margin-bottom: 25px;
+    background: linear-gradient(
+        120deg,
+        #142943,
+        #203f68
+    );
+    border-radius: 15px;
+    color: #ffffff;
+}
+
+.si-page .si-banner-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.si-page .si-banner-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 26px;
+}
+
+.si-page .si-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #bfdbfe;
+}
+
+.si-page .si-banner h1 {
+    margin: 6px 0;
+    font-size: 27px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.si-page .si-banner p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #dbeafe;
+}
+
+
+/* =========================================================
+   04. MAIN PAGE LAYOUT
+========================================================= */
+
+.si-page .si-layout {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.si-page .si-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+
+/* =========================================================
+   05. CARD DESIGN
+========================================================= */
+
+.si-page .si-card {
+    min-width: 0;
+    padding: 24px;
+    background: var(--panel, #ffffff);
+    border: 1px solid var(--line, #e2e8f0);
+    border-radius: 13px;
+    box-shadow: var(--shadow-sm);
+}
+
+.si-page .si-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line, #e2e8f0);
+}
+
+.si-page .si-card-heading > i {
+    color: var(--blue, #2563eb);
+    font-size: 17px;
+}
+
+.si-page .si-card-heading h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text, #172033);
+}
+
+.si-page .si-description {
+    margin: 16px 0 24px;
+    font-size: 13px;
+    color: var(--muted, #64748b);
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   06. STUDENT PROFILE
+========================================================= */
+
+.si-page .si-student-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 25px 0;
+}
+
+.si-page .si-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin-bottom: 14px;
+    border-radius: 50%;
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--blue, #2563eb);
+    font-size: 30px;
+}
+
+.si-page .si-student-profile h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.si-page .si-student-profile > span {
+    color: var(--muted, #64748b);
+    font-size: 13px;
+}
+
+.si-page .si-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line, #e2e8f0);
+    font-size: 12px;
+}
+
+.si-page .si-info-row > span:first-child {
+    color: var(--muted, #64748b);
+}
+
+.si-page .si-info-row strong {
+    text-align: right;
+}
+
+
+/* =========================================================
+   07. REPORT STATUS BADGE
+========================================================= */
+
+.si-page .si-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.si-page .si-badge.verified {
+    color: #059669;
+    background: rgba(16, 185, 129, 0.12);
+}
+
+
+/* =========================================================
+   08. REPORT ATTACHMENT
+========================================================= */
+
+.si-page .si-attachment {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    padding: 14px;
+    border: 1px solid var(--line, #e2e8f0);
+    border-radius: 9px;
+    background: var(--panel-soft, #f8fafc);
+}
+
+.si-page .si-pdf-icon {
+    width: 40px;
+    min-width: 40px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #dc2626;
+    font-size: 28px;
+}
+
+.si-page .si-file-details {
+    min-width: 0;
+}
+
+.si-page .si-file-details strong {
+    display: block;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.si-page .si-file-details small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted, #64748b);
+    font-size: 11px;
+}
+
+.si-page .si-attachment-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    color: #059669;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   09. RECIPIENT SECTION
+========================================================= */
+
+.si-page .si-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.si-page .si-section-heading h3 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.si-page .si-section-heading h3 i {
+    color: var(--blue, #2563eb);
+    margin-right: 5px;
+}
+
+.si-page .si-section-heading > span {
+    font-size: 11px;
+    color: var(--muted, #64748b);
+}
+
+.si-page .si-recipients {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.si-page .si-recipient {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--line, #e2e8f0);
+    border-radius: 9px;
+    cursor: pointer;
+    transition: border-color 0.2s,
+                background 0.2s;
+}
+
+.si-page .si-recipient:has(input:checked) {
+    border-color: var(--blue, #2563eb);
+    background: rgba(37, 99, 235, 0.05);
+}
+
+.si-page .si-recipient:has(input:disabled) {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.si-page input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+    margin: 0;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.si-page .si-recipient-icon {
+    width: 37px;
+    height: 37px;
+    min-width: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--blue, #2563eb);
+}
+
+.si-page .si-recipient-details {
+    min-width: 0;
+}
+
+.si-page .si-recipient-details strong {
+    display: block;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.si-page .si-recipient-details small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   10. STATUS TEXT COLOURS
+========================================================= */
+
+.si-page .si-success-text {
+    color: #059669;
+}
+
+.si-page .si-blue-text {
+    color: var(--blue, #2563eb);
+}
+
+.si-page .si-warning-text {
+    color: #d97706;
+}
+
+.si-page .si-danger-text {
+    color: #dc2626;
+}
+
+
+/* =========================================================
+   11. EMAIL FORM FIELDS
+========================================================= */
+
+.si-page .si-field {
+    margin-bottom: 22px;
+}
+
+.si-page .si-field > label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.si-page .si-field > label span {
+    color: #dc2626;
+}
+
+.si-page .si-field input,
+.si-page .si-field textarea {
+    display: block;
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--line, #e2e8f0);
+    border-radius: 8px;
+    background: var(--panel, #ffffff);
+    color: var(--text, #172033);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    line-height: 1.6;
+}
+
+.si-page .si-field textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.si-page .si-field input:focus,
+.si-page .si-field textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+
+/* =========================================================
+   12. RESEND WARNING
+========================================================= */
+
+.si-page .si-warning-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 9px;
+    background: rgba(245, 158, 11, 0.08);
+    color: #b45309;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.si-page .si-warning-box > i {
+    margin-top: 3px;
+    font-size: 16px;
+}
+
+.si-page .si-warning-box p {
+    margin: 6px 0 12px;
+}
+
+
+/* =========================================================
+   13. FINAL CONFIRMATION
+========================================================= */
+
+.si-page .si-confirm-box {
+    padding: 16px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    border-radius: 9px;
+    background: rgba(37, 99, 235, 0.05);
+}
+
+.si-page .si-confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12px;
+    line-height: 1.7;
+    cursor: pointer;
+}
+
+.si-page .si-confirmation input {
+    margin-top: 2px;
+}
+
+
+/* =========================================================
+   14. BUTTON DESIGN
+========================================================= */
+
+.si-page .si-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.si-page .si-btn-primary {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.si-page .si-btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.si-page .si-btn-secondary {
+    background: var(--panel-soft, #f1f5f9);
+    border-color: var(--line, #e2e8f0);
+    color: var(--text, #172033);
+}
+
+.si-page .si-btn-outline {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+}
+
+.si-page .si-btn-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.si-page .si-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.si-page .si-btn:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+.si-page .si-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line, #e2e8f0);
+}
+
+
+/* =========================================================
+   15. SECURITY NOTICE
+========================================================= */
+
+.si-page .si-security-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+    margin-top: 24px;
+    border: 1px solid var(--line, #e2e8f0);
+    border-radius: 10px;
+    background: var(--panel, #ffffff);
+}
+
+.si-page .si-security-notice > i {
+    color: #059669;
+    font-size: 20px;
+}
+
+.si-page .si-security-notice strong {
+    font-size: 13px;
+}
+
+.si-page .si-security-notice p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted, #64748b);
+}
+
+
+/* =========================================================
+   16. DARK MODE
+========================================================= */
+
+html[data-theme="dark"] .si-page .si-success-text,
+html[data-theme="dark"] .si-page .si-badge.verified,
+html[data-theme="dark"] .si-page .si-attachment-notice {
+    color: #34d399;
+}
+
+html[data-theme="dark"] .si-page .si-blue-text {
+    color: #93c5fd;
+}
+
+html[data-theme="dark"] .si-page .si-warning-text,
+html[data-theme="dark"] .si-page .si-warning-box {
+    color: #fbbf24;
+}
+
+html[data-theme="dark"] .si-page .si-danger-text {
+    color: #fca5a5;
+}
+
+
+/* =========================================================
+   17. RESPONSIVE TABLET LAYOUT
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .si-page .si-layout {
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .si-page .si-card {
+        padding: 18px;
+    }
+
+}
+
+
+/* =========================================================
+   18. RESPONSIVE MOBILE LAYOUT
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .si-page .si-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .si-page .si-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .si-page .si-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+    }
+
+    .si-page .si-banner-content {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .si-page .si-banner h1 {
+        font-size: 21px;
+    }
+
+    .si-page .si-banner-icon {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        font-size: 19px;
+    }
+
+    .si-page .si-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .si-page .si-card {
+        padding: 16px;
+    }
+
+    .si-page .si-recipient {
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .si-page .si-recipient-icon {
+        display: none;
+    }
+
+    .si-page .si-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .si-page .si-form-actions .si-btn {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   END OF INDIVIDUAL REPORT DISTRIBUTION STYLES
+========================================================= */

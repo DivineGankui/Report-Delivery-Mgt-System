@@ -1,52 +1,207 @@
 
+# =========================================================
+# DATUS REPORTCONNECT
+# IB PYP REPORT DELIVERY MANAGEMENT SYSTEM
+#
+# FILE: core/urls.py
+# DESCRIPTION: Core application URL configuration
+# =========================================================
+
+
+# =========================================================
+# 01. REQUIRED IMPORTS
+# =========================================================
+
 from django.urls import path
 from . import views
 
 
+# =========================================================
+# 02. APPLICATION URL CONFIGURATION
+# =========================================================
+
 urlpatterns = [
-    # Dashboard
-    path("", views.dashboard, name="dashboard"),
 
-    # Class management
-    path("classes/add/", views.class_create, name="class_create"),
-    path("classes/<int:pk>/", views.class_detail, name="class_detail"),
+    # -----------------------------------------------------
+    # 03. DASHBOARD
+    # -----------------------------------------------------
 
-    # Student management
-    path("students/add/", views.student_create, name="student_create"),
-    path("students/enrol/", views.student_enrol, name="student_enrol"),
-    path("students/import/", views.import_students, name="import_students"),
-    path("students/template/", views.download_template, name="download_template"),
+    path(
+        "",
+        views.dashboard,
+        name="dashboard"
+    ),
 
-    # Academic years
-    path("academic-years/", views.academic_years, name="years"),
-    path("academic-years/add/", views.year_create, name="year_create"),
 
-    # User management
-    path("accounts/users/", views.users, name="users"),
-    path("accounts/assign-teacher/", views.assign_teacher, name="assign_teacher"),
+    # -----------------------------------------------------
+    # 04. CLASS MANAGEMENT
+    # -----------------------------------------------------
 
-    # Report management
-    path("reports/upload/", views.upload_reports, name="upload_reports"),
-    path("reports/", views.reports_list, name="reports"),
-    path("reports/<int:pk>/review/", views.report_review, name="report_review"),
+    path(
+        "classes/add/",
+        views.class_create,
+        name="class_create"
+    ),
 
-    # EMAIL DISTRIBUTION
-    path("classes/<int:pk>/send/",views.send_class_reports,name="send_class_reports"),
-    path("email-history/",views.email_history,name="email_history"),
-    path("email-history/<int:pk>/delete/",views.delete_email_history,name="delete_email_history"),
-    
-    # User profile
-    path("profile/", views.profile, name="profile"),
+    path(
+        "classes/<int:pk>/",
+        views.class_detail,
+        name="class_detail"
+    ),
 
-  
-# STUDENT PERMANENT DELETION
-# =========================================================
-# STUDENT PERMANENT DELETION
-# =========================================================
 
-path(
-    "students/<uuid:pk>/delete/",
-    views.student_delete,
-    name="student_delete"
-),
+    # -----------------------------------------------------
+    # 05. STUDENT MANAGEMENT
+    # -----------------------------------------------------
+
+    path(
+        "students/add/",
+        views.student_create,
+        name="student_create"
+    ),
+
+    path(
+        "students/enrol/",
+        views.student_enrol,
+        name="student_enrol"
+    ),
+
+    path(
+        "students/import/",
+        views.import_students,
+        name="import_students"
+    ),
+
+    path(
+        "students/template/",
+        views.download_template,
+        name="download_template"
+    ),
+
+
+    # -----------------------------------------------------
+    # 06. STUDENT PERMANENT DELETION
+    # -----------------------------------------------------
+
+    path(
+        "students/<uuid:pk>/delete/",
+        views.student_delete,
+        name="student_delete"
+    ),
+
+
+    # -----------------------------------------------------
+    # 07. ACADEMIC YEAR MANAGEMENT
+    # -----------------------------------------------------
+
+    path(
+        "academic-years/",
+        views.academic_years,
+        name="years"
+    ),
+
+    path(
+        "academic-years/add/",
+        views.year_create,
+        name="year_create"
+    ),
+
+
+    # -----------------------------------------------------
+    # 08. USER AND TEACHER MANAGEMENT
+    # -----------------------------------------------------
+
+    path(
+        "accounts/users/",
+        views.users,
+        name="users"
+    ),
+
+    path(
+        "accounts/assign-teacher/",
+        views.assign_teacher,
+        name="assign_teacher"
+    ),
+
+
+    # -----------------------------------------------------
+    # 09. ACADEMIC REPORT MANAGEMENT
+    # -----------------------------------------------------
+
+    path(
+        "reports/upload/",
+        views.upload_reports,
+        name="upload_reports"
+    ),
+
+    path(
+        "reports/",
+        views.reports_list,
+        name="reports"
+    ),
+
+    path(
+        "reports/<int:pk>/review/",
+        views.report_review,
+        name="report_review"
+    ),
+
+
+    # -----------------------------------------------------
+    # 10. INDIVIDUAL STUDENT REPORT DISTRIBUTION
+    # -----------------------------------------------------
+
+    path(
+        "students/<int:pk>/send-report/",
+        views.send_individual_report,
+        name="send_individual_report"
+    ),
+
+
+    # -----------------------------------------------------
+    # 11. CLASS REPORT DISTRIBUTION
+    # -----------------------------------------------------
+
+    path(
+        "classes/<int:pk>/send/",
+        views.send_class_reports,
+        name="send_class_reports"
+    ),
+
+
+    # -----------------------------------------------------
+    # 12. EMAIL DISTRIBUTION HISTORY
+    # -----------------------------------------------------
+
+    path(
+        "email-history/",
+        views.email_history,
+        name="email_history"
+    ),
+
+    path(
+        "email-history/<int:pk>/delete/",
+        views.delete_email_history,
+        name="delete_email_history"
+    ),
+
+
+    # -----------------------------------------------------
+    # 13. USER PROFILE
+    # -----------------------------------------------------
+
+    path(
+        "profile/",
+        views.profile,
+        name="profile"
+    ),
+
 ]
+
+
+# =========================================================
+# END OF CORE APPLICATION URL CONFIGURATION
+#
+# DATUS REPORTCONNECT
+# DATUS INTERNATIONAL SCHOOL
+# =========================================================

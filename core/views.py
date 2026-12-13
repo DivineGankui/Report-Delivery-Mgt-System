@@ -27,7 +27,6 @@ from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
-from django.db import transaction
 from django.db.models.deletion import ProtectedError, RestrictedError
 
 import logging
@@ -65,6 +64,24 @@ from .notification_service import (
     notify_class_activity,
     notify_user,
 ) 
+
+
+# =========================================================
+# INTELLIGENT REPORT DELIVERY IMPORTS
+# =========================================================
+
+from .models import ReportDelivery
+from .delivery_service import (
+    normalize_email,
+    get_parent_recipients,
+    get_report_fingerprint,
+    get_verified_report,
+    get_delivery_record,
+    get_recipient_status,
+    get_unsent_recipients,
+    get_student_delivery_summary,
+    get_class_delivery_summary,
+)
 
 
 # =========================================================
@@ -528,98 +545,93 @@ def dashboard(request):
 @login_required
 def class_detail(request, pk):
 
-    school_class = get_object_or_404(
-        SchoolClass,
-        pk=pk
-    )
-
+    # 08.1 RETRIEVE CLASS AND ACADEMIC YEAR
+    school_class = get_object_or_404(SchoolClass, pk=pk)
     year = get_selected_year(request)
 
-
-    # -----------------------------------------------------
-    # 08.1 VALIDATE ACADEMIC YEAR
-    # -----------------------------------------------------
-
     if not year:
-
-        messages.warning(
-            request,
-            "Create an academic year first."
-        )
-
+        messages.warning(request, "Create an academic year first.")
         return redirect("dashboard")
 
-
-    # -----------------------------------------------------
     # 08.2 VALIDATE CLASS ACCESS
-    # -----------------------------------------------------
-
-    if not teacher_has_access(
-        request.user,
-        school_class,
-        year
-    ):
-
-        messages.error(
-            request,
-            (
-                "You are not assigned to this class "
-                "for the selected academic year."
-            )
-        )
-
+    if not teacher_has_access(request.user, school_class, year):
+        messages.error(request, "You are not assigned to this class for the selected academic year.")
         return redirect("dashboard")
 
-
-    # -----------------------------------------------------
     # 08.3 RETRIEVE CLASS ENROLMENTS
-    # -----------------------------------------------------
-
-    enrollments = Enrollment.objects.filter(
-        school_class=school_class,
-        academic_year=year
-    ).select_related(
-        "student",
-        "school_class",
-        "academic_year"
+    class_enrollments = Enrollment.objects.filter(
+        school_class=school_class, academic_year=year
     )
-
-
-    # -----------------------------------------------------
-    # 08.4 STUDENT SEARCH
-    # -----------------------------------------------------
-
-    query = request.GET.get(
-        "q",
-        ""
-    ).strip()
-
-    if query:
-
-        enrollments = enrollments.filter(
-            student__full_name__icontains=query
+    enrollments = class_enrollments.select_related(
+        "student", "school_class", "academic_year"
+    ).prefetch_related("reports").annotate(
+        sent_email_count=Count(
+            "reports__emaillog",
+            filter=Q(
+                reports__emaillog__status=EmailLog.Status.SENT,
+                reports__emaillog__batch__school_class=school_class,
+                reports__emaillog__batch__academic_year=year,
+            ),
+            distinct=True,
         )
+    ).order_by("student__full_name")
 
+    # 08.4 CLASS REPORT STATISTICS
+    class_reports = AcademicReport.objects.filter(
+        enrollment__school_class=school_class,
+        enrollment__academic_year=year,
+    )
+    total_students = class_enrollments.count()
+    total_reports = class_reports.count()
+    verified_reports = class_reports.filter(
+        status=AcademicReport.Status.VERIFIED
+    ).count()
 
-    # -----------------------------------------------------
-    # 08.5 CLASS DETAILS CONTEXT
-    # -----------------------------------------------------
+    # 08.5 INTELLIGENT DELIVERY SUMMARY
+    delivery_summary = get_class_delivery_summary(school_class, year)
+    delivery_totals = delivery_summary["totals"]
+    student_delivery_map = {
+        item["enrollment"].pk: item
+        for item in delivery_summary["students"]
+    }
 
+    # 08.6 STUDENT SEARCH
+    query = request.GET.get("q", "").strip()
+    if query:
+        enrollments = enrollments.filter(student__full_name__icontains=query)
+
+    # 08.7 ATTACH INDIVIDUAL DELIVERY INFORMATION
+    enrollments = list(enrollments)
+    for enrollment in enrollments:
+        summary = student_delivery_map.get(enrollment.pk)
+        if summary is None:
+            summary = get_student_delivery_summary(enrollment)
+        enrollment.delivery_summary = summary
+        enrollment.delivery_status = summary["status"]
+        enrollment.can_send_report = summary["can_send"]
+        enrollment.sent_recipient_count = summary["sent_count"]
+        enrollment.unsent_recipient_count = summary["unsent_count"]
+        enrollment.failed_recipient_count = summary["failed_count"]
+        enrollment.review_recipient_count = summary["review_count"]
+
+    # 08.8 CLASS DETAILS CONTEXT
     context = {
-
         "school_class": school_class,
         "year": year,
         "enrollments": enrollments,
         "q": query,
         "is_admin": is_admin(request.user),
-
+        "total_students": total_students,
+        "total_reports": total_reports,
+        "verified_reports": verified_reports,
+        "delivery_totals": delivery_totals,
+        **delivery_totals,
     }
+    # Preserve the existing all-enrolment count (delivery totals are active only).
+    context["total_students"] = total_students
 
-    return render(
-        request,
-        "core/class_detail.html",
-        context
-    )
+    # 08.9 RENDER CLASS DETAILS PAGE
+    return render(request, "core/class_detail.html", context)
 
 
 # =========================================================
@@ -702,85 +714,6 @@ def student_create(request):
         "core/add_student.html",
         context
     )
-
-# =========================================================
-# 09. ADD STUDENT
-# =========================================================
-
-@login_required
-@admin_required
-def student_create(request):
-
-    # -----------------------------------------------------
-    # 09.1 PROCESS STUDENT REGISTRATION
-    # -----------------------------------------------------
-
-    if request.method == "POST":
-
-        form = StudentForm(request.POST)
-
-        if form.is_valid():
-
-            student = form.save()
-
-
-            # CREATE AUDIT RECORD
-
-            create_audit(
-                request,
-                "STUDENT_CREATED",
-                student.full_name
-            )
-
-
-            # SUCCESS NOTIFICATION
-
-            messages.success(
-                request,
-                "Student record created successfully."
-            )
-
-
-            # REDIRECT TO STUDENT ENROLMENT
-
-            return redirect("student_enrol")
-
-    else:
-
-        form = StudentForm()
-
-
-    # -----------------------------------------------------
-    # 09.2 ADD STUDENT CONTEXT
-    # -----------------------------------------------------
-
-    context = {
-
-        "form": form,
-
-        "title": "Add Student",
-
-        "subtitle": (
-            "Create a student identity record."
-        ),
-
-    }
-
-
-    # -----------------------------------------------------
-    # 09.3 RENDER DEDICATED ADD STUDENT TEMPLATE
-    #
-    # IMPORTANT:
-    # This view must render core/add_student.html
-    # instead of the old generic core/form.html.
-    # -----------------------------------------------------
-
-    return render(
-        request,
-        "core/add_student.html",
-        context
-    )
-
 
 # =========================================================
 # 10. STUDENT ENROLMENT
@@ -1975,28 +1908,6 @@ def report_review(request, pk):
     # -----------------------------------------------------
 
     report = get_object_or_404(
-
-        get_accessible_reports(
-            request.user
-        ),
-
-        pk=pk
-
-    )
-
-
-# =========================================================
-# 17. REPORT REVIEW AND VERIFICATION
-# =========================================================
-
-@login_required
-def report_review(request, pk):
-
-    # -----------------------------------------------------
-    # 17.1 RETRIEVE ACCESSIBLE REPORT
-    # -----------------------------------------------------
-
-    report = get_object_or_404(
         get_accessible_reports(request.user),
         pk=pk
     )
@@ -2453,9 +2364,12 @@ def send_class_reports(request, pk):
 
                     # SEND EMAIL
 
-                    email.send(
+                    sent_count = email.send(
                         fail_silently=False
                     )
+
+                    if sent_count != 1:
+                        raise RuntimeError("Email backend did not confirm sending.")
 
 
                     # UPDATE SUCCESSFUL EMAIL LOG
@@ -3502,6 +3416,554 @@ def student_delete(request, pk):
 
     )
 
+
+# =========================================================
+# 23. INDIVIDUAL STUDENT REPORT DISTRIBUTION
+# =========================================================
+
+from django.core import signing
+
+from .delivery_service import (
+    create_delivery_batch,
+    send_student_report,
+    finalize_delivery_batch,
+    validate_email_content,
+    validate_delivery_access,
+)
+
+
+# ---------------------------------------------------------
+# 23.1 INDIVIDUAL REPORT SENDING VIEW
+# ---------------------------------------------------------
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def send_individual_report(request, pk):
+
+    # -----------------------------------------------------
+    # 23.2 RETRIEVE STUDENT ENROLMENT
+    # -----------------------------------------------------
+
+    enrollment = get_object_or_404(
+        Enrollment.objects.select_related(
+            "student",
+            "school_class",
+            "academic_year"
+        ),
+        pk=pk
+    )
+
+    school_class = enrollment.school_class
+    year = enrollment.academic_year
+
+    validate_delivery_access(
+        request.user,
+        enrollment
+    )
+
+    class_url = (
+        f"{reverse('class_detail', args=[school_class.pk])}"
+        f"?year={year.pk}"
+    )
+
+    if not enrollment.active:
+
+        messages.error(
+            request,
+            "This student enrolment is inactive."
+        )
+
+        return redirect(class_url)
+
+
+    # -----------------------------------------------------
+    # 23.3 RETRIEVE STUDENT DELIVERY SUMMARY
+    # -----------------------------------------------------
+
+    summary = get_student_delivery_summary(
+        enrollment
+    )
+
+    report = summary["report"]
+
+    if report is None:
+
+        messages.warning(
+            request,
+            "This student has no current verified report."
+        )
+
+        return redirect(class_url)
+
+    if summary["status"] == "FILE_ERROR":
+
+        messages.error(
+            request,
+            "The report PDF could not be accessed."
+        )
+
+        return redirect(class_url)
+
+    if not summary["recipients"]:
+
+        messages.warning(
+            request,
+            "This student has no valid parent email address."
+        )
+
+        return redirect(class_url)
+
+
+    # -----------------------------------------------------
+    # 23.4 DEFAULT EMAIL CONTENT
+    # -----------------------------------------------------
+
+    subject = "Academic Assessment Report"
+
+    message = (
+        "Dear Parent/Guardian,\n\n"
+        "Please find attached your child's academic "
+        "assessment report.\n\n"
+        "Kind regards,\n"
+        "Datus International School"
+    )
+
+    recipient_details = summary["recipients"]
+
+    selected_recipients = [
+        item["email"]
+        for item in recipient_details
+        if item["can_send"]
+    ]
+
+
+    # -----------------------------------------------------
+    # 23.5 PROCESS EMAIL SENDING REQUEST
+    # -----------------------------------------------------
+
+    if request.method == "POST":
+
+        subject = request.POST.get(
+            "subject",
+            ""
+        ).strip()
+
+        message = request.POST.get(
+            "message",
+            ""
+        ).strip()
+
+        selected_recipients = request.POST.getlist(
+            "recipients"
+        )
+
+        confirm_send = (
+            request.POST.get("confirm_send") == "1"
+        )
+
+        confirm_resend = (
+            request.POST.get("confirm_resend") == "1"
+        )
+
+        confirmation_token = request.POST.get(
+            "confirmation_token",
+            ""
+        )
+
+        try:
+
+            # ---------------------------------------------
+            # 23.6 VALIDATE CONFIRMATION TOKEN
+            # ---------------------------------------------
+
+            preview = signing.loads(
+                confirmation_token,
+                salt="datus.individual.delivery",
+                max_age=900
+            )
+
+            if (
+                preview["user_id"] != str(request.user.pk)
+                or preview["enrollment_id"] != str(enrollment.pk)
+                or preview["report_id"] != report.pk
+                or preview["fingerprint"] != summary["fingerprint"]
+            ):
+
+                raise ValidationError(
+                    "The report has changed. Please review it again."
+                )
+
+
+            # ---------------------------------------------
+            # 23.7 VALIDATE EMAIL CONTENT
+            # ---------------------------------------------
+
+            subject, message = validate_email_content(
+                subject,
+                message
+            )
+
+            if not confirm_send:
+
+                raise ValidationError(
+                    "Please confirm the email distribution."
+                )
+
+            if not selected_recipients:
+
+                raise ValidationError(
+                    "Select at least one parent email address."
+                )
+
+
+            # ---------------------------------------------
+            # 23.8 VALIDATE SELECTED RECIPIENTS
+            # ---------------------------------------------
+
+            current_statuses = {
+                item["email"]: item["status"]
+                for item in recipient_details
+            }
+
+            selected_recipients = list(
+                dict.fromkeys(
+                    normalize_email(address)
+                    for address in selected_recipients
+                )
+            )
+
+            resend_required = False
+
+            for recipient in selected_recipients:
+
+                if (
+                    recipient not in current_statuses
+                    or recipient not in preview["recipients"]
+                ):
+
+                    raise ValidationError(
+                        "A selected parent email has changed."
+                    )
+
+                status = current_statuses[recipient]
+
+                if status in {
+                    "SENDING",
+                    "UNKNOWN",
+                    "LEGACY_REVIEW",
+                }:
+
+                    raise ValidationError(
+                        "A selected recipient requires manual "
+                        "delivery review."
+                    )
+
+                if status == "SENT":
+
+                    if preview["recipients"][recipient] != "SENT":
+
+                        raise ValidationError(
+                            "A selected report has already been "
+                            "sent. Please review the updated status."
+                        )
+
+                    resend_required = True
+
+
+            # ---------------------------------------------
+            # 23.9 REQUIRE RESEND CONFIRMATION
+            # ---------------------------------------------
+
+            if resend_required and not confirm_resend:
+
+                raise ValidationError(
+                    "Confirm that you intentionally want "
+                    "to resend the report."
+                )
+
+
+        except signing.BadSignature:
+
+            messages.error(
+                request,
+                "Your sending confirmation has expired. "
+                "Please review the report again."
+            )
+
+            return redirect(
+                "send_individual_report",
+                pk=enrollment.pk
+            )
+
+        except ValidationError as exc:
+
+            for error in exc.messages:
+
+                messages.error(
+                    request,
+                    error
+                )
+
+            return redirect(
+                "send_individual_report",
+                pk=enrollment.pk
+            )
+
+
+        # -------------------------------------------------
+        # 23.10 CREATE EMAIL DISTRIBUTION BATCH
+        # -------------------------------------------------
+
+        batch = create_delivery_batch(
+            school_class=school_class,
+            academic_year=year,
+            user=request.user,
+            subject=subject,
+            message=message
+        )
+
+        result = {
+            "sent": 0,
+            "failed": 0,
+            "skipped": 0,
+            "review": 0,
+        }
+
+
+        # -------------------------------------------------
+        # 23.11 SEND INDIVIDUAL STUDENT REPORT
+        # -------------------------------------------------
+
+        try:
+
+            # Separate previously sent recipients from
+            # outstanding recipients to avoid accidental
+            # resending during concurrent requests.
+
+            for recipient in selected_recipients:
+
+                recipient_result = send_student_report(
+                    enrollment=enrollment,
+                    batch=batch,
+                    user=request.user,
+                    expected_report_id=report.pk,
+                    expected_fingerprint=summary["fingerprint"],
+                    selected_recipients=[recipient],
+                    allow_resend=(
+                        confirm_resend
+                        and preview["recipients"][recipient] == "SENT"
+                    )
+                )
+
+                for key in result:
+
+                    result[key] += recipient_result.get(
+                        key,
+                        0
+                    )
+
+        except Exception:
+
+            notification_logger.exception(
+                "Individual report distribution interrupted."
+            )
+
+            result["review"] += 1
+
+            messages.warning(
+                request,
+                "Distribution was interrupted. "
+                "Review the email history before retrying."
+            )
+
+        finally:
+
+            finalize_delivery_batch(
+                batch,
+                result
+            )
+
+
+        # -------------------------------------------------
+        # 23.12 RECORD AUDIT EVENT
+        # -------------------------------------------------
+
+        create_audit(
+            request,
+            "INDIVIDUAL_REPORT_DISTRIBUTION",
+            (
+                f"Enrollment: {enrollment.pk}; "
+                f"Batch: {batch.pk}; "
+                f"Sent: {result['sent']}; "
+                f"Failed: {result['failed']}; "
+                f"Skipped: {result['skipped']}; "
+                f"Review: {result['review']}"
+            )
+        )
+
+
+        # -------------------------------------------------
+        # 23.13 DETERMINE NOTIFICATION LEVEL
+        # -------------------------------------------------
+
+        if (
+            result["sent"] > 0
+            and result["failed"] == 0
+            and result["review"] == 0
+            and result["skipped"] == 0
+        ):
+
+            notification_title = (
+                "Individual Report Sent"
+            )
+
+            notification_level = (
+                Notification.Level.SUCCESS
+            )
+
+        elif (
+            result["review"] > 0
+            or result["sent"] > 0
+            or result["skipped"] > 0
+        ):
+
+            notification_title = (
+                "Report Distribution Requires Attention"
+            )
+
+            notification_level = (
+                Notification.Level.WARNING
+            )
+
+        else:
+
+            notification_title = (
+                "Report Distribution Failed"
+            )
+
+            notification_level = (
+                Notification.Level.ERROR
+            )
+
+
+        # -------------------------------------------------
+        # 23.14 GENERATE SYSTEM NOTIFICATION
+        # -------------------------------------------------
+
+        dispatch_notification(
+            notify_class_activity,
+            school_class=school_class,
+            academic_year=year,
+            title=notification_title,
+            message=(
+                f"Individual report distribution for "
+                f"{school_class} ({year}). "
+                f"{result['sent']} accepted by email backend, "
+                f"{result['failed']} failed, "
+                f"{result['skipped']} skipped, "
+                f"{result['review']} require review."
+            ),
+            category=Notification.Category.EMAIL,
+            level=notification_level,
+            actor=request.user,
+            link=reverse("email_history"),
+            exclude_actor=False
+        )
+
+
+        # -------------------------------------------------
+        # 23.15 DISPLAY DISTRIBUTION RESULT
+        # -------------------------------------------------
+
+        if result["sent"] > 0:
+
+            messages.success(
+                request,
+                f"Report email accepted for "
+                f"{result['sent']} recipient(s)."
+            )
+
+        if result["failed"] > 0:
+
+            messages.error(
+                request,
+                f"{result['failed']} sending attempt(s) failed."
+            )
+
+        if result["skipped"] > 0:
+
+            messages.info(
+                request,
+                f"{result['skipped']} recipient(s) skipped."
+            )
+
+        if result["review"] > 0:
+
+            messages.warning(
+                request,
+                f"{result['review']} delivery attempt(s) "
+                "require manual review."
+            )
+
+        return redirect(class_url)
+
+
+    # -----------------------------------------------------
+    # 23.16 GENERATE SIGNED CONFIRMATION TOKEN
+    # -----------------------------------------------------
+
+    confirmation_token = signing.dumps(
+        {
+            "user_id": str(request.user.pk),
+            "enrollment_id": str(enrollment.pk),
+            "report_id": report.pk,
+            "fingerprint": summary["fingerprint"],
+            "recipients": {
+                item["email"]: item["status"]
+                for item in recipient_details
+            },
+        },
+        salt="datus.individual.delivery"
+    )
+
+
+    # -----------------------------------------------------
+    # 23.17 PREPARE TEMPLATE CONTEXT
+    # -----------------------------------------------------
+
+    context = {
+        "title": "Send Student Report",
+        "subtitle": "Individual report distribution",
+        "enrollment": enrollment,
+        "student": enrollment.student,
+        "school_class": school_class,
+        "year": year,
+        "report": report,
+        "summary": summary,
+        "recipients": recipient_details,
+        "selected_recipients": selected_recipients,
+        "subject": subject,
+        "message": message,
+        "confirmation_token": confirmation_token,
+        "class_url": class_url,
+        "is_admin": is_admin(request.user),
+    }
+
+
+    # -----------------------------------------------------
+    # 23.18 RENDER INDIVIDUAL SENDING PAGE
+    # -----------------------------------------------------
+
+    return render(
+        request,
+        "core/send_individual.html",
+        context
+    )
+
+
+# =========================================================
+# END OF INDIVIDUAL STUDENT REPORT DISTRIBUTION
+# =========================================================
 
 
 # =========================================================
