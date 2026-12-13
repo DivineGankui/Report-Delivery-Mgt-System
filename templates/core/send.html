@@ -2,40 +2,33 @@
 {% extends "base.html" %}
 {% load static %}
 
-
 <!-- =====================================================
+     DATUS REPORTCONNECT
      DATUS INTERNATIONAL SCHOOL
-     IB PYP REPORT MANAGEMENT SYSTEM
 
      FILE: send.html
-     DESCRIPTION: Class report distribution and confirmation
+     DESCRIPTION: Intelligent report distribution
 ====================================================== -->
 
 
-<!-- =====================================================
-     01. PAGE TITLE
-====================================================== -->
+<!-- 01. PAGE TITLE -->
 
 {% block title %}
-Review Class Distribution | Datus
+Report Distribution | Datus ReportConnect
 {% endblock %}
 
 
-<!-- =====================================================
-     02. DEDICATED PAGE STYLESHEET
-====================================================== -->
+<!-- 02. PAGE STYLESHEET -->
 
 {% block extra_css %}
 
 <link rel="stylesheet"
-      href="{% static 'css/send.css' %}?v=1">
+      href="{% static 'css/send.css' %}?v=2">
 
 {% endblock %}
 
 
-<!-- =====================================================
-     03. MAIN PAGE CONTENT
-====================================================== -->
+<!-- 03. MAIN PAGE CONTENT -->
 
 {% block content %}
 
@@ -46,8 +39,7 @@ Review Class Distribution | Datus
          04. BREADCRUMB NAVIGATION
     ================================================== -->
 
-    <nav class="sd-breadcrumb"
-         aria-label="Breadcrumb">
+    <nav class="sd-breadcrumb" aria-label="Breadcrumb">
 
         <a href="{% url 'dashboard' %}?year={{ year.pk }}">
 
@@ -59,7 +51,7 @@ Review Class Distribution | Datus
 
         <i class="fa-solid fa-chevron-right"></i>
 
-        <a href="{% url 'class_detail' school_class.pk %}?year={{ year.pk }}">
+        <a href="{{ class_url }}">
 
             {{ school_class.name }}
 
@@ -69,7 +61,7 @@ Review Class Distribution | Datus
 
         <span aria-current="page">
 
-            Review &amp; Send Reports
+            Report Distribution
 
         </span>
 
@@ -92,7 +84,19 @@ Review Class Distribution | Datus
 
             </div>
 
-            <h1>Review Class Distribution</h1>
+            <h1>
+
+                {% if mode == "selected" %}
+
+                    Send Selected Reports
+
+                {% else %}
+
+                    Send Unsent Reports
+
+                {% endif %}
+
+            </h1>
 
             <div class="sd-banner-meta">
 
@@ -116,9 +120,11 @@ Review Class Distribution | Datus
 
             <p>
 
-                Review verified assessment reports and confirm
-                parent or guardian email addresses before
-                distributing student reports.
+                Review outstanding student reports and
+                eligible parent email addresses.
+
+                Previously successful deliveries are
+                automatically excluded.
 
             </p>
 
@@ -141,7 +147,7 @@ Review Class Distribution | Datus
     <section class="sd-stats">
 
 
-        <!-- 06.1 STUDENTS READY -->
+        <!-- 06.1 ELIGIBLE STUDENTS -->
 
         <article class="sd-stat-card">
 
@@ -155,73 +161,59 @@ Review Class Distribution | Datus
 
                 <span>Students Ready</span>
 
-                <h2>{{ ready|length }}</h2>
+                <h2>{{ ready_count }}</h2>
 
-                <p>Eligible for distribution</p>
+                <p>Included in this distribution</p>
 
             </div>
 
         </article>
 
 
-        <!-- 06.2 VERIFIED PDF REPORTS -->
+        <!-- 06.2 ELIGIBLE RECIPIENTS -->
 
         <article class="sd-stat-card">
 
             <div class="sd-stat-icon green">
 
-                <i class="fa-solid fa-file-circle-check"></i>
+                <i class="fa-solid fa-envelope"></i>
 
             </div>
 
             <div class="sd-stat-content">
 
-                <span>Verified PDF Reports</span>
+                <span>Outstanding Emails</span>
 
-                <h2>{{ ready|length }}</h2>
+                <h2>{{ recipient_count }}</h2>
 
-                <p>Reports selected for sending</p>
+                <p>Eligible recipient addresses</p>
 
             </div>
 
         </article>
 
 
-        <!-- 06.3 DISTRIBUTION STATUS -->
+        <!-- 06.3 PREVIOUSLY COMPLETED -->
 
         <article class="sd-stat-card">
 
             <div class="sd-stat-icon purple">
 
-                <i class="fa-solid fa-paper-plane"></i>
+                <i class="fa-solid fa-shield-halved"></i>
 
             </div>
 
             <div class="sd-stat-content">
 
-                <span>Distribution Status</span>
+                <span>Fully Sent</span>
 
-                {% if ready %}
+                <h2>
 
-                    <h2 class="sd-status-text ready">
+                    {{ delivery_totals.sent_students|default:"0" }}
 
-                        Ready
+                </h2>
 
-                    </h2>
-
-                    <p>Awaiting your confirmation</p>
-
-                {% else %}
-
-                    <h2 class="sd-status-text waiting">
-
-                        Not Ready
-
-                    </h2>
-
-                    <p>No eligible reports available</p>
-
-                {% endif %}
+                <p>Completed students in this class</p>
 
             </div>
 
@@ -231,13 +223,33 @@ Review Class Distribution | Datus
 
 
     <!-- =================================================
-         07. DISTRIBUTION REVIEW TABLE
+         07. DUPLICATE PREVENTION NOTICE
+    ================================================== -->
+
+    <div class="sd-information">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        <span>
+
+            <strong>Duplicate Prevention Active.</strong>
+
+            Previously successful deliveries for the
+            current report and recipient are excluded.
+
+            Only eligible outstanding emails are
+            included below.
+
+        </span>
+
+    </div>
+
+
+    <!-- =================================================
+         08. DISTRIBUTION REVIEW TABLE
     ================================================== -->
 
     <section class="sd-panel">
-
-
-        <!-- 07.1 PANEL HEADING -->
 
         <div class="sd-panel-heading">
 
@@ -255,8 +267,8 @@ Review Class Distribution | Datus
 
                     <p>
 
-                        Review the students, recipients and
-                        verified PDF reports.
+                        Confirm the students, outstanding
+                        recipients and report attachments.
 
                     </p>
 
@@ -266,16 +278,16 @@ Review Class Distribution | Datus
 
             <span class="sd-count">
 
-                {{ ready|length }}
+                {{ ready_count }}
 
-                Student{{ ready|length|pluralize }}
+                Student{{ ready_count|pluralize }}
 
             </span>
 
         </div>
 
 
-        <!-- 07.2 STUDENT DISTRIBUTION TABLE -->
+        <!-- 08.1 REVIEW TABLE -->
 
         <div class="sd-table-wrap">
 
@@ -289,11 +301,11 @@ Review Class Distribution | Datus
 
                         <th>Student Name</th>
 
-                        <th>Parent / Guardian Recipients</th>
+                        <th>Recipients to Send</th>
 
                         <th>Report Status</th>
 
-                        <th>Verified PDF</th>
+                        <th>PDF Attachment</th>
 
                     </tr>
 
@@ -301,7 +313,7 @@ Review Class Distribution | Datus
 
                 <tbody>
 
-                    {% for e,r in ready %}
+                    {% for item in ready %}
 
                         <tr>
 
@@ -329,7 +341,7 @@ Review Class Distribution | Datus
 
                                     <strong>
 
-                                        {{ e.student.full_name }}
+                                        {{ item.student.full_name }}
 
                                     </strong>
 
@@ -338,42 +350,38 @@ Review Class Distribution | Datus
                             </td>
 
 
-                            <!-- PARENT RECIPIENTS -->
+                            <!-- ELIGIBLE RECIPIENTS ONLY -->
 
                             <td>
 
                                 <div class="sd-recipients">
 
-                                    {% if e.parent_email %}
+                                    {% for email in item.recipients %}
 
                                         <span>
 
                                             <i class="fa-regular fa-envelope"></i>
 
-                                            {{ e.parent_email }}
+                                            {{ email }}
 
                                         </span>
 
-                                    {% endif %}
+                                    {% endfor %}
 
-                                    {% if e.second_parent_email %}
+                                    <small>
 
-                                        <span>
+                                        {{ item.recipient_count }}
 
-                                            <i class="fa-regular fa-envelope"></i>
+                                        outstanding email{{ item.recipient_count|pluralize }}
 
-                                            {{ e.second_parent_email }}
-
-                                        </span>
-
-                                    {% endif %}
+                                    </small>
 
                                 </div>
 
                             </td>
 
 
-                            <!-- REPORT STATUS -->
+                            <!-- VERIFIED REPORT -->
 
                             <td>
 
@@ -388,22 +396,17 @@ Review Class Distribution | Datus
                             </td>
 
 
-                            <!-- PDF PREVIEW -->
+                            <!-- REPORT ATTACHMENT -->
 
                             <td>
 
-                                <a href="{{ r.pdf.url }}"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   class="sd-pdf-link">
+                                <span class="sd-pdf-link">
 
                                     <i class="fa-solid fa-file-pdf"></i>
 
-                                    Preview PDF
+                                    {{ item.report.original_filename|default:"Assessment Report.pdf" }}
 
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-
-                                </a>
+                                </span>
 
                             </td>
 
@@ -412,7 +415,7 @@ Review Class Distribution | Datus
                     {% empty %}
 
 
-                        <!-- 07.3 EMPTY STATE -->
+                        <!-- 08.2 EMPTY DISTRIBUTION -->
 
                         <tr>
 
@@ -422,28 +425,28 @@ Review Class Distribution | Datus
 
                                     <div class="sd-empty-icon">
 
-                                        <i class="fa-solid fa-file-circle-exclamation"></i>
+                                        <i class="fa-solid fa-circle-check"></i>
 
                                     </div>
 
-                                    <h3>No reports ready to send</h3>
+                                    <h3>No outstanding reports ready</h3>
 
                                     <p>
 
-                                        There are currently no verified
-                                        reports with parent email addresses
-                                        available for this class.
+                                        Reports may have already been sent,
+                                        may require verification, or may
+                                        require manual delivery review.
 
                                     </p>
 
                                     <div class="sd-empty-actions">
 
-                                        <a href="{% url 'upload_reports' %}"
+                                        <a href="{{ class_url }}"
                                            class="sd-btn sd-btn-primary">
 
-                                            <i class="fa-solid fa-file-arrow-up"></i>
+                                            <i class="fa-solid fa-arrow-left"></i>
 
-                                            Upload Reports
+                                            Back to Class
 
                                         </a>
 
@@ -476,7 +479,7 @@ Review Class Distribution | Datus
 
 
     <!-- =================================================
-         08. DISTRIBUTION FORM
+         09. DISTRIBUTION FORM
     ================================================== -->
 
     <form method="POST"
@@ -489,9 +492,13 @@ Review Class Distribution | Datus
                name="year"
                value="{{ year.pk }}">
 
+        <input type="hidden"
+               name="confirmation_token"
+               value="{{ confirmation_token }}">
+
 
         <!-- =============================================
-             09. EMAIL COMPOSITION
+             10. EMAIL COMPOSITION
         ============================================== -->
 
         <section class="sd-panel">
@@ -512,7 +519,7 @@ Review Class Distribution | Datus
 
                         <p>
 
-                            Customise the email that parents
+                            Customise the message parents
                             and guardians will receive.
 
                         </p>
@@ -526,7 +533,7 @@ Review Class Distribution | Datus
             <div class="sd-form-body">
 
 
-                <!-- 09.1 EMAIL SUBJECT -->
+                <!-- 10.1 EMAIL SUBJECT -->
 
                 <div class="sd-field">
 
@@ -547,7 +554,6 @@ Review Class Distribution | Datus
                                id="emailSubject"
                                value="{{ subject }}"
                                maxlength="200"
-                               placeholder="Enter email subject"
                                required>
 
                     </div>
@@ -562,7 +568,7 @@ Review Class Distribution | Datus
                 </div>
 
 
-                <!-- 09.2 EMAIL MESSAGE -->
+                <!-- 10.2 EMAIL MESSAGE -->
 
                 <div class="sd-field">
 
@@ -576,21 +582,20 @@ Review Class Distribution | Datus
 
                     <textarea name="message"
                               id="emailMessage"
-                              rows="5"
-                              placeholder="Enter your email message"
+                              rows="7"
                               required>{{ message }}</textarea>
 
                     <small>
 
-                        This message will accompany each
-                        student's individual PDF report.
+                        This message accompanies each
+                        student's individual report.
 
                     </small>
 
                 </div>
 
 
-                <!-- 09.3 AUTOMATIC ATTACHMENT NOTICE -->
+                <!-- 10.3 ATTACHMENT INFORMATION -->
 
                 <div class="sd-attachment-note">
 
@@ -606,9 +611,9 @@ Review Class Distribution | Datus
 
                         <p>
 
-                            Each student's verified assessment
-                            report will be attached automatically
-                            to their respective email.
+                            Each recipient will receive
+                            only the verified report
+                            associated with their student.
 
                         </p>
 
@@ -622,7 +627,7 @@ Review Class Distribution | Datus
 
 
         <!-- =============================================
-             10. DISTRIBUTION CONFIRMATION
+             11. DISTRIBUTION CONFIRMATION
         ============================================== -->
 
         <section class="sd-panel">
@@ -643,8 +648,8 @@ Review Class Distribution | Datus
 
                         <p>
 
-                            Confirm the accuracy of the
-                            distribution before sending.
+                            Review the distribution list
+                            before sending.
 
                         </p>
 
@@ -657,7 +662,7 @@ Review Class Distribution | Datus
             <div class="sd-form-body">
 
 
-                <!-- 10.1 CONFIRMATION CHECKBOX -->
+                <!-- 11.1 CONFIRMATION CHECKBOX -->
 
                 <label class="sd-confirmation"
                        for="confirmSend">
@@ -674,16 +679,15 @@ Review Class Distribution | Datus
                         <strong>
 
                             I confirm that I have reviewed
-                            the class distribution list.
+                            the distribution list.
 
                         </strong>
 
                         <small>
 
-                            I have verified that the correct
-                            student reports will be sent to
-                            the listed parent or guardian
-                            email addresses.
+                            The listed students, reports
+                            and recipient email addresses
+                            are correct.
 
                         </small>
 
@@ -692,7 +696,7 @@ Review Class Distribution | Datus
                 </label>
 
 
-                <!-- 10.2 DISTRIBUTION WARNING -->
+                <!-- 11.2 DISTRIBUTION WARNING -->
 
                 <div class="sd-warning">
 
@@ -700,20 +704,17 @@ Review Class Distribution | Datus
 
                     <div>
 
-                        <strong>
-
-                            Important Distribution Notice
-
-                        </strong>
+                        <strong>Important Distribution Notice</strong>
 
                         <p>
 
-                            Each student's individual PDF will
-                            be sent as a separate email attachment
-                            to their respective parent or guardian.
+                            Emails cannot be recalled through
+                            this system once sent.
 
-                            Once sent, emails cannot be recalled
-                            through this system.
+                            The distribution list must be
+                            reviewed again if the reports,
+                            recipients or delivery statuses
+                            change before confirmation.
 
                         </p>
 
@@ -722,9 +723,9 @@ Review Class Distribution | Datus
                 </div>
 
 
-                <!-- 10.3 NO REPORTS AVAILABLE -->
+                <!-- 11.3 MANUAL REVIEW NOTICE -->
 
-                {% if not ready %}
+                {% if delivery_totals.review_students %}
 
                     <div class="sd-information">
 
@@ -732,9 +733,14 @@ Review Class Distribution | Datus
 
                         <span>
 
-                            Distribution is currently unavailable.
-                            Upload and verify reports before
-                            attempting to send emails.
+                            {{ delivery_totals.review_students }}
+
+                            student{{ delivery_totals.review_students|pluralize }}
+
+                            in this class require delivery review.
+
+                            Uncertain recipient deliveries
+                            are excluded from automatic sending.
 
                         </span>
 
@@ -746,12 +752,12 @@ Review Class Distribution | Datus
 
 
             <!-- =========================================
-                 11. FORM ACTIONS
+                 12. FORM ACTIONS
             ========================================== -->
 
             <div class="sd-form-footer">
 
-                <a href="{% url 'class_detail' school_class.pk %}?year={{ year.pk }}"
+                <a href="{{ class_url }}"
                    class="sd-btn sd-btn-secondary">
 
                     <i class="fa-solid fa-arrow-left"></i>
@@ -763,7 +769,7 @@ Review Class Distribution | Datus
                 <button type="submit"
                         class="sd-btn sd-btn-primary sd-send-button"
                         id="sendButton"
-                        data-ready-count="{{ ready|length }}"
+                        data-ready-count="{{ recipient_count }}"
                         {% if not ready %}disabled{% endif %}>
 
                     <i class="fa-solid fa-paper-plane"></i>
@@ -771,8 +777,8 @@ Review Class Distribution | Datus
                     <span id="sendButtonText">
 
                         Confirm &amp; Send
-                        {{ ready|length }}
-                        Report{{ ready|length|pluralize }}
+                        {{ recipient_count }}
+                        Email{{ recipient_count|pluralize }}
 
                     </span>
 
@@ -786,7 +792,7 @@ Review Class Distribution | Datus
 
 
     <!-- =================================================
-         12. SECURITY FOOTNOTE
+         13. SECURITY FOOTNOTE
     ================================================== -->
 
     <div class="sd-security">
@@ -795,8 +801,8 @@ Review Class Distribution | Datus
 
         <span>
 
-            Secure School Portal · Confidential student
-            assessment information
+            Secure School Portal · Confidential
+            student assessment information
 
         </span>
 
@@ -806,7 +812,7 @@ Review Class Distribution | Datus
 
 
 <!-- =====================================================
-     13. DISTRIBUTION FORM FUNCTIONALITY
+     14. DISTRIBUTION FORM FUNCTIONALITY
 ====================================================== -->
 
 <script>
@@ -835,9 +841,6 @@ Review Class Distribution | Datus
 
         }
 
-
-        // 13.1 DISTRIBUTION AVAILABILITY
-
         const readyCount = Number(
             sendButton.dataset.readyCount || 0
         );
@@ -845,7 +848,7 @@ Review Class Distribution | Datus
         let submitting = false;
 
 
-        // 13.2 UPDATE SEND BUTTON
+        // 14.1 BUTTON AVAILABILITY
 
         function updateSendButton() {
 
@@ -867,18 +870,14 @@ Review Class Distribution | Datus
         updateSendButton();
 
 
-        // 13.3 PREVENT ACCIDENTAL DOUBLE SUBMISSIONS
+        // 14.2 PREVENT ACCIDENTAL DOUBLE SUBMISSION
 
         form.addEventListener("submit", function (event) {
 
             if (
-
                 submitting ||
-
                 readyCount === 0 ||
-
                 !confirmation.checked
-
             ) {
 
                 event.preventDefault();
@@ -910,35 +909,13 @@ Review Class Distribution | Datus
         });
 
 
-        // 13.4 RESTORE BUTTON AFTER BROWSER BACK NAVIGATION
+        // 14.3 BROWSER BACK NAVIGATION
 
         window.addEventListener("pageshow", function (event) {
 
             if (event.persisted) {
 
-                submitting = false;
-
-                if (sendButtonText) {
-
-                    sendButtonText.textContent =
-                        "Confirm & Send " +
-                        readyCount +
-                        (readyCount === 1
-                            ? " Report"
-                            : " Reports");
-
-                }
-
-                const icon = sendButton.querySelector("i");
-
-                if (icon) {
-
-                    icon.className =
-                        "fa-solid fa-paper-plane";
-
-                }
-
-                updateSendButton();
+                window.location.reload();
 
             }
 
