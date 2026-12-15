@@ -2836,15 +2836,7 @@ def send_class_reports(request, pk):
     # -----------------------------------------------------
     # 18.21 RETRIEVE CLASS DELIVERY STATISTICS
     # -----------------------------------------------------
-
-    delivery_summary = get_class_delivery_summary(
-
-        school_class,
-
-        year
-
-    )
-
+    delivery_summary = get_class_delivery_summary(school_class,year)
     delivery_totals = delivery_summary["totals"]
 
 
@@ -2859,7 +2851,6 @@ def send_class_reports(request, pk):
             "year_id": str(year.pk),
             "mode": mode,
             "plans": approved_plans,
-
         },
 
         salt="datus.class.distribution",
