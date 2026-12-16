@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}
+Check Student Name | Datus ReportConnect
+{% endblock %}
+
+{% block content %}
+
+<section class="form-card"
+         style="max-width:750px;
+                margin:2rem auto;
+                overflow-wrap:anywhere;">
+
+    <h1>
+        Check this student's name
+    </h1>
+
+    <p>
+        We found a matching student record for
+        <strong>{{ name }}</strong>.
+        No changes have been saved.
+    </p>
+
+    {% for student, placements in matches %}
+
+        <article style="
+            border:1px solid #cbd5e1;
+            padding:1rem;
+            border-radius:10px;
+            margin:1rem 0;
+        ">
+
+            <strong>
+                {{ student.full_name }}
+            </strong>
+
+            <p>
+                Student ID
+                <code>{{ student.pk }}</code>
+            </p>
+
+            <p>
+                Registered
+                {{ student.created_at|date:"j M Y, H:i" }}
+            </p>
+
+            {% for item in placements %}
+
+                <p>
+
+                    {{ item.school_class }}
+
+                    ·
+
+                    {{ item.academic_year }}
+
+                    {% if not item.active %}
+                        (Inactive)
+                    {% endif %}
+
+                    <a href="{% url 'student_edit' item.pk %}">
+                        View details
+                    </a>
+
+                </p>
+
+            {% empty %}
+
+                <p>
+                    No enrolments yet.
+                </p>
+
+            {% endfor %}
+
+            {% if not enrollment %}
+
+                <a href="{% url 'student_enrol' %}?student={{ student.pk }}">
+
+                    Enrol this student
+
+                </a>
+
+            {% endif %}
+
+        </article>
+
+    {% endfor %}
+
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {% for field in form %}
+
+            {{ field.as_hidden }}
+
+        {% endfor %}
+
+        <input type="hidden"
+               name="student_review_token"
+               value="{{ token }}">
+
+        <label>
+
+            <input type="checkbox"
+                   name="different_student"
+                   value="yes"
+                   required>
+
+            I have verified that this is a different
+            child with the same name.
+
+        </label>
+
+        <p>
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                {% if enrollment %}
+
+                    Save changes
+
+                {% else %}
+
+                    Register a different student
+
+                {% endif %}
+
+            </button>
+
+            <a href="{{ request.path }}">
+                Cancel
+            </a>
+
+        </p>
+
+    </form>
+
+</section>
+
+{% endblock %}

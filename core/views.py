@@ -12,6 +12,14 @@
 # 01. IMPORTS
 
 from datetime import datetime
+
+from .student_checks import (
+    clean_name,
+    name_key,
+    name_index,
+    excel_student,
+    _review_student_name,
+)
 from openpyxl import load_workbook, Workbook
 from django import core, forms
 from django.conf import settings
@@ -667,6 +675,21 @@ def student_create(request):
 
             with transaction.atomic():
 
+                name = clean_name(
+                    form.cleaned_data["full_name"]
+                )
+
+                review = _review_student_name(
+                    request,
+                    form,
+                    name
+                )
+
+                if review is not None:
+                    return review
+
+                form.instance.full_name = name
+
                 student = form.save()
 
                 # CREATE AUDIT RECORD
@@ -700,7 +723,9 @@ def student_create(request):
                 "Student record created successfully."
             )
 
-            return redirect("student_enrol")
+            return redirect(
+                f"{reverse('student_enrol')}?student={student.pk}"
+            )
 
     else:
 
@@ -796,9 +821,19 @@ def student_enrol(request):
 
     else:
 
-        form = EnrollmentForm()
+        form = EnrollmentForm(
+            initial={
+                "student": request.GET.get("student")
+            }
+        )
 
     # -----------------------------------------------------
+    form.fields["student"].label_from_instance = (
+        lambda student: (
+            f"{student.full_name} | {student.pk}"
+        )
+    )
+
     # 10.2 STUDENT ENROLMENT CONTEXT
     # -----------------------------------------------------
 
@@ -1233,7 +1268,13 @@ def import_students(request):
 
                 headers = {
 
-                    str(cell.value).strip().lower(): index
+                    " ".join(
+                        str(cell.value).lower().split()
+                    ).replace(
+                        " /", "/"
+                    ).replace(
+                        "/ ", "/"
+                    ): index
 
                     for index, cell in enumerate(
                         worksheet[1]
@@ -1252,7 +1293,7 @@ def import_students(request):
 
                     "full name",
                     "class",
-                    "parent/ guardian email",
+                    "parent/guardian email",
                     "academic year",
 
                 ]
@@ -1285,6 +1326,10 @@ def import_students(request):
 
                 errors = []
 
+                index_by_name = name_index()
+
+                imported = set()
+
                 second_email_header = (
                     "second parent/guardian email"
                 )
@@ -1316,7 +1361,7 @@ def import_students(request):
                         ]
 
                         parent = row[
-                            headers["parent/ guardian email"]
+                            headers["parent/guardian email"]
                         ]
 
                         year_name = row[
@@ -1342,7 +1387,19 @@ def import_students(request):
 
                         # CLEAN EXCEL VALUES
 
-                        name = str(name).strip()
+                        name = clean_name(name)
+
+                        if not name:
+
+                            raise ValueError(
+                                "Missing student name."
+                            )
+
+                        raw_id = (
+                            row[headers["student id"]]
+                            if "student id" in headers
+                            else None
+                        )
 
                         class_name = str(
                             class_name
@@ -1403,34 +1460,49 @@ def import_students(request):
 
                         with transaction.atomic():
 
-                            student, student_created = (
-                                Student.objects.get_or_create(
-                                    full_name=name
-                                )
+                            student, is_new = excel_student(
+                                name,
+                                raw_id,
+                                index_by_name
                             )
+
+                            identity = (
+                                student.pk,
+                                year.pk
+                            )
+
+                            if identity in imported:
+
+                                raise ValueError(
+                                    "Repeated student and academic year. "
+                                    "First row kept."
+                                )
+
+                            values = {
+                                "school_class": school_class,
+                                "parent_email": parent,
+                            }
+
+                            if second_email_header in headers:
+
+                                values["second_parent_email"] = second_parent
 
                             enrollment, enrollment_created = (
                                 Enrollment.objects.update_or_create(
-
                                     student=student,
-
                                     academic_year=year,
-
-                                    defaults={
-
-                                        "school_class":
-                                            school_class,
-
-                                        "parent_email":
-                                            parent,
-
-                                        "second_parent_email":
-                                            second_parent,
-
-                                    }
-
+                                    defaults=values
                                 )
                             )
+
+                        imported.add(identity)
+
+                        if is_new:
+
+                            index_by_name.setdefault(
+                                name_key(name),
+                                []
+                            ).append(student.pk)
 
                         if enrollment_created:
 
@@ -1494,10 +1566,20 @@ def import_students(request):
 
                 }
 
-                messages.success(
-                    request,
-                    "Excel import processing completed."
-                )
+                if errors:
+
+                    messages.warning(
+                        request,
+                        f"Skipped {skipped} row(s). "
+                        f"First issue: {errors[0]}"
+                    )
+
+                else:
+
+                    messages.success(
+                        request,
+                        "Excel import processing completed."
+                    )
 
 
             # ---------------------------------------------
@@ -3165,7 +3247,7 @@ def download_template(request):
 
         "Second Parent/Guardian Email",
 
-        "Academic Year"
+        "Academic Year", "Student ID"
 
     ])
 
@@ -3184,7 +3266,7 @@ def download_template(request):
 
         "second@example.com",
 
-        "2026/2027"
+        "2026/2027", ""
 
     ])
 
@@ -4511,6 +4593,18 @@ def student_edit(request, pk):
                     new_name = form.cleaned_data[
                         "full_name"
                     ]
+
+                    new_name = clean_name(new_name)
+
+                    review = _review_student_name(
+                        request,
+                        form,
+                        new_name,
+                        enrollment
+                    )
+
+                    if review is not None:
+                        return review
 
                     if student.full_name != new_name:
 
