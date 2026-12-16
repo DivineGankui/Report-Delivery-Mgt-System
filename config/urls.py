@@ -1,16 +1,15 @@
 
-# =========================================================
 # DATUS REPORTCONNECT
 # IB PYP REPORT DELIVERY MANAGEMENT SYSTEM
-#
+
 # FILE: config/urls.py
 # DESCRIPTION: Main project URL configuration
-# =========================================================
 
 
-# =========================================================
+
+
 # 01. REQUIRED IMPORTS
-# =========================================================
+
 from django.contrib import admin
 from django.urls import path, include
 from django.contrib.auth import views as auth_views
@@ -21,9 +20,8 @@ from django.http import FileResponse, Http404, JsonResponse
 from django.views.decorators.http import require_safe
 
 
-# =========================================================
 # 02. PWA SERVICE WORKER VIEW
-# =========================================================
+
 @require_safe
 def service_worker(request):
     file_path = finders.find(
@@ -45,9 +43,8 @@ def service_worker(request):
     return response
 
 
-# =========================================================
+
 # 03. PWA APPLICATION HEALTH CHECK
-# =========================================================
 @require_safe
 def pwa_health_check(request):
     response = JsonResponse({

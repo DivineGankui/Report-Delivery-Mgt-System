@@ -162,6 +162,14 @@
 
 
     <!-- =================================================
+     07.8 NOTIFICATION SYSTEM STYLESHEET
+     ================================================== -->
+
+    <link rel="stylesheet"
+      href="{% static 'css/notifications.css' %}?v=3">
+
+
+    <!-- =================================================
          08. PAGE-SPECIFIC STYLESHEETS
 
          Page-specific stylesheets must load after
@@ -509,75 +517,388 @@
 
             <div class="header-actions">
 
+<!-- =====================================
+     15.3 NOTIFICATION MANAGEMENT SYSTEM
+====================================== -->
 
-                <!-- =====================================
-                     15.3 NOTIFICATIONS
-                ====================================== -->
-
-                <div class="notification-wrapper">
-
-
-                    <!-- NOTIFICATION BUTTON -->
-
-                    <button
-                        type="button"
-                        class="header-action-btn"
-                        id="notificationToggle"
-                        aria-label="Notifications"
-                        aria-expanded="false"
-                        aria-controls="notificationPanel"
-                        title="Notifications"
-                    >
-
-                        <i class="fa-regular fa-bell"
-                           aria-hidden="true"></i>
-
-                        <span class="notification-indicator"
-                              hidden>
-                        </span>
-
-                    </button>
+<div class="notification-wrapper"
+     id="notificationWrapper"
+     data-feed-url="{% url 'notification_feed' %}"
+     data-count-url="{% url 'notification_unread_count' %}"
+     data-mark-all-url="{% url 'notification_mark_all_read' %}"
+     data-read-url="{% url 'notification_mark_read' 0 %}"
+     data-unread-url="{% url 'notification_mark_unread' 0 %}"
+     data-centre-url="{% url 'dashboard' %}">
 
 
-                    <!-- NOTIFICATION DROPDOWN PANEL -->
+    <!-- =================================
+         15.3.1 CSRF PROTECTION
+    ================================== -->
 
-                    <div
-                        class="notification-panel"
-                        id="notificationPanel"
+    <form id="notificationCsrfForm" hidden>
+
+        {% csrf_token %}
+
+    </form>
+
+
+    <!-- =================================
+         15.3.2 NOTIFICATION BELL
+    ================================== -->
+
+    <button
+        type="button"
+        class="header-action-btn notification-toggle"
+        id="notificationToggle"
+        aria-label="Notifications"
+        aria-expanded="false"
+        aria-controls="notificationPanel"
+        title="Notifications"
+    >
+
+        <i class="fa-regular fa-bell"
+           id="notificationBellIcon"
+           aria-hidden="true"></i>
+
+        <span
+            class="notification-indicator"
+            id="notificationBadge"
+            aria-hidden="true"
+            hidden
+        >
+            0
+        </span>
+
+    </button>
+
+
+    <!-- ACCESSIBILITY ANNOUNCEMENT -->
+
+    <span
+        class="notification-sr-only"
+        id="notificationAnnouncement"
+        aria-live="polite"
+    ></span>
+
+
+    <!-- =================================
+         15.3.3 NOTIFICATION PANEL
+    ================================== -->
+
+    <div
+        class="notification-panel"
+        id="notificationPanel"
+        role="region"
+        aria-labelledby="notificationPanelTitle"
+        hidden
+    >
+
+
+        <!-- =============================
+             15.3.4 NOTIFICATION HEADER
+        ============================== -->
+
+        <div class="notification-heading">
+
+            <div class="notification-heading-info">
+
+                <h3 id="notificationPanelTitle">
+                    Notifications
+                </h3>
+
+                <span id="notificationSubtitle">
+                    Stay informed about recent activity
+                </span>
+
+            </div>
+
+
+            <!-- HEADER ACTION BUTTONS -->
+
+            <div class="notification-header-actions">
+
+
+                <!-- SOUND CONTROL -->
+
+                <button
+                    type="button"
+                    class="notification-sound-btn"
+                    id="notificationSoundToggle"
+                    aria-label="Enable notification sound"
+                    aria-pressed="false"
+                    title="Enable notification sound"
+                    disabled
+                >
+
+                    <i class="fa-solid fa-volume-xmark"
+                       id="notificationSoundIcon"
+                       aria-hidden="true"></i>
+
+                </button>
+
+
+                <!-- CLOSE BUTTON -->
+
+                <button
+                    type="button"
+                    class="notification-close-btn"
+                    id="notificationClose"
+                    aria-label="Close notifications"
+                    title="Close notifications"
+                >
+
+                    <i class="fa-solid fa-xmark"
+                       aria-hidden="true"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =============================
+             15.3.5 NOTIFICATION FILTERS
+        ============================== -->
+
+        <div class="notification-toolbar">
+
+            <div
+                class="notification-filters"
+                role="group"
+                aria-label="Filter notifications"
+            >
+
+
+                <!-- ALL NOTIFICATIONS -->
+
+                <button
+                    type="button"
+                    class="notification-filter active"
+                    data-notification-filter="all"
+                    aria-pressed="true"
+                >
+
+                    All
+
+                </button>
+
+
+                <!-- UNREAD NOTIFICATIONS -->
+
+                <button
+                    type="button"
+                    class="notification-filter"
+                    data-notification-filter="unread"
+                    aria-pressed="false"
+                >
+
+                    Unread
+
+                    <span
+                        class="notification-filter-count"
+                        id="notificationUnreadFilterCount"
                         hidden
                     >
+                        0
+                    </span>
 
-                        <div class="notification-heading">
-
-                            <strong>Notifications</strong>
-
-                            <span>Recent activity</span>
-
-                        </div>
+                </button>
 
 
-                        <!-- EMPTY NOTIFICATION STATE -->
+                <!-- READ NOTIFICATIONS -->
 
-                        <div class="notification-empty">
+                <button
+                    type="button"
+                    class="notification-filter"
+                    data-notification-filter="read"
+                    aria-pressed="false"
+                >
 
-                            <i class="fa-regular fa-bell notification-empty-icon"
-                               aria-hidden="true"></i>
+                    Read
 
-                            <strong>
-                                You're all caught up!
-                            </strong>
+                </button>
 
-                            <small>
-                                New system notifications
-                                will appear here.
-                            </small>
+            </div>
 
-                        </div>
+        </div>
 
-                    </div>
 
-                </div>
+        <!-- =============================
+             15.3.6 NOTIFICATION ACTIONS
+        ============================== -->
 
+        <div class="notification-actions">
+
+            <span class="notification-recent-label">
+
+                Recent activity
+
+            </span>
+
+            <button
+                type="button"
+                class="notification-mark-all"
+                id="notificationMarkAll"
+                title="Mark all notifications as read"
+                disabled
+            >
+
+                <i class="fa-solid fa-check-double"
+                   aria-hidden="true"></i>
+
+                <span>Mark all as read</span>
+
+            </button>
+
+        </div>
+
+
+        <!-- =============================
+             15.3.7 LOADING STATE
+        ============================== -->
+
+        <div
+            class="notification-loading"
+            id="notificationLoading"
+            role="status"
+            hidden
+        >
+
+            <i class="fa-solid fa-circle-notch fa-spin"
+               aria-hidden="true"></i>
+
+            <span>Loading notifications...</span>
+
+        </div>
+
+
+        <!-- =============================
+             15.3.8 NOTIFICATION LIST
+        ============================== -->
+
+        <div
+            class="notification-list"
+            id="notificationList"
+            aria-label="Recent notifications"
+        >
+
+            <!-- Notifications will be generated
+                 dynamically by notifications.js -->
+
+        </div>
+
+
+        <!-- =============================
+             15.3.9 EMPTY STATE
+        ============================== -->
+
+        <div
+            class="notification-empty"
+            id="notificationEmpty"
+            hidden
+        >
+
+            <div class="notification-empty-illustration">
+
+                <i class="fa-regular fa-bell"
+                   aria-hidden="true"></i>
+
+            </div>
+
+            <strong id="notificationEmptyTitle">
+
+                You're all caught up!
+
+            </strong>
+
+            <small id="notificationEmptyMessage">
+
+                New system notifications
+                will appear here.
+
+            </small>
+
+        </div>
+
+
+        <!-- =============================
+             15.3.10 ERROR STATE
+        ============================== -->
+
+        <div
+            class="notification-error"
+            id="notificationError"
+            role="status"
+            hidden
+        >
+
+            <i class="fa-solid fa-circle-exclamation"
+               aria-hidden="true"></i>
+
+            <strong>
+
+                Unable to load notifications
+
+            </strong>
+
+            <small>
+
+                Please check your connection
+                and try again.
+
+            </small>
+
+            <button
+                type="button"
+                class="notification-retry-btn"
+                id="notificationRetry"
+            >
+
+                <i class="fa-solid fa-arrows-rotate"
+                   aria-hidden="true"></i>
+
+                Try Again
+
+            </button>
+
+        </div>
+
+
+        <!-- =============================
+             15.3.11 LOAD OLDER NOTIFICATIONS
+        ============================== -->
+        <div
+            class="notification-load-more-wrapper"
+            id="notificationLoadMoreWrapper"
+            hidden>
+
+            <button
+                type="button" class="notification-load-more" id="notificationLoadMore">
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i> Load older notifications
+            </button>
+        </div>
+
+
+        <!-- =============================
+             15.3.12 NOTIFICATION FOOTER
+        ============================== -->
+        <div class="notification-footer">
+            <div class="notification-footer-status">
+                <span class="notification-live-dot"
+                      aria-hidden="true"></span>
+                <span id="notificationConnectionStatus">
+                    Automatic updates enabled
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- =====================================
+     END OF NOTIFICATION MANAGEMENT SYSTEM
+====================================== -->
 
                 <!-- =====================================
                      15.4 DARK AND LIGHT MODE TOGGLE
@@ -890,7 +1211,24 @@
     defer>
 </script>
 
+<!-- =====================================================
+     27. NOTIFICATION MANAGEMENT JAVASCRIPT
 
+     Notification retrieval
+     Unread notification counter
+     Dropdown interactions
+     Read and unread management
+     Automatic notification polling
+====================================================== -->
+
+{% if request.user.is_authenticated %}
+
+<script
+    src="{% static 'js/notifications.js' %}?v=2"
+    defer>
+</script>
+
+{% endif %}
 <!-- =====================================================
      END OF BASE.HTML
 

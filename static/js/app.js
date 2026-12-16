@@ -18,13 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const themeToggle = document.getElementById("themeToggle");
 
-    // Support either notification button ID.
-    const notificationToggle =
-        document.getElementById("notificationToggle") ||
-        document.getElementById("notificationButton");
-
-    const notificationPanel =
-        document.getElementById("notificationPanel");
+   
 
     const mobileQuery = window.matchMedia("(max-width: 700px)");
 
@@ -242,64 +236,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /* =====================================================
-       5. NOTIFICATION DROPDOWN
-    ===================================================== */
-
-    function closeNotifications() {
-
-        if (!notificationPanel || !notificationToggle) return;
-
-        notificationPanel.hidden = true;
-
-        notificationToggle.setAttribute(
-            "aria-expanded",
-            "false"
-        );
-    }
-
-    function toggleNotifications(event) {
-
-        if (!notificationPanel || !notificationToggle) return;
-
-        event.stopPropagation();
-
-        const isOpen = !notificationPanel.hidden;
-
-        notificationPanel.hidden = isOpen;
-
-        notificationToggle.setAttribute(
-            "aria-expanded",
-            String(!isOpen)
-        );
-    }
-
-    notificationToggle?.addEventListener(
-        "click",
-        toggleNotifications
-    );
-
-    notificationPanel?.addEventListener(
-        "click",
-        function (event) {
-            event.stopPropagation();
-        }
-    );
-
-    document.addEventListener("click", function (event) {
-
-        if (
-            notificationPanel &&
-            notificationToggle &&
-            !notificationPanel.hidden &&
-            !notificationPanel.contains(event.target) &&
-            !notificationToggle.contains(event.target)
-        ) {
-            closeNotifications();
-        }
-
-    });
-
 
     /* =====================================================
        6. PASSWORD VISIBILITY
@@ -349,19 +285,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       7. KEYBOARD ACCESSIBILITY
-    ===================================================== */
+   7. KEYBOARD ACCESSIBILITY
+===================================================== */
 
-    document.addEventListener("keydown", function (event) {
+document.addEventListener("keydown", function (event) {
 
-        if (event.key === "Escape") {
+    if (event.key === "Escape") {
 
-            closeMobileSidebar();
-            closeNotifications();
+        closeMobileSidebar();
 
-        }
+    }
 
-    });
+});
 
 
     /* =====================================================
@@ -377,13 +312,5 @@ document.addEventListener("DOMContentLoaded", function () {
         )
     );
 
-    if (notificationPanel && notificationToggle) {
-
-        notificationToggle.setAttribute(
-            "aria-expanded",
-            String(!notificationPanel.hidden)
-        );
-
-    }
 
 });

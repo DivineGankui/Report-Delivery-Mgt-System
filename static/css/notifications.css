@@ -1,0 +1,1866 @@
+/* =========================================================
+   DATUS REPORTCONNECT
+   DATUS INTERNATIONAL SCHOOL
+
+   FILE: notifications.css
+   DESCRIPTION: Notification management interface
+   VERSION: 1.0
+========================================================= */
+
+
+/* =========================================================
+   01. NOTIFICATION DESIGN VARIABLES
+========================================================= */
+
+.notification-wrapper {
+    --nt-primary: #2563eb;
+    --nt-primary-soft: #eff6ff;
+    --nt-background: #ffffff;
+    --nt-surface: #f8fafc;
+    --nt-text: #172033;
+    --nt-muted: #64748b;
+    --nt-border: #e2e8f0;
+    --nt-success: #059669;
+    --nt-warning: #d97706;
+    --nt-danger: #ef4444;
+    --nt-purple: #7c3aed;
+    --nt-shadow: 0 18px 55px rgba(15, 23, 42, 0.16);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   02. DARK MODE VARIABLES
+========================================================= */
+
+html[data-theme="dark"] .notification-wrapper {
+    --nt-primary: #60a5fa;
+    --nt-primary-soft: rgba(37, 99, 235, 0.13);
+    --nt-background: #1f2937;
+    --nt-surface: #253449;
+    --nt-text: #f8fafc;
+    --nt-muted: #9ca3af;
+    --nt-border: rgba(148, 163, 184, 0.18);
+    --nt-success: #34d399;
+    --nt-warning: #fbbf24;
+    --nt-danger: #f87171;
+    --nt-purple: #a78bfa;
+    --nt-shadow: 0 18px 55px rgba(0, 0, 0, 0.4);
+}
+
+
+/* =========================================================
+   03. NOTIFICATION VISIBILITY
+========================================================= */
+
+.notification-wrapper [hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   04. NOTIFICATION BELL BUTTON
+========================================================= */
+
+.notification-wrapper .notification-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid var(--nt-border);
+    border-radius: 11px;
+
+    background: var(--nt-background);
+    color: var(--nt-muted);
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.notification-wrapper .notification-toggle i {
+    font-size: 19px;
+}
+
+.notification-wrapper .notification-toggle:hover,
+.notification-wrapper .notification-toggle[aria-expanded="true"] {
+    background: var(--nt-primary-soft);
+    color: var(--nt-primary);
+    border-color: var(--nt-primary);
+}
+
+
+/* =========================================================
+   05. UNREAD NOTIFICATION BADGE
+========================================================= */
+
+.notification-wrapper .notification-indicator {
+    position: absolute;
+
+    top: -6px;
+    right: -6px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+
+    box-sizing: border-box;
+
+    border: 2px solid var(--nt-background);
+    border-radius: 20px;
+
+    background: #ef4444;
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   06. UNREAD BELL STATE
+========================================================= */
+
+.notification-wrapper.has-unread .notification-toggle {
+    color: var(--nt-primary);
+}
+
+.notification-wrapper.has-unread #notificationBellIcon {
+    transform-origin: top center;
+}
+
+
+/* =========================================================
+   07. NEW NOTIFICATION ANIMATION
+========================================================= */
+
+.notification-wrapper.notification-ring
+#notificationBellIcon {
+    animation: nt-bell-ring 0.7s ease;
+}
+
+@keyframes nt-bell-ring {
+
+    0%, 100% {
+        transform: rotate(0);
+    }
+
+    15%, 45%, 75% {
+        transform: rotate(12deg);
+    }
+
+    30%, 60%, 90% {
+        transform: rotate(-12deg);
+    }
+}
+
+
+/* =========================================================
+   08. NOTIFICATION DROPDOWN PANEL
+========================================================= */
+
+.notification-wrapper .notification-panel {
+    position: absolute;
+
+    top: calc(100% + 16px);
+    right: 0;
+    left: auto;
+
+    z-index: 1500;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 410px;
+    max-width: calc(100vw - 32px);
+    max-height: min(620px, calc(100dvh - 110px));
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+    background: var(--nt-background);
+
+    border: 1px solid var(--nt-border);
+    border-radius: 16px;
+
+    box-shadow: var(--nt-shadow);
+
+    color: var(--nt-text);
+
+    overflow: hidden;
+
+    animation: nt-panel-enter 0.18s ease-out;
+}
+
+@keyframes nt-panel-enter {
+
+    from {
+        opacity: 0;
+        transform: translateY(-7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   09. DROPDOWN HEADER
+========================================================= */
+
+.notification-wrapper .notification-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 12px;
+    padding: 21px 20px 17px;
+
+    border-bottom: 1px solid var(--nt-border);
+
+    flex-shrink: 0;
+}
+
+.notification-wrapper .notification-heading-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+    min-width: 0;
+}
+
+.notification-wrapper .notification-heading h3 {
+    margin: 0;
+
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.3;
+
+    color: var(--nt-text);
+}
+
+.notification-wrapper .notification-heading-info span {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: var(--nt-muted);
+}
+
+
+/* =========================================================
+   10. CLOSE NOTIFICATION BUTTON
+========================================================= */
+
+.notification-wrapper .notification-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--nt-muted);
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.notification-wrapper .notification-close-btn:hover {
+    background: var(--nt-surface);
+    color: var(--nt-text);
+}
+
+
+/* =========================================================
+   11. NOTIFICATION TOOLBAR
+========================================================= */
+
+.notification-wrapper .notification-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+    padding: 12px 16px;
+
+    border-bottom: 1px solid var(--nt-border);
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   12. NOTIFICATION FILTERS
+========================================================= */
+
+.notification-wrapper .notification-filters {
+    display: flex;
+    align-items: center;
+
+    gap: 4px;
+    padding: 3px;
+
+    border-radius: 9px;
+
+    background: var(--nt-surface);
+}
+
+.notification-wrapper .notification-filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+    padding: 7px 11px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: transparent;
+    color: var(--nt-muted);
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.notification-wrapper .notification-filter:hover {
+    color: var(--nt-primary);
+}
+
+.notification-wrapper .notification-filter.active {
+    background: var(--nt-background);
+    color: var(--nt-primary);
+
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+
+/* =========================================================
+   13. UNREAD FILTER COUNTER
+========================================================= */
+
+.notification-wrapper .notification-filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 17px;
+    height: 17px;
+
+    padding: 0 4px;
+
+    border-radius: 20px;
+
+    background: var(--nt-primary-soft);
+    color: var(--nt-primary);
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   14. MARK ALL AS READ BUTTON
+========================================================= */
+
+.notification-wrapper .notification-mark-all {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+    padding: 7px 5px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: transparent;
+    color: var(--nt-primary);
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.notification-wrapper .notification-mark-all:hover {
+    background: var(--nt-primary-soft);
+}
+
+.notification-wrapper .notification-mark-all:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: transparent;
+}
+
+
+/* =========================================================
+   15. NOTIFICATION LIST
+========================================================= */
+
+.notification-wrapper .notification-list {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    min-height: 0;
+    max-height: 390px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--nt-border) transparent;
+}
+
+.notification-wrapper .notification-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.notification-wrapper .notification-list::-webkit-scrollbar-thumb {
+    background: var(--nt-border);
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   16. INDIVIDUAL NOTIFICATION ITEM
+========================================================= */
+
+.notification-wrapper .notification-item {
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    width: 100%;
+    padding: 16px 18px;
+
+    box-sizing: border-box;
+
+    border: none;
+    border-bottom: 1px solid var(--nt-border);
+
+    background: var(--nt-background);
+    color: var(--nt-text);
+
+    font-family: inherit;
+    text-align: left;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: background 0.18s ease;
+}
+
+.notification-wrapper .notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-wrapper .notification-item:hover {
+    background: var(--nt-surface);
+}
+
+
+/* =========================================================
+   17. UNREAD NOTIFICATION ITEM
+========================================================= */
+
+.notification-wrapper .notification-item.is-unread {
+    background: var(--nt-primary-soft);
+}
+
+.notification-wrapper .notification-item.is-unread:hover {
+    background: var(--nt-surface);
+}
+
+.notification-wrapper .notification-item.is-unread::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 3px;
+
+    background: var(--nt-primary);
+}
+
+
+/* =========================================================
+   18. NOTIFICATION CATEGORY ICON
+========================================================= */
+
+.notification-wrapper .notification-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+
+    flex: 0 0 43px;
+
+    border-radius: 12px;
+
+    background: var(--nt-primary-soft);
+    color: var(--nt-primary);
+
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   19. CATEGORY ICON COLOURS
+========================================================= */
+
+/* STUDENT */
+
+.notification-wrapper .notification-icon.category-student {
+    background: rgba(37, 99, 235, 0.12);
+    color: var(--nt-primary);
+}
+
+
+/* REPORT */
+
+.notification-wrapper .notification-icon.category-report {
+    background: rgba(5, 150, 105, 0.12);
+    color: var(--nt-success);
+}
+
+
+/* EMAIL */
+
+.notification-wrapper .notification-icon.category-email {
+    background: rgba(124, 58, 237, 0.12);
+    color: var(--nt-purple);
+}
+
+
+/* USER */
+
+.notification-wrapper .notification-icon.category-user {
+    background: rgba(14, 165, 233, 0.12);
+    color: #0284c7;
+}
+
+
+/* ACADEMIC */
+
+.notification-wrapper .notification-icon.category-academic {
+    background: rgba(217, 119, 6, 0.12);
+    color: var(--nt-warning);
+}
+
+
+/* SECURITY */
+
+.notification-wrapper .notification-icon.category-security {
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--nt-danger);
+}
+
+
+/* SYSTEM */
+
+.notification-wrapper .notification-icon.category-system {
+    background: var(--nt-surface);
+    color: var(--nt-muted);
+}
+
+
+/* =========================================================
+   20. NOTIFICATION SEVERITY COLOURS
+========================================================= */
+
+.notification-wrapper .notification-icon.level-success {
+    background: rgba(5, 150, 105, 0.12);
+    color: var(--nt-success);
+}
+
+.notification-wrapper .notification-icon.level-warning {
+    background: rgba(217, 119, 6, 0.12);
+    color: var(--nt-warning);
+}
+
+.notification-wrapper .notification-icon.level-error {
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--nt-danger);
+}
+
+
+/* =========================================================
+   21. NOTIFICATION CONTENT
+========================================================= */
+
+.notification-wrapper .notification-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    gap: 5px;
+
+    min-width: 0;
+}
+
+
+/* =========================================================
+   22. NOTIFICATION TITLE
+========================================================= */
+
+.notification-wrapper .notification-title {
+    display: block;
+
+    margin: 0;
+
+    color: var(--nt-text);
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   23. NOTIFICATION MESSAGE
+========================================================= */
+
+.notification-wrapper .notification-message {
+    display: -webkit-box;
+
+    margin: 0;
+
+    color: var(--nt-muted);
+
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   24. NOTIFICATION METADATA
+========================================================= */
+
+.notification-wrapper .notification-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 7px;
+    margin-top: 3px;
+
+    color: var(--nt-muted);
+
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.notification-wrapper .notification-time {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 4px;
+}
+
+.notification-wrapper .notification-category {
+    color: var(--nt-primary);
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   25. UNREAD STATUS DOT
+========================================================= */
+
+.notification-wrapper .notification-unread-dot {
+    display: block;
+
+    width: 8px;
+    height: 8px;
+
+    margin-top: 7px;
+
+    flex: 0 0 8px;
+
+    border-radius: 50%;
+
+    background: var(--nt-primary);
+}
+
+.notification-wrapper
+.notification-item:not(.is-unread)
+.notification-unread-dot {
+    visibility: hidden;
+}
+
+
+/* =========================================================
+   26. EMPTY NOTIFICATION STATE
+========================================================= */
+
+.notification-wrapper .notification-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 235px;
+    padding: 30px 24px;
+
+    box-sizing: border-box;
+
+    text-align: center;
+}
+
+.notification-wrapper .notification-empty-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 70px;
+    height: 70px;
+
+    margin-bottom: 5px;
+
+    border-radius: 50%;
+
+    background: var(--nt-primary-soft);
+    color: var(--nt-primary);
+
+    font-size: 27px;
+}
+
+.notification-wrapper .notification-empty strong {
+    color: var(--nt-text);
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.notification-wrapper .notification-empty small {
+    max-width: 250px;
+
+    color: var(--nt-muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   27. LOADING NOTIFICATION STATE
+========================================================= */
+
+.notification-wrapper .notification-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 150px;
+    padding: 20px;
+
+    color: var(--nt-muted);
+
+    font-size: 13px;
+}
+
+.notification-wrapper .notification-loading i {
+    color: var(--nt-primary);
+    font-size: 20px;
+}
+
+
+/* =========================================================
+   28. NOTIFICATION ERROR STATE
+========================================================= */
+
+.notification-wrapper .notification-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 220px;
+    padding: 25px;
+
+    box-sizing: border-box;
+
+    text-align: center;
+}
+
+.notification-wrapper .notification-error > i {
+    color: var(--nt-warning);
+    font-size: 30px;
+}
+
+.notification-wrapper .notification-error strong {
+    color: var(--nt-text);
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.notification-wrapper .notification-error small {
+    color: var(--nt-muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   29. RETRY NOTIFICATION BUTTON
+========================================================= */
+
+.notification-wrapper .notification-retry-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-top: 7px;
+    padding: 9px 16px;
+
+    border: 1px solid var(--nt-border);
+    border-radius: 8px;
+
+    background: var(--nt-background);
+    color: var(--nt-primary);
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.notification-wrapper .notification-retry-btn:hover {
+    background: var(--nt-primary-soft);
+    border-color: var(--nt-primary);
+}
+
+
+/* =========================================================
+   30. NOTIFICATION FOOTER
+========================================================= */
+
+.notification-wrapper .notification-footer {
+    padding: 12px 16px;
+
+    border-top: 1px solid var(--nt-border);
+
+    background: var(--nt-background);
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   32. ACCESSIBLE SCREEN READER CONTENT
+========================================================= */
+
+.notification-wrapper .notification-sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+
+    border: 0;
+}
+
+
+/* =========================================================
+   33. KEYBOARD FOCUS STATES
+========================================================= */
+
+.notification-wrapper button:focus-visible,
+.notification-wrapper a:focus-visible,
+.notification-wrapper .notification-item:focus-visible {
+    outline: 2px solid var(--nt-primary);
+    outline-offset: -2px;
+}
+
+
+/* =========================================================
+   34. DARK MODE REFINEMENTS
+========================================================= */
+
+html[data-theme="dark"]
+.notification-wrapper .notification-filter.active {
+    box-shadow: none;
+}
+
+html[data-theme="dark"]
+.notification-wrapper .notification-icon.category-user {
+    color: #38bdf8;
+}
+
+html[data-theme="dark"]
+.notification-wrapper .notification-item.is-unread {
+    background: rgba(37, 99, 235, 0.10);
+}
+
+html[data-theme="dark"]
+.notification-wrapper .notification-item:hover {
+    background: var(--nt-surface);
+}
+
+
+/* =========================================================
+   35. TABLET RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    .notification-wrapper .notification-panel {
+        width: 390px;
+    }
+
+}
+
+
+/* =========================================================
+   36. MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .notification-wrapper .notification-panel {
+        position: fixed;
+
+        top: 76px;
+        right: 12px;
+        left: 12px;
+
+        width: auto;
+        max-width: none;
+
+        max-height: calc(100dvh - 92px);
+
+        border-radius: 14px;
+    }
+
+    .notification-wrapper .notification-toggle {
+        width: 39px;
+        height: 39px;
+    }
+
+    .notification-wrapper .notification-heading {
+        padding: 17px 16px;
+    }
+
+    .notification-wrapper .notification-toolbar {
+        padding: 11px 12px;
+    }
+
+    .notification-wrapper .notification-list {
+        max-height: 55dvh;
+    }
+
+    .notification-wrapper .notification-item {
+        padding: 14px;
+    }
+
+    .notification-wrapper .notification-footer {
+        padding: 10px 12px;
+    }
+
+}
+
+
+/* =========================================================
+   37. SMALL MOBILE DEVICES
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .notification-wrapper .notification-panel {
+        right: 8px;
+        left: 8px;
+    }
+
+    .notification-wrapper .notification-heading h3 {
+        font-size: 17px;
+    }
+
+    .notification-wrapper .notification-filter {
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+
+    .notification-wrapper .notification-mark-all {
+        font-size: 10px;
+    }
+
+    .notification-wrapper .notification-icon {
+        width: 37px;
+        height: 37px;
+
+        flex-basis: 37px;
+
+        font-size: 15px;
+    }
+
+    .notification-wrapper .notification-item {
+        gap: 9px;
+        padding: 13px 11px;
+    }
+
+    .notification-wrapper .notification-title {
+        font-size: 12px;
+    }
+
+    .notification-wrapper .notification-message {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================================
+   38. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .notification-wrapper,
+    .notification-wrapper *,
+    .notification-wrapper *::before,
+    .notification-wrapper *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+
+/* =========================================================
+   39. NOTIFICATION HEADER ACTIONS
+========================================================= */
+
+.notification-wrapper .notification-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 6px;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   40. NOTIFICATION SOUND CONTROL
+========================================================= */
+
+.notification-wrapper .notification-sound-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    flex-shrink: 0;
+
+    border: 1px solid var(--nt-border);
+    border-radius: 8px;
+
+    background: var(--nt-surface);
+    color: var(--nt-muted);
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.notification-wrapper .notification-sound-btn:hover {
+    background: var(--nt-primary-soft);
+    color: var(--nt-primary);
+    border-color: var(--nt-primary);
+}
+
+.notification-wrapper
+.notification-sound-btn[aria-pressed="true"] {
+    background: var(--nt-primary-soft);
+    color: var(--nt-primary);
+    border-color: transparent;
+}
+
+.notification-wrapper .notification-sound-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   41. ALL, READ AND UNREAD FILTER TOOLBAR
+========================================================= */
+
+.notification-wrapper .notification-toolbar {
+    display: flex;
+
+    width: 100%;
+
+    padding: 12px 16px;
+
+    box-sizing: border-box;
+
+    border-bottom: none;
+}
+
+.notification-wrapper .notification-filters {
+    display: flex;
+
+    width: 100%;
+
+    gap: 4px;
+    padding: 4px;
+
+    box-sizing: border-box;
+
+    border: 1px solid var(--nt-border);
+    border-radius: 10px;
+
+    background: var(--nt-surface);
+}
+
+.notification-wrapper .notification-filter {
+    flex: 1 1 0;
+
+    min-width: 0;
+
+    padding: 9px 10px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-align: center;
+}
+
+.notification-wrapper .notification-filter.active {
+    background: var(--nt-background);
+    color: var(--nt-primary);
+
+    font-weight: 700;
+
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.07);
+}
+
+
+/* =========================================================
+   42. NOTIFICATION ACTIONS ROW
+========================================================= */
+
+.notification-wrapper .notification-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 2px 18px 12px;
+
+    border-bottom: 1px solid var(--nt-border);
+
+    flex-shrink: 0;
+}
+
+.notification-wrapper .notification-recent-label {
+    color: var(--nt-muted);
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.notification-wrapper .notification-mark-all {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   43. NOTIFICATION READ STATUS
+========================================================= */
+
+.notification-wrapper .notification-read-status {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 4px;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    color: var(--nt-muted);
+}
+
+.notification-wrapper
+.notification-item.is-unread
+.notification-read-status {
+    color: var(--nt-primary);
+}
+
+.notification-wrapper
+.notification-item:not(.is-unread)
+.notification-read-status {
+    color: var(--nt-success);
+}
+
+.notification-wrapper .notification-read-status i {
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   44. READ NOTIFICATION APPEARANCE
+========================================================= */
+
+.notification-wrapper
+.notification-item:not(.is-unread) {
+    background: var(--nt-background);
+}
+
+.notification-wrapper
+.notification-item:not(.is-unread)
+.notification-title {
+    font-weight: 500;
+}
+
+.notification-wrapper
+.notification-item:not(.is-unread):hover {
+    background: var(--nt-surface);
+}
+
+
+/* =========================================================
+   45. UNREAD NOTIFICATION APPEARANCE
+========================================================= */
+
+.notification-wrapper
+.notification-item.is-unread {
+    background: var(--nt-primary-soft);
+}
+
+.notification-wrapper
+.notification-item.is-unread
+.notification-title {
+    font-weight: 700;
+}
+
+.notification-wrapper
+.notification-item.is-unread:hover {
+    background: var(--nt-surface);
+}
+
+
+/* =========================================================
+   46. NOTIFICATION LIST SCROLLING
+========================================================= */
+
+.notification-wrapper .notification-list {
+    flex: 1 1 auto;
+
+    min-height: 0;
+    max-height: 390px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+}
+
+.notification-wrapper .notification-item {
+    flex-shrink: 0;
+}
+
+.notification-wrapper .notification-loading,
+.notification-wrapper .notification-empty,
+.notification-wrapper .notification-error {
+    min-height: 0;
+    overflow-y: auto;
+}
+
+
+/* =========================================================
+   47. LOAD OLDER NOTIFICATIONS CONTAINER
+========================================================= */
+
+.notification-wrapper
+.notification-load-more-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 16px;
+
+    background: var(--nt-background);
+
+    border-top: 1px solid var(--nt-border);
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   48. LOAD OLDER NOTIFICATIONS BUTTON
+========================================================= */
+
+.notification-wrapper .notification-load-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+    padding: 10px 14px;
+
+    border: 1px solid var(--nt-border);
+    border-radius: 8px;
+
+    background: var(--nt-surface);
+    color: var(--nt-primary);
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.notification-wrapper .notification-load-more:hover {
+    background: var(--nt-primary-soft);
+    border-color: var(--nt-primary);
+}
+
+.notification-wrapper .notification-load-more:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.notification-wrapper .notification-load-more i {
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   49. NOTIFICATION FOOTER STATUS
+========================================================= */
+
+.notification-wrapper .notification-footer {
+    padding: 12px 16px;
+
+    background: var(--nt-background);
+
+    border-top: 1px solid var(--nt-border);
+
+    flex-shrink: 0;
+}
+
+.notification-wrapper .notification-footer-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    color: var(--nt-muted);
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   50. LIVE CONNECTION STATUS INDICATOR
+========================================================= */
+
+.notification-wrapper .notification-live-dot {
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--nt-muted);
+}
+
+.notification-wrapper
+.notification-footer-status[data-state="online"]
+.notification-live-dot {
+    background: #10b981;
+
+    box-shadow:
+        0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.notification-wrapper
+.notification-footer-status[data-state="offline"]
+.notification-live-dot {
+    background: var(--nt-danger);
+
+    box-shadow: none;
+}
+
+.notification-wrapper
+.notification-footer-status[data-state="checking"]
+.notification-live-dot {
+    background: var(--nt-warning);
+
+    box-shadow: none;
+}
+
+
+/* =========================================================
+   51. ENHANCED BELL RINGING ANIMATION
+========================================================= */
+
+.notification-wrapper #notificationBellIcon {
+    display: inline-block;
+
+    transform-origin: 50% 15%;
+}
+
+.notification-wrapper.notification-ring
+#notificationBellIcon {
+    animation: nt-enhanced-bell-ring 0.9s ease-in-out;
+}
+
+@keyframes nt-enhanced-bell-ring {
+
+    0% {
+        transform: rotate(0deg);
+    }
+
+    10% {
+        transform: rotate(22deg);
+    }
+
+    20% {
+        transform: rotate(-22deg);
+    }
+
+    30% {
+        transform: rotate(18deg);
+    }
+
+    40% {
+        transform: rotate(-18deg);
+    }
+
+    50% {
+        transform: rotate(12deg);
+    }
+
+    60% {
+        transform: rotate(-12deg);
+    }
+
+    70% {
+        transform: rotate(6deg);
+    }
+
+    80% {
+        transform: rotate(-6deg);
+    }
+
+    90%, 100% {
+        transform: rotate(0deg);
+    }
+
+}
+
+
+/* =========================================================
+   52. NEW NOTIFICATION BADGE ANIMATION
+========================================================= */
+
+.notification-wrapper.notification-ring
+.notification-indicator {
+    animation: nt-badge-pop 0.5s ease;
+}
+
+@keyframes nt-badge-pop {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.25);
+    }
+
+    70% {
+        transform: scale(0.95);
+    }
+
+}
+
+
+/* =========================================================
+   53. DISABLED NOTIFICATION ITEMS
+========================================================= */
+
+.notification-wrapper .notification-item:disabled {
+    opacity: 0.65;
+
+    cursor: wait;
+}
+
+
+/* =========================================================
+   54. DARK MODE - NEW COMPONENTS
+========================================================= */
+
+html[data-theme="dark"]
+.notification-wrapper .notification-sound-btn {
+    background: var(--nt-surface);
+    color: var(--nt-muted);
+}
+
+html[data-theme="dark"]
+.notification-wrapper
+.notification-sound-btn[aria-pressed="true"] {
+    background: var(--nt-primary-soft);
+    color: var(--nt-primary);
+}
+
+html[data-theme="dark"]
+.notification-wrapper .notification-filter.active {
+    background: var(--nt-background);
+
+    box-shadow: none;
+}
+
+html[data-theme="dark"]
+.notification-wrapper
+.notification-item.is-unread {
+    background: rgba(37, 99, 235, 0.10);
+}
+
+html[data-theme="dark"]
+.notification-wrapper
+.notification-item.is-unread:hover {
+    background: var(--nt-surface);
+}
+
+
+/* =========================================================
+   55. TABLET RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    .notification-wrapper .notification-panel {
+        width: 390px;
+    }
+
+    .notification-wrapper .notification-actions {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+}
+
+
+/* =========================================================
+   56. MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .notification-wrapper .notification-panel {
+        position: fixed;
+
+        top: 76px;
+        right: 12px;
+        left: 12px;
+
+        width: auto;
+        max-width: none;
+
+        max-height: calc(100dvh - 92px);
+    }
+
+    .notification-wrapper .notification-header-actions {
+        gap: 4px;
+    }
+
+    .notification-wrapper .notification-sound-btn {
+        width: 30px;
+        height: 30px;
+    }
+
+    .notification-wrapper .notification-toolbar {
+        padding: 10px 12px;
+    }
+
+    .notification-wrapper .notification-actions {
+        padding: 2px 14px 10px;
+    }
+
+    .notification-wrapper .notification-list {
+        max-height: 55dvh;
+    }
+
+    .notification-wrapper
+    .notification-load-more-wrapper {
+        padding: 9px 12px;
+    }
+
+    .notification-wrapper .notification-footer {
+        padding: 10px 12px;
+    }
+
+}
+
+
+/* =========================================================
+   57. SMALL MOBILE DEVICES
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .notification-wrapper .notification-panel {
+        right: 8px;
+        left: 8px;
+    }
+
+    .notification-wrapper .notification-filter {
+        padding: 8px 5px;
+
+        font-size: 11px;
+    }
+
+    .notification-wrapper .notification-mark-all {
+        font-size: 10px;
+    }
+
+    .notification-wrapper .notification-recent-label {
+        font-size: 10px;
+    }
+
+    .notification-wrapper .notification-sound-btn {
+        width: 28px;
+        height: 28px;
+
+        font-size: 12px;
+    }
+
+    .notification-wrapper .notification-footer-status {
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================================================
+   58. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .notification-wrapper.notification-ring
+    #notificationBellIcon,
+
+    .notification-wrapper.notification-ring
+    .notification-indicator {
+
+        animation: none !important;
+
+    }
+
+}
+
+/* =========================================================
+   59. NOTIFICATION BELL AND BADGE POSITIONING
+========================================================= */
+
+.notification-wrapper .notification-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    overflow: visible;
+}
+
+
+/* NOTIFICATION BELL ICON */
+
+.notification-wrapper #notificationBellIcon {
+    font-size: 20px;
+    line-height: 1;
+}
+
+
+/* RED NOTIFICATION COUNTER */
+
+.notification-wrapper #notificationBadge {
+    position: absolute;
+
+    top: -5px;
+    right: -5px;
+    bottom: auto;
+    left: auto;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 21px;
+    height: 21px;
+
+    padding: 0 5px;
+
+    box-sizing: border-box;
+
+    background: #ef4444;
+    color: #ffffff;
+
+    border: 2px solid #ffffff;
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+
+    white-space: nowrap;
+
+    transform: none;
+
+    z-index: 5;
+}
+
+
+/* HIDE EMPTY NOTIFICATION COUNTER */
+
+.notification-wrapper #notificationBadge[hidden] {
+    display: none !important;
+}
+
+
+/* DARK MODE */
+
+html[data-theme="dark"]
+.notification-wrapper #notificationBadge {
+    background: #ef4444;
+    color: #ffffff;
+
+    border-color: #111827;
+}
+/* =========================================================
+   END OF NOTIFICATIONS.CSS
+
+   DATUS REPORTCONNECT
+   Connecting Schools, Reports and Parents.
+========================================================= */
+
+/* =========================================================
+   END OF NOTIFICATIONS.CSS
+
+   DATUS REPORTCONNECT
+   Connecting Schools, Reports and Parents.
+========================================================= */

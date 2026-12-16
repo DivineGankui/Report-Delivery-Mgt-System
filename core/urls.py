@@ -211,7 +211,60 @@ path(
         name="profile"
     ),
 
+    # =====================================================
+    # NOTIFICATION MANAGEMENT SYSTEM
+    # =====================================================
+
+    # 01. NOTIFICATION CENTRE
+
+    path(
+        "notifications/",
+        views.notifications,
+        name="notifications"
+    ),
+
+    # 02. RECENT NOTIFICATIONS API
+
+    path(
+        "notifications/feed/",
+        views.notification_feed,
+        name="notification_feed"
+    ),
+
+    # 03. UNREAD NOTIFICATION COUNTER
+
+    path(
+        "notifications/unread-count/",
+        views.notification_unread_count,
+        name="notification_unread_count"
+    ),
+
+    # 04. MARK INDIVIDUAL NOTIFICATION AS READ
+
+    path(
+        "notifications/<int:pk>/read/",
+        views.notification_mark_read,
+        name="notification_mark_read"
+    ),
+
+    # 05. MARK ALL NOTIFICATIONS AS READ
+
+    path(
+        "notifications/mark-all-read/",
+        views.notification_mark_all_read,
+        name="notification_mark_all_read"
+    ),
+
+    # 06. MARK NOTIFICATION AS UNREAD
+
+    path(
+        "notifications/<int:pk>/unread/",
+        views.notification_mark_unread,
+        name="notification_mark_unread"
+    ),
+
 ]
+
 
 
 # =========================================================

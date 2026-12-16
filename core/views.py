@@ -8,13 +8,12 @@
 # =========================================================
 
 
-# =========================================================
+
 # 01. IMPORTS
-# =========================================================
 
 from datetime import datetime
 from openpyxl import load_workbook, Workbook
-from django import forms
+from django import core, forms
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -22,12 +21,17 @@ from django.core.exceptions import ValidationError
 from django.core.mail import EmailMessage
 from django.core.validators import validate_email
 from django.db import transaction
-from django.db.models import Count, Q
-from django.http import HttpResponse
+from django.db.models import Count, Max, Q
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
-from django.utils import timezone
+from django.utils import html, timezone
 from django.views.decorators.http import require_POST
 from django.db.models.deletion import ProtectedError, RestrictedError
+from django.core.paginator import Paginator
+from django.views.decorators.cache import never_cache
+from django.views.decorators.csrf import csrf_protect
+from django.utils.http import url_has_allowed_host_and_scheme
+
 
 import logging
 
@@ -36,10 +40,8 @@ from django.db import DatabaseError
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods
 
-# =========================================================
-# 02. MODEL IMPORTS
-# =========================================================
 
+# 02. MODEL IMPORTS
 from .models import (
     User,
     SchoolClass,
@@ -4788,18 +4790,578 @@ def student_edit(request, pk):
 
     )
 
+# =========================================================
+# 25. NOTIFICATION MANAGEMENT SYSTEM
+# =========================================================
+
+
+# ---------------------------------------------------------
+# 25.1 RETRIEVE USER NOTIFICATIONS
+# ---------------------------------------------------------
+
+def get_user_notifications(user):
+
+    notifications = Notification.objects.filter(
+        recipient=user
+    )
+
+    # Restrict class-specific notifications to
+    # currently authorised teachers.
+
+    if not is_admin(user):
+
+        assignments = TeacherAssignment.objects.filter(
+            teacher=user
+        ).values_list(
+            "school_class_id",
+            "academic_year_id"
+        )
+
+        permission_filter = Q(
+            school_class__isnull=True
+        )
+
+        for class_id, year_id in assignments:
+
+            permission_filter |= Q(
+                school_class_id=class_id,
+                academic_year_id=year_id
+            )
+
+        notifications = notifications.filter(
+            permission_filter
+        )
+
+    return notifications.order_by(
+        "-created_at",
+        "-pk"
+    )
+
+# =========================================================
+# 25.2 VALIDATE NOTIFICATION DESTINATION
+# =========================================================
+
+def get_safe_notification_link(request, notification):
+
+    link = (notification.link or "").strip()
+
+    if (
+        link
+        and link.startswith("/")
+        and not link.startswith("//")
+        and "\\" not in link
+        and not any(ord(char) < 32 for char in link)
+        and url_has_allowed_host_and_scheme(
+            url=link,
+            allowed_hosts={request.get_host()},
+            require_https=request.is_secure()
+        )
+    ):
+
+        return link
+
+    return ""
+
+# ---------------------------------------------------------
+# 25.3 SERIALISE NOTIFICATION DATA
+# ---------------------------------------------------------
+
+def serialize_notification(request, notification):
+
+    return {
+
+        "id": notification.pk,
+
+        "title": notification.title,
+
+        "message": notification.message,
+
+        "category": notification.category,
+
+        "category_display": (
+            notification.get_category_display()
+        ),
+
+        "level": notification.level,
+
+        "level_display": (
+            notification.get_level_display()
+        ),
+
+        "is_read": notification.is_read,
+
+        "created_at": (
+            notification.created_at.isoformat()
+        ),
+
+        "read_at": (
+            notification.read_at.isoformat()
+            if notification.read_at
+            else None
+        ),
+
+        "link": get_safe_notification_link(
+            request,
+            notification
+        ),
+
+    }
+
+
+# =========================================================
+# 25.4 LEGACY NOTIFICATION PAGE REDIRECT
+# =========================================================
+
+@never_cache
+@login_required
+@require_http_methods(["GET"])
+def notifications(request):
+
+    return redirect("dashboard")
+
+# =========================================================
+# 25.5 NOTIFICATION DROPDOWN FEED API
+# =========================================================
+
+@never_cache
+@login_required
+@require_http_methods(["GET"])
+def notification_feed(request):
+
+    # -----------------------------------------------------
+    # 25.5.1 RETRIEVE AUTHORISED NOTIFICATIONS
+    # -----------------------------------------------------
+
+    notifications = get_user_notifications(request.user)
+
+    # Notification IDs increase as new records are created.
+    # Use a stable order for the dropdown and cursor pagination.
+    notifications = notifications.order_by("-pk")
+
+
+    # -----------------------------------------------------
+    # 25.5.2 CALCULATE NOTIFICATION COUNTS
+    # -----------------------------------------------------
+
+    counts = notifications.aggregate(
+        total_count=Count("pk"),
+        unread_count=Count("pk", filter=Q(is_read=False)),
+        latest_notification_id=Max("pk"),
+    )
+
+    total_count = counts["total_count"]
+    unread_count = counts["unread_count"]
+    read_count = total_count - unread_count
+
+    latest_notification_id = (
+        counts["latest_notification_id"] or 0
+    )
+
+
+    # -----------------------------------------------------
+    # 25.5.3 APPLY READ / UNREAD FILTER
+    # -----------------------------------------------------
+
+    selected_status = request.GET.get(
+        "status", "all"
+    ).strip().lower()
+
+    if selected_status not in {"all", "read", "unread"}:
+        selected_status = "all"
+
+    filtered_notifications = notifications
+
+    if selected_status == "unread":
+        filtered_notifications = notifications.filter(
+            is_read=False
+        )
+        filtered_count = unread_count
+
+    elif selected_status == "read":
+        filtered_notifications = notifications.filter(
+            is_read=True
+        )
+        filtered_count = read_count
+
+    else:
+        filtered_count = total_count
+
+
+    # -----------------------------------------------------
+    # 25.5.4 PAGINATE NOTIFICATIONS
+    # -----------------------------------------------------
+
+    page_size = 10
+
+    cursor = request.GET.get("cursor", "").strip()
+
+    current_page = 1
+    next_page = None
+
+    total_pages = max(
+        1,
+        (filtered_count + page_size - 1) // page_size
+    )
+
+    if cursor:
+
+        # Cursor pagination keeps older results stable when
+        # new notifications arrive while the dropdown is open.
+        try:
+            cursor_id = int(cursor)
+
+            if not 0 < cursor_id <= 2**63 - 1:
+                raise ValueError
+
+        except (ValueError, OverflowError):
+
+            return JsonResponse(
+                {
+                    "success": False,
+                    "message": "Invalid notification cursor.",
+                },
+                status=400
+            )
+
+        records = list(
+            filtered_notifications.filter(
+                pk__lt=cursor_id
+            )[:page_size + 1]
+        )
+
+        has_more = len(records) > page_size
+        records = records[:page_size]
+
+        # A cursor does not identify a fixed page number.
+        current_page = None
+
+    elif "page" in request.GET:
+
+        # Keep page-number requests compatible with older
+        # versions of the notification interface.
+        paginator = Paginator(
+            filtered_notifications,
+            page_size
+        )
+
+        page_obj = paginator.get_page(
+            request.GET.get("page", 1)
+        )
+
+        records = list(page_obj)
+        current_page = page_obj.number
+        total_pages = paginator.num_pages
+        filtered_count = paginator.count
+
+        has_more = page_obj.has_next()
+
+        if has_more:
+            next_page = page_obj.next_page_number()
+
+    else:
+
+        # Initial load and automatic refresh.
+        records = list(
+            filtered_notifications[:page_size + 1]
+        )
+
+        has_more = len(records) > page_size
+        records = records[:page_size]
+
+        if has_more:
+            next_page = 2
+
+
+    # -----------------------------------------------------
+    # 25.5.5 PREPARE THE NEXT CURSOR
+    # -----------------------------------------------------
+
+    next_cursor = (
+        str(records[-1].pk)
+        if has_more and records
+        else None
+    )
+
+
+    # -----------------------------------------------------
+    # 25.5.6 SERIALISE NOTIFICATIONS
+    # -----------------------------------------------------
+
+    notification_data = [
+        serialize_notification(request, notification)
+        for notification in records
+    ]
+
+
+    # -----------------------------------------------------
+    # 25.5.7 RETURN JSON RESPONSE
+    # -----------------------------------------------------
+
+    return JsonResponse({
+
+        "success": True,
+        "status": selected_status,
+
+        "total_count": total_count,
+        "unread_count": unread_count,
+        "read_count": read_count,
+        "filtered_count": filtered_count,
+
+        # Used by notifications.js to detect a new arrival.
+        "latest_notification_id": latest_notification_id,
+
+        # Cursor-based loading for the header dropdown.
+        "has_more": has_more,
+        "next_cursor": next_cursor,
+
+        # Backwards compatibility for numbered pagination.
+        "current_page": current_page,
+        "total_pages": total_pages,
+        "next_page": next_page,
+
+        "notifications": notification_data,
+
+    })
+
+
+# =========================================================
+# 25.6 UNREAD NOTIFICATION COUNTER API
+# =========================================================
+
+@never_cache
+@login_required
+@require_http_methods(["GET"])
+def notification_unread_count(request):
+
+    notifications = get_user_notifications(request.user)
+
+    counts = notifications.aggregate(
+        unread_count=Count("pk", filter=Q(is_read=False)),
+        latest_notification_id=Max("pk"),
+    )
+
+    return JsonResponse({
+
+        "success": True,
+        "unread_count": counts["unread_count"],
+        "latest_notification_id": (
+            counts["latest_notification_id"] or 0
+        ),
+
+    })
+
+
+# =========================================================
+# 25.7 MARK INDIVIDUAL NOTIFICATION AS READ
+# =========================================================
+
+@never_cache
+@login_required
+@require_POST
+@csrf_protect
+def notification_mark_read(request, pk):
+
+    # -----------------------------------------------------
+    # RETRIEVE AUTHORISED NOTIFICATION
+    # -----------------------------------------------------
+
+    notifications = get_user_notifications(
+        request.user
+    )
+
+    notification = get_object_or_404(
+
+        notifications,
+
+        pk=pk
+
+    )
+
+
+    # -----------------------------------------------------
+    # UPDATE NOTIFICATION READ STATUS
+    # -----------------------------------------------------
+
+    notifications.filter(
+
+        pk=notification.pk,
+
+        is_read=False
+
+    ).update(
+
+        is_read=True,
+
+        read_at=timezone.now()
+
+    )
+
+
+    # -----------------------------------------------------
+    # RETRIEVE UPDATED UNREAD COUNT
+    # -----------------------------------------------------
+
+    unread_count = notifications.filter(
+        is_read=False
+    ).count()
+
+
+    # -----------------------------------------------------
+    # RETURN UPDATED NOTIFICATION INFORMATION
+    # -----------------------------------------------------
+
+    return JsonResponse({
+
+        "success": True,
+
+        "message": "Notification marked as read.",
+
+        "notification_id": notification.pk,
+
+        "unread_count": unread_count,
+
+        "link": get_safe_notification_link(
+            request,
+            notification
+        ),
+
+    })
+
+
+# =========================================================
+# 25.8 MARK ALL NOTIFICATIONS AS READ
+# =========================================================
+
+@never_cache
+@login_required
+@require_POST
+@csrf_protect
+def notification_mark_all_read(request):
+
+    # -----------------------------------------------------
+    # RETRIEVE PERSONAL NOTIFICATIONS
+    # -----------------------------------------------------
+
+    notifications = get_user_notifications(
+        request.user
+    )
+
+
+    # -----------------------------------------------------
+    # UPDATE ALL UNREAD NOTIFICATIONS
+    # -----------------------------------------------------
+
+    updated_count = notifications.filter(
+
+        is_read=False
+
+    ).update(
+
+        is_read=True,
+
+        read_at=timezone.now()
+
+    )
+
+
+    # -----------------------------------------------------
+    # RECHECK UNREAD NOTIFICATIONS
+    # -----------------------------------------------------
+
+    unread_count = notifications.filter(
+        is_read=False
+    ).count()
+
+
+    # -----------------------------------------------------
+    # RETURN JSON RESPONSE
+    # -----------------------------------------------------
+
+    return JsonResponse({
+
+        "success": True,
+
+        "message": "Notifications marked as read.",
+
+        "updated_count": updated_count,
+
+        "unread_count": unread_count,
+
+    })
+
+
+# =========================================================
+# 25.9 MARK NOTIFICATION AS UNREAD
+# =========================================================
+
+@never_cache
+@login_required
+@require_POST
+@csrf_protect
+def notification_mark_unread(request, pk):
+
+    # RETRIEVE AUTHORISED NOTIFICATION
+
+    notifications = get_user_notifications(
+        request.user
+    )
+
+    notification = get_object_or_404(
+
+        notifications,
+
+        pk=pk
+
+    )
+
+
+    # UPDATE NOTIFICATION STATUS
+
+    notifications.filter(
+
+        pk=notification.pk,
+
+        is_read=True
+
+    ).update(
+
+        is_read=False,
+
+        read_at=None
+
+    )
+
+
+    # RETRIEVE UPDATED UNREAD COUNT
+
+    unread_count = notifications.filter(
+        is_read=False
+    ).count()
+
+
+    return JsonResponse({
+
+        "success": True,
+
+        "message": "Notification marked as unread.",
+
+        "notification_id": notification.pk,
+
+        "unread_count": unread_count,
+
+    })
+
+
+
+
+# =========================================================
+# END OF NOTIFICATION MANAGEMENT SYSTEM
+# =========================================================
+
 
 # =========================================================
 # END OF VIEWS.PY
 #
 # DATUS INTERNATIONAL SCHOOL
 # DATUS REPORTCONNECT
-# =========================================================
-
-
-# =========================================================
-# END OF VIEWS.PY
-#
-# DATUS INTERNATIONAL SCHOOL
-# IB PYP REPORT DELIVERY SYSTEM
 # =========================================================
