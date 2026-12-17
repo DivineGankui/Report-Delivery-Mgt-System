@@ -1,0 +1,55 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}
+    {% if subtitle %}{{ subtitle }} | {% endif %}
+    {{ title }} | Datus ReportConnect
+{% endblock %}
+
+
+{% block responsive %}
+
+    {{ block.super }}
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/datus-admin.css' %}"
+        {% csp_nonce_attr %}
+    >
+
+{% endblock %}
+
+
+{% block branding %}
+
+    <a class="rc-brand" href="{% url 'admin:index' %}">
+
+        <img
+            src="{% static 'images/Datus-logo.png' %}"
+            alt=""
+        >
+
+        <span>
+            Datus ReportConnect
+
+            <small>
+                Datus International School
+            </small>
+        </span>
+
+    </a>
+
+    {% if user.is_anonymous %}
+        {% include "admin/color_theme_toggle.html" %}
+    {% endif %}
+
+{% endblock %}
+
+
+{% block welcome-msg %}
+
+    <strong class="rc-user">
+        {% firstof user.get_short_name user.get_username %}
+    </strong>
+
+{% endblock %}

@@ -1,0 +1,670 @@
+/* =========================================================
+   DATUS REPORTCONNECT
+   PROFESSIONAL DJANGO ADMINISTRATION THEME
+   ========================================================= */
+
+
+/* =========================================================
+   01. COLOURS AND TYPOGRAPHY
+   ========================================================= */
+
+html:root[data-theme],
+:root {
+
+    --primary: #155f72;
+    --secondary: #153650;
+    --accent: #ffca58;
+
+    --header-bg: #0e2942;
+    --header-color: #e4edf8;
+    --header-link-color: white;
+
+    --breadcrumbs-bg: #183c57;
+    --breadcrumbs-link-fg: #ffffff;
+    --breadcrumbs-fg: #d2e5f2;
+
+    --body-bg: light-dark(#ffffff, #142338);
+    --body-fg: light-dark(#294056, #e2eaf4);
+    --body-loud-color: light-dark(#102a43, #f4f8ff);
+    --body-medium-color: var(--body-fg);
+    --body-quiet-color: light-dark(#52677d, #b0c2d5);
+
+    --link-fg: light-dark(#115f78, #73d3e0);
+    --link-hover-color: light-dark(#083d59, #b4f4fc);
+    --link-selected-fg: var(--link-fg);
+
+    --hairline-color: light-dark(#e2e9f0, #283b51);
+    --border-color: light-dark(#c6d3df, #435771);
+
+    --darkened-bg: light-dark(#f3f6fa, #0c1728);
+    --selected-bg: light-dark(#eaf4f8, #203d54);
+    --selected-row: light-dark(#fff6db, #493b21);
+
+    --button-bg: #17637b;
+    --button-hover-bg: #12495c;
+
+    --default-button-bg: #087367;
+    --default-button-hover-bg: #05574e;
+
+    --object-tools-bg: var(--default-button-bg);
+    --object-tools-hover-bg: var(--default-button-hover-bg);
+
+    --rc-soft: light-dark(#e6f5f1, #153f41);
+    --rc-green: light-dark(#056858, #86e4ce);
+
+    --rc-shadow: 0 5px 18px #071b3510;
+
+    --font-family-primary:
+        "Segoe UI", system-ui, sans-serif;
+}
+
+
+/* =========================================================
+   02. ADMINISTRATION HEADER
+   ========================================================= */
+
+#header {
+
+    padding: 14px clamp(18px, 4vw, 72px);
+
+    border-bottom: 3px solid #edb33e;
+
+    gap: 14px;
+}
+
+#branding {
+
+    align-items: center;
+    gap: 12px;
+}
+
+#header .rc-brand {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    letter-spacing: -0.4px;
+    text-decoration: none;
+    line-height: 1.25;
+}
+
+.rc-brand img {
+
+    width: 64px;
+    height: 46px;
+
+    object-fit: contain;
+}
+
+.rc-brand small {
+
+    display: block;
+
+    font-size: 12px;
+    color: #c3d6e5;
+    font-weight: 450;
+
+    letter-spacing: 0.3px;
+    margin-top: 3px;
+}
+
+
+/* =========================================================
+   03. USER NAVIGATION
+   ========================================================= */
+
+#user-tools,
+#logout-form button {
+
+    font-size: 13px;
+    letter-spacing: 0;
+
+    text-transform: none;
+    font-weight: 500;
+}
+
+#user-tools {
+
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 12px;
+
+    color: #6d8aa0;
+}
+
+#user-tools a,
+#logout-form button {
+
+    border: 0;
+    margin: 0;
+}
+
+#user-tools a:hover,
+#logout-form button:hover {
+
+    color: var(--accent);
+    margin: 0;
+}
+
+.rc-user {
+
+    color: var(--accent);
+    margin-right: 12px;
+}
+
+
+/* =========================================================
+   04. GENERAL CONTROLS AND BUTTONS
+   ========================================================= */
+
+h1 {
+
+    font-weight: 650;
+    color: var(--body-loud-color);
+
+    letter-spacing: -0.5px;
+}
+
+#nav-filter,
+.submit-row,
+.object-tools a,
+.button,
+input[type="submit"],
+.submit-row a.deletelink {
+
+    border-radius: 7px;
+}
+
+#nav-filter {
+
+    padding: 10px;
+}
+
+.module caption,
+.module h2 {
+
+    text-transform: none;
+    font-weight: 600;
+}
+
+:focus-visible {
+
+    outline: 3px solid #cc8b14;
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   05. ADMINISTRATION DASHBOARD
+   ========================================================= */
+
+body.dashboard {
+
+    background: var(--darkened-bg);
+}
+
+.dashboard #content {
+
+    margin: 0 auto;
+    padding: 32px 4vw;
+
+    width: auto;
+    max-width: 1220px;
+
+    display: grid;
+    gap: 22px;
+
+    align-items: start;
+}
+
+.dashboard #content:has(#content-related) {
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(290px, 30%);
+}
+
+.dashboard .titles-and-tools {
+
+    grid-column: 1 / -1;
+    display: block;
+}
+
+.rc-heading {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 18px;
+}
+
+.rc-heading h1 {
+
+    font-size: 29px;
+    margin: 0;
+
+    letter-spacing: -1px;
+}
+
+
+/* =========================================================
+   06. SEARCH BAR
+   ========================================================= */
+
+#rc-filter {
+
+    width: 285px;
+    max-width: 100%;
+
+    padding: 11px 15px 11px 39px;
+
+    box-sizing: border-box;
+
+    background:
+        var(--body-bg)
+        url("../admin/img/search.svg")
+        14px center no-repeat;
+
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+
+    font-size: 14px;
+    color: var(--body-fg);
+}
+
+#rc-filter::placeholder {
+
+    color: var(--body-quiet-color);
+}
+
+
+/* =========================================================
+   07. ADMINISTRATION CARDS
+   ========================================================= */
+
+.dashboard #content-main {
+
+    display: grid;
+    gap: 20px;
+
+    min-width: 0;
+    float: none;
+}
+
+.rc-group,
+.dashboard #content-related {
+
+    border: 1px solid var(--hairline-color);
+    border-radius: 14px;
+
+    background: var(--body-bg);
+
+    box-shadow: var(--rc-shadow);
+}
+
+.rc-core {
+
+    order: -1;
+}
+
+.rc-group h2,
+.dashboard #content-related .module h2 {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 0;
+    padding: 17px 22px;
+
+    font-weight: 650;
+    font-size: 16px;
+
+    color: var(--body-loud-color);
+
+    letter-spacing: -0.2px;
+
+    border-bottom: 1px solid var(--hairline-color);
+}
+
+.rc-group h2::before,
+.dashboard #content-related h2::before {
+
+    content: "";
+
+    width: 4px;
+    height: 18px;
+
+    border-radius: 3px;
+
+    background: #109484;
+}
+
+.rc-auth h2::before {
+
+    background: #6095de;
+}
+
+.dashboard #content-related h2::before {
+
+    background: #e7aa38;
+}
+
+.rc-group h2 a,
+.rc-name a {
+
+    color: var(--body-loud-color);
+}
+
+
+/* =========================================================
+   08. MODEL ROWS AND ACTIONS
+   ========================================================= */
+
+.rc-row:not([hidden]) {
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 9px 22px;
+}
+
+.rc-row:has(~ .rc-row:not([hidden])) {
+
+    border-bottom: 1px solid var(--hairline-color);
+}
+
+.rc-row:last-child {
+
+    border-radius: 0 0 14px 14px;
+}
+
+.rc-row:hover {
+
+    background: var(--selected-bg);
+}
+
+.rc-name {
+
+    flex: 1;
+
+    font-size: 14px;
+    font-weight: 550;
+
+    overflow-wrap: anywhere;
+}
+
+.rc-add,
+.rc-open {
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rc-row .rc-add {
+
+    border-radius: 7px;
+
+    padding: 6px 11px;
+
+    color: var(--rc-green);
+    background: var(--rc-soft);
+}
+
+.rc-add::before {
+
+    content: "+";
+    margin-right: 5px;
+}
+
+.rc-open {
+
+    min-width: 64px;
+    text-align: right;
+}
+
+.rc-open::after {
+
+    content: "›";
+    margin-left: 7px;
+}
+
+#content-main a:hover {
+
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   09. RECENT ACTIVITIES
+   ========================================================= */
+
+.dashboard #content-related {
+
+    float: none;
+    width: auto;
+
+    margin: 0;
+    min-width: 0;
+}
+
+.dashboard #recent-actions-module {
+
+    margin: 0;
+}
+
+.dashboard #content-related h3 {
+
+    padding: 18px 22px 0;
+    margin: 0;
+
+    font-size: 13px;
+}
+
+.dashboard #content-related p,
+.dashboard #content-related .actionlist {
+
+    padding: 0;
+    margin: 14px 22px 22px;
+}
+
+.dashboard #content-related .actionlist li {
+
+    padding-left: 23px;
+
+    line-height: 1.5;
+
+    margin-bottom: 16px;
+
+    overflow-wrap: anywhere;
+}
+
+.dashboard #content-related .actionlist a {
+
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.dashboard #content-related .actionlist a:hover {
+
+    text-decoration: underline;
+}
+
+.dashboard #content-related .mini {
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   10. ADMINISTRATION LOGIN PAGE
+   ========================================================= */
+
+body.login {
+
+    background: var(--darkened-bg);
+}
+
+.login #container {
+
+    width: min(430px, 92vw);
+    min-width: 0;
+
+    border: 0;
+    border-radius: 16px;
+
+    margin: 9vh auto;
+
+    box-shadow: 0 12px 44px #04172926;
+}
+
+.login #header {
+
+    padding: 25px 12px;
+}
+
+.login #content {
+
+    padding: 27px;
+}
+
+.login #login-form label {
+
+    font-weight: 600;
+}
+
+.login #login-form input {
+
+    border-radius: 7px;
+    padding: 12px;
+
+    font-size: 15px;
+}
+
+.login #login-form input[type="submit"] {
+
+    width: 100%;
+
+    background: var(--default-button-bg);
+
+    font-weight: 600;
+}
+
+.login #login-form input[type="submit"]:hover {
+
+    background: var(--default-button-hover-bg);
+}
+
+.login #footer {
+
+    padding: 0;
+}
+
+
+/* =========================================================
+   11. TABLET RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .dashboard #content:has(#content-related) {
+
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dashboard #content {
+
+        padding: 22px 4vw;
+    }
+
+    .rc-heading h1 {
+
+        font-size: 24px;
+    }
+
+    #user-tools {
+
+        gap: 8px;
+    }
+}
+
+
+/* =========================================================
+   12. MOBILE RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 560px) {
+
+    .rc-heading {
+
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 12px;
+    }
+
+    #rc-filter {
+
+        width: 100%;
+        font-size: 16px;
+    }
+
+    #header .rc-brand {
+
+        font-size: 17px;
+        gap: 8px;
+    }
+
+    .rc-brand img {
+
+        width: 48px;
+        height: 36px;
+    }
+
+    .rc-user {
+
+        margin: 0;
+    }
+
+    .rc-row:not([hidden]) {
+
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .rc-row .rc-add {
+
+        padding: 6px;
+    }
+
+    .rc-name {
+
+        font-size: 13px;
+    }
+
+    .rc-group h2,
+    .dashboard #content-related .module h2 {
+
+        padding: 14px;
+    }
+
+    .login #content {
+
+        padding: 20px;
+    }
+}

@@ -1,0 +1,209 @@
+{% extends "admin/index.html" %}
+
+
+{% block content_title %}
+
+    <div class="rc-heading">
+
+        <h1>
+            {% if app_label %}
+                {{ title }}
+            {% else %}
+                Administration
+            {% endif %}
+        </h1>
+
+        {% if app_list %}
+
+            <input
+                id="rc-filter"
+                type="search"
+                placeholder="Find a section"
+                aria-label="Find a section"
+                hidden
+            >
+
+        {% endif %}
+
+    </div>
+
+{% endblock %}
+
+
+{% block content %}
+
+    <div id="content-main" class="app-list">
+
+        {% for app in app_list %}
+
+            <section class="rc-group rc-{{ app.app_label }}">
+
+                <h2>
+
+                    <a href="{{ app.app_url }}">
+
+                        {% if app.app_label == "core" %}
+
+                            School management
+
+                        {% elif app.app_label == "auth" %}
+
+                            Access control
+
+                        {% else %}
+
+                            {{ app.name }}
+
+                        {% endif %}
+
+                    </a>
+
+                </h2>
+
+
+                {% for model in app.models %}
+
+                    <div class="rc-row">
+
+                        <!-- Model name -->
+
+                        <div class="rc-name">
+
+                            {% if model.admin_url %}
+
+                                <a href="{{ model.admin_url }}">
+                                    {{ model.name }}
+                                </a>
+
+                            {% else %}
+
+                                {{ model.name }}
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- Add records -->
+
+                        {% if model.add_url %}
+
+                            <a
+                                class="rc-add"
+                                href="{{ model.add_url }}"
+                                aria-label="Add to {{ model.name }}"
+                            >
+                                Add
+                            </a>
+
+                        {% endif %}
+
+
+                        <!-- View or change records -->
+
+                        {% if model.admin_url %}
+
+                            <a
+                                class="rc-open"
+                                href="{{ model.admin_url }}"
+                                aria-label="{% if model.view_only %}View{% else %}Change{% endif %} {{ model.name }}"
+                            >
+
+                                {% if model.view_only %}
+                                    View
+                                {% else %}
+                                    Change
+                                {% endif %}
+
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+        {% empty %}
+
+            <p>
+                You have no sections available for this account.
+            </p>
+
+        {% endfor %}
+
+        <p id="rc-empty" role="status" hidden>
+            No matching sections. Try a different name.
+        </p>
+
+    </div>
+
+{% endblock %}
+
+
+{% block extrabody %}
+
+    {{ block.super }}
+
+    <script {% csp_nonce_attr %}>
+
+        // Administration section search
+
+        (() => {
+
+            const field = document.getElementById("rc-filter");
+
+            if (!field) return;
+
+            field.hidden = false;
+
+            const groups = document.querySelectorAll(".rc-group");
+
+            function filterSections() {
+
+                const term = field.value.trim().toLowerCase();
+
+                let found = false;
+
+                groups.forEach(group => {
+
+                    const heading = group
+                        .querySelector("h2")
+                        .textContent
+                        .toLowerCase();
+
+                    group.querySelectorAll(".rc-row").forEach(row => {
+
+                        const name = row
+                            .querySelector(".rc-name")
+                            .textContent
+                            .toLowerCase();
+
+                        row.hidden =
+                            !heading.includes(term) &&
+                            !name.includes(term);
+
+                    });
+
+                    group.hidden = !group.querySelector(
+                        ".rc-row:not([hidden])"
+                    );
+
+                    if (!group.hidden) found = true;
+
+                });
+
+                document.getElementById("rc-empty").hidden = found;
+
+            }
+
+            field.addEventListener("input", filterSections);
+
+            window.addEventListener("pageshow", filterSections);
+
+        })();
+
+    </script>
+
+{% endblock %}
