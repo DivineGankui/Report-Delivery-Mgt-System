@@ -1,37 +1,22 @@
-
 {
     "id": "/",
-
     "name": "Datus ReportConnect",
-
     "short_name": "ReportConnect",
-
     "description": "Datus International School IB PYP Academic Report Delivery Management System. Connecting Schools, Reports and Parents.",
-
     "lang": "en",
-
     "dir": "ltr",
-
     "start_url": "/",
-
     "scope": "/",
-
     "display": "standalone",
-
     "orientation": "any",
-
     "background_color": "#f5f7fb",
-
     "theme_color": "#142943",
-
     "categories": [
         "education",
         "productivity",
         "business"
     ],
-
     "prefer_related_applications": false,
-
     "icons": [
         {
             "src": "icons/icon-192.png",
