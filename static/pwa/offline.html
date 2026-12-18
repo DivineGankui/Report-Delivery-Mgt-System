@@ -550,15 +550,13 @@
 
     <!-- =================================================
          17. MAIN OFFLINE PAGE
-    ================================================== -->
+ 
 
     <main class="offline-container">
 
 
-        <!-- =============================================
+     
              17.1 APPLICATION BRANDING
-        ============================================== -->
-
         <header class="offline-brand">
 
             <img
@@ -577,10 +575,8 @@
 
         </header>
 
-
-        <!-- =============================================
+   
              17.2 OFFLINE CONTENT CARD
-        ============================================== -->
 
         <section class="offline-card">
 
@@ -617,7 +613,6 @@
 
             </div>
 
-
             <!-- CONNECTION STATUS -->
 
             <div class="connection-status"
@@ -641,7 +636,6 @@
                 We couldn't connect to Datus ReportConnect.
                 Please check your network connection or
                 ensure the application server is running.
-
             </p>
 
 
@@ -662,7 +656,6 @@
                     stroke-linejoin="round"
                     aria-hidden="true"
                 >
-
                     <path d="M20 7v5h-5"/>
 
                     <path d="M4 17v-5h5"/>
@@ -679,7 +672,6 @@
 
 
             <!-- SECURITY INFORMATION -->
-
             <div class="security-panel">
 
                 <div class="security-heading">
@@ -705,9 +697,7 @@
                     </strong>
 
                 </div>
-
                 <p>
-
                     Student records and academic reports
                     are not made available through offline
                     storage by ReportConnect.
@@ -718,17 +708,14 @@
 
         </section>
 
-
-        <!-- =============================================
+        
              17.3 APPLICATION FOOTER
-        ============================================== -->
 
         <footer class="offline-footer">
 
             <p>
                 Connecting Schools, Reports and Parents.
             </p>
-
             <small>
                 Datus International School · ReportConnect
             </small>
@@ -743,7 +730,6 @@
     ================================================== -->
 
     <script>
-
         (function () {
 
             "use strict";
@@ -755,15 +741,11 @@
                 document.getElementById("connectionStatus");
 
 
-            // =============================================
+            
             // 18.1 RETRY CONNECTION
-            // =============================================
-
             retryButton.addEventListener(
                 "click",
-
                 function () {
-
                     if (
                         window.location.pathname ===
                         "/static/pwa/offline.html"
@@ -774,7 +756,6 @@
                     } else {
 
                         window.location.reload();
-
                     }
 
                 }

@@ -2584,17 +2584,11 @@ document.addEventListener("DOMContentLoaded", function () {
         "offline",
 
         function () {
-
             stopPolling();
-
             updateConnectionStatus(
-
                 "offline",
-
                 "You are offline"
-
             );
-
             announce(
                 "Internet connection unavailable."
             );
@@ -2607,25 +2601,16 @@ document.addEventListener("DOMContentLoaded", function () {
     /* =====================================================
        48. SOUND PREFERENCE SYNCHRONIZATION
     ===================================================== */
-
     window.addEventListener(
-
         "storage",
-
         function (event) {
-
             if (
                 event.key === CONFIG.soundStorageKey
             ) {
-
                 soundEnabled = loadSoundPreference();
-
                 updateSoundControl();
-
             }
-
         }
-
     );
 
 
@@ -2634,16 +2619,11 @@ document.addEventListener("DOMContentLoaded", function () {
     ===================================================== */
 
     window.addEventListener(
-
         "pageshow",
-
         function (event) {
-
             if (event.persisted) {
-
                 // Revalidate authentication and data
                 // instead of displaying cached records.
-
                 window.location.reload();
 
             }
@@ -2653,15 +2633,10 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
     window.addEventListener(
-
         "pagehide",
-
         function () {
-
             stopPolling();
-
             requestVersion += 1;
-
         }
 
     );
@@ -2672,52 +2647,31 @@ document.addEventListener("DOMContentLoaded", function () {
     ===================================================== */
 
     function initializeNotifications() {
-
         closePanel();
-
         soundEnabled = loadSoundPreference();
-
         updateSoundControl();
-
         updateFilterButtons();
-
         updateActionButtons();
-
         updateConnectionStatus(
-
             navigator.onLine ? "checking" : "offline",
-
             navigator.onLine
-
                 ? "Checking notifications..."
-
                 : "You are offline"
-
         );
-
         if (
-
             navigator.onLine &&
-
             !document.hidden
-
         ) {
-
             loadNotifications(false);
-
             startPolling();
-
         }
-
     }
-
     initializeNotifications();
 
 
     /* =====================================================
        END OF NOTIFICATION MANAGEMENT SYSTEM
     ===================================================== */
-
 });
 
 

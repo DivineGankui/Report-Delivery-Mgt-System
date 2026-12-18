@@ -37,29 +37,18 @@ const OFFLINE_ASSETS = [
 // =========================================================
 
 self.addEventListener("install", (event) => {
-
     event.waitUntil(
-
         (async () => {
-
             const cache =
                 await caches.open(CACHE_NAME);
-
             await cache.addAll(
-
                 OFFLINE_ASSETS.map((url) => {
-
                     return new Request(url, {
-
                         cache: "reload",
                         credentials: "omit"
-
                     });
-
                 })
-
             );
-
             await self.skipWaiting();
 
         })()
@@ -74,44 +63,25 @@ self.addEventListener("install", (event) => {
 // =========================================================
 
 self.addEventListener("activate", (event) => {
-
     event.waitUntil(
-
         (async () => {
-
             const cacheNames =
                 await caches.keys();
-
             await Promise.all(
-
                 cacheNames
-
                     .filter((name) => {
-
                         return (
-
                             name.startsWith(CACHE_PREFIX) &&
-
                             name !== CACHE_NAME
-
                         );
-
                     })
-
                     .map((name) => {
-
                         return caches.delete(name);
-
                     })
-
             );
-
             await self.clients.claim();
-
         })()
-
     );
-
 });
 
 
@@ -120,31 +90,22 @@ self.addEventListener("activate", (event) => {
 // =========================================================
 
 self.addEventListener("fetch", (event) => {
-
     const request = event.request;
-
     const url = new URL(request.url);
 
 
-    // -----------------------------------------------------
+
     // 04.1 IGNORE NON-GET REQUESTS
-    // -----------------------------------------------------
-
     if (request.method !== "GET") {
-
         return;
-
     }
 
 
-    // -----------------------------------------------------
+
     // 04.2 IGNORE EXTERNAL REQUESTS
-    // -----------------------------------------------------
 
     if (url.origin !== self.location.origin) {
-
         return;
-
     }
 
 
@@ -153,33 +114,22 @@ self.addEventListener("fetch", (event) => {
     // -----------------------------------------------------
 
     if (
-
         OFFLINE_ASSETS.includes(url.pathname) &&
-
         !url.search
-
     ) {
-
         event.respondWith(
-
             (async () => {
-
                 const cache =
                     await caches.open(CACHE_NAME);
-
                 const cachedResponse =
                     await cache.match(url.pathname);
-
                 return cachedResponse ||
-
                     fetch(request);
 
             })()
-
         );
 
         return;
-
     }
 
 
