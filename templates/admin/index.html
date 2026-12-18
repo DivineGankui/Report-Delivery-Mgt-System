@@ -1,6 +1,5 @@
 {% extends "admin/index.html" %}
 
-
 {% block content_title %}
 
     <div class="rc-heading">
@@ -108,15 +107,12 @@
                                 href="{{ model.admin_url }}"
                                 aria-label="{% if model.view_only %}View{% else %}Change{% endif %} {{ model.name }}"
                             >
-
                                 {% if model.view_only %}
                                     View
                                 {% else %}
                                     Change
                                 {% endif %}
-
                             </a>
-
                         {% endif %}
 
                     </div>
@@ -147,7 +143,6 @@
     {{ block.super }}
 
     <script {% csp_nonce_attr %}>
-
         // Administration section search
 
         (() => {
