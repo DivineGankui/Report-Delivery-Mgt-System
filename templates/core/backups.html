@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Backups | Datus ReportConnect{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/backups.css' %}">{% endblock %}
+{% block content %}
+<section class="dc-backups" aria-labelledby="dc-title">
+  <header class="dc-top">
+    <div>
+      <p class="dc-label">DATA PROTECTION</p>
+      <h1 id="dc-title">School backups</h1>
+      <p>Save the school database and uploaded reports together.</p>
+    </div>
+    <form action="{% url 'backup_create' %}" method="post" data-busy="Creating backup…">
+      {% csrf_token %}
+      <button type="submit" class="dc-main"><i class="fa-solid fa-plus" aria-hidden="true"></i> Create backup</button>
+    </form>
+  </header>
+  {% if storage_error %}<p class="dc-warning" role="alert">{{ storage_error }}</p>
+  {% elif last_event.action == 'BACKUP_FAILED' %}<p class="dc-warning" role="alert">{{ last_event.details }}</p>{% endif %}
+  <div class="dc-metrics">
+    <div><span>Last successful backup</span><strong>{{ last.created|date:"d M Y, H:i"|default:"No backups yet" }}</strong></div>
+    <div><span>Last daily backup</span><strong>{{ latest_daily.created|date:"d M Y, H:i"|default:"No daily run yet" }}</strong></div>
+    <div><span>Storage used</span><strong>{{ total_size|filesizeformat }}</strong></div>
+  </div>
+  <section class="dc-panel">
+    <header><h2>Backup history <span>{{ page.paginator.count }}</span></h2><small><i class="fa-solid fa-lock" aria-hidden="true"></i> AES-256 encrypted</small></header>
+    {% for row in page %}
+      <article class="dc-item">
+        <div>
+          <strong>{{ row.created|date:"D, d M Y · H:i" }}</strong>
+          <span>{{ row.kind|title }} · {{ row.size|filesizeformat }}</span>
+        </div>
+        <form action="{% url 'backup_verify' row.name %}" method="post" data-busy="Verifying…">
+          {% csrf_token %}
+          <button type="submit" aria-label="Verify backup {{ row.name }}">Verify</button>
+        </form>
+        <details>
+          <summary>Recovery instructions</summary>
+          <p>Run this in PowerShell beside manage.py to restore into a new folder. Your live records stay in place.</p>
+          <code>python manage.py restore_school {{ row.name }} --output "$HOME\Recovered-{{ row.name|slice:":-6" }}"</code>
+          <p>Review the recovered data before switching. Stop the server and scheduled jobs, follow the command output and restart. Check email history before sending any reports.</p>
+        </details>
+      </article>
+    {% empty %}
+      <div class="dc-empty">
+        <i class="fa-solid fa-database" aria-hidden="true"></i>
+        {% if storage_error %}<h3>History unavailable</h3>{% else %}
+        <h3>No backups yet</h3><p>Choose Create backup to save your first recovery copy.</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+    {% if page.has_other_pages %}
+      <nav aria-label="Backup pages">
+        {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Previous</a>{% endif %}
+        Page {{ page.number }} of {{ page.paginator.num_pages }}
+        {% if page.has_next %}<a href="?page={{ page.next_page_number }}">Next</a>{% endif %}
+      </nav>
+    {% endif %}
+  </section>
+  <aside><strong>Keep your recovery key safe</strong>
+    <p>Store a second copy of the key separately from the encrypted backups. Recovery requires both. Daily runs depend on your Windows scheduled task.</p>
+  </aside>
+</section>
+{% endblock %}
+{% block extra_js %}
+{{ block.super }}
+<script>
+  document.querySelectorAll(".dc-backups form").forEach(form => {
+    form.addEventListener("submit", () => {
+      const button = form.querySelector("button");
+      button.disabled = true;
+      button.textContent = form.dataset.busy;
+    });
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) window.location.reload();
+  });
+</script>
+{% endblock %}

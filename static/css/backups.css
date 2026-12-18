@@ -1,0 +1,51 @@
+/* Datus ReportConnect | Backup management */
+.dc-backups {max-width:1100px;margin:0 auto;color:#173456;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+.dc-backups :is(h1,h2,h3,p){margin:0;line-height:1.4}
+.dc-backups .dc-top,.dc-panel>header,.dc-panel nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.dc-backups .dc-top{background:#102e50;border-radius:16px;border-bottom:4px solid #efb841;color:white;padding:clamp(20px,3vw,36px)}
+.dc-top .dc-label{font-size:11px;font-weight:750;letter-spacing:2px;color:#ffcd63}
+.dc-top h1{font-size:clamp(24px,3vw,32px);margin:5px 0;color:white;letter-spacing:-.7px}
+.dc-top p{color:#d3e1ef}
+.dc-backups form{margin:0;padding:0}
+.dc-backups button{cursor:pointer;background:#fff;border:1px solid #c2d7e5;color:#10526b;border-radius:8px;padding:9px 16px;font-family:inherit;font-weight:600;font-size:14px}
+.dc-backups button:hover{background:#ebf6fa}
+.dc-backups button:disabled{opacity:.7;cursor:wait}
+.dc-backups .dc-main{color:#102e50;background:#ffcb5c;padding:13px 19px;border:none;white-space:nowrap}
+.dc-backups .dc-main:hover{background:#ffda85}
+.dc-main i{margin-right:6px}
+.dc-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.dc-metrics div,.dc-panel{background:#fff;border:1px solid #dae5ef;border-radius:14px;box-shadow:0 3px 10px #14294706}
+.dc-metrics div{padding:19px 22px}
+.dc-metrics span,.dc-item span{display:block;color:#506681;font-size:13px;margin:2px 0}
+.dc-metrics strong{font-size:18px;font-weight:650}
+.dc-panel>header,.dc-item,.dc-panel nav{padding:19px 22px}
+.dc-panel h2{font-size:18px;color:#163451}
+.dc-panel h2 span{font-size:14px;background:#edf3fa;border-radius:8px;padding:2px 8px;margin-left:4px}
+.dc-panel small{color:#126e62;font-size:13px;font-weight:600}
+.dc-panel small i{margin-right:4px}
+.dc-item,.dc-panel nav,.dc-empty{border-top:1px solid #e2eaf1}
+.dc-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.dc-item details{grid-column:1/-1;font-size:13px;color:#425a73;min-width:0}
+.dc-item summary,.dc-panel nav a{font-weight:600;color:#0a647c;cursor:pointer}
+.dc-item code{display:block;overflow-wrap:anywhere;white-space:pre-wrap;background:#f1f6fa;padding:12px;border-radius:8px;margin:8px 0;color:#133456}
+.dc-item p{margin-top:8px}
+.dc-panel nav{justify-content:center;font-size:14px}
+.dc-empty{text-align:center;padding:40px 16px;color:#506681}
+.dc-empty i{font-size:23px;color:#168778}
+.dc-empty h3{font-size:17px;margin:8px 0;color:#153654}
+.dc-backups aside,.dc-backups .dc-warning{margin:18px 0;padding:17px 21px;border-radius:12px;background:#e9f4fa;color:#254764;font-size:14px}
+.dc-backups aside p{margin:4px 0}
+.dc-backups .dc-warning{background:#fff0ed;color:#962c20}
+@media(max-width:760px){
+  .dc-metrics{grid-template-columns:1fr;gap:8px}
+  .dc-metrics div{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .dc-metrics strong{font-size:15px}
+  .dc-item,.dc-panel>header{padding:16px}
+  .dc-top form,.dc-main{width:100%}
+}
+html[data-theme=dark] .dc-backups :is(.dc-metrics div,.dc-panel){background:var(--panel);border-color:var(--line)}
+html[data-theme=dark] .dc-backups,html[data-theme=dark] .dc-panel :is(h2,h3){color:var(--text)}
+html[data-theme=dark] .dc-backups :is(.dc-metrics span,.dc-item span,.dc-empty,.dc-item details){color:#bbcbdc}
+html[data-theme=dark] .dc-panel :is(small,summary,nav a){color:#8ce6d3}
+html[data-theme=dark] .dc-panel :is(.dc-item,nav,.dc-empty){border-color:var(--line)}
+html[data-theme=dark] .dc-backups :is(.dc-panel h2 span,aside,.dc-item code){background:#223951;color:#c6dfef}

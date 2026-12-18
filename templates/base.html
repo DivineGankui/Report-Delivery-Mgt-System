@@ -227,7 +227,7 @@
             <div class="sidebar-logos">
 
                 <img
-                    src="{% static 'images/Datus-logo.png' %}"
+                    src="{% static 'images/Datus-Logo.png' %}"
                     alt="Datus Schools Complex"
                     class="sidebar-logo"
                 >
@@ -377,6 +377,14 @@
                 MANAGEMENT
             </span>
 
+
+            {% if request.user.is_superuser or request.user.role == 'ADMIN' %}
+            <a href="{% url 'backup_history' %}" title="Backups"
+               class="nav-link {% if request.resolver_match.url_name == 'backup_history' %}active{% endif %}">
+                <i class="fa-solid fa-database" aria-hidden="true"></i>
+                <span>Backups</span>
+            </a>
+            {% endif %}
 
             <!-- ACADEMIC YEARS -->
 

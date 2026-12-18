@@ -13,7 +13,7 @@
 # =========================================================
 
 from django.urls import path
-from . import views
+from . import views, backup_views
 
 
 # =========================================================
@@ -21,6 +21,10 @@ from . import views
 # =========================================================
 
 urlpatterns = [
+    # Administrator backup history, creation and verification
+    path("backups/", backup_views.history, name="backup_history"),
+    path("backups/create/", backup_views.create, name="backup_create"),
+    path("backups/<str:backup_id>/verify/", backup_views.verify, name="backup_verify"),
 
     # -----------------------------------------------------
     # 03. DASHBOARD

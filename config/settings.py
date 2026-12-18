@@ -319,3 +319,20 @@ SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_HTTPONLY = True
 
 X_FRAME_OPTIONS = "DENY"
+
+# 18. DATUS SCHOOL BACKUP AND RECOVERY
+# Keep the standard project data paths until a verified recovery is selected.
+if os.getenv("DATUS_DATA_DIR"):
+    _data_dir = Path(os.environ["DATUS_DATA_DIR"]).expanduser()
+    if not (_data_dir.is_absolute() and (_data_dir / "db.sqlite3").is_file()
+            and (_data_dir / "media").is_dir()):
+        raise ValueError("DATUS_DATA_DIR must contain db.sqlite3 and media.")
+    DATABASES["default"]["NAME"] = _data_dir / "db.sqlite3"
+    MEDIA_ROOT = _data_dir / "media"
+
+DATUS_BACKUP_DIR = Path(os.getenv(
+    "DATUS_BACKUP_DIR", str(Path.home() / "DatusReportBackups")
+)).expanduser()
+DATUS_BACKUP_KEY_FILE = Path(os.getenv(
+    "DATUS_BACKUP_KEY_FILE", str(Path.home() / ".datus-reportconnect" / "backup.key")
+)).expanduser()
