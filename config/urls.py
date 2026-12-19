@@ -6,8 +6,6 @@
 # DESCRIPTION: Main project URL configuration
 
 
-
-
 # 01. REQUIRED IMPORTS
 
 from django.contrib import admin
@@ -21,7 +19,6 @@ from django.views.decorators.http import require_safe
 
 
 # 02. PWA SERVICE WORKER VIEW
-
 @require_safe
 def service_worker(request):
     file_path = finders.find(
