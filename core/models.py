@@ -20,6 +20,7 @@ class SchoolClass(models.Model):
         verbose_name="Class"
     def __str__(self): return self.name
 
+
 class AcademicYear(models.Model):
     name=models.CharField(max_length=9,unique=True)
     start_date=models.DateField(null=True,blank=True)
@@ -32,6 +33,7 @@ class AcademicYear(models.Model):
             AcademicYear.objects.exclude(pk=self.pk).update(current=False)
         super().save(*args,**kwargs)
     def __str__(self): return self.name
+
 
 class Student(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)

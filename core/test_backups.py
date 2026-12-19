@@ -3,12 +3,10 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
-
 from django.core.management import call_command
 from django.db import connection
 from django.test import Client, TransactionTestCase
 from django.urls import reverse
-
 from . import backup_service as service
 from .models import AuditEvent, Notification, User
 

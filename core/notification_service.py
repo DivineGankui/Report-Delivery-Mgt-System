@@ -543,50 +543,29 @@ def mark_notification_as_read(user, notification_id):
 # =========================================================
 
 def mark_all_notifications_as_read(user):
-
     return get_user_notifications(user).filter(
-
         is_read=False
-
     ).update(
-
         is_read=True,
-
         read_at=timezone.now()
-
     )
 
 
-# =========================================================
+
 # 14. DELETE INDIVIDUAL USER NOTIFICATION
-# =========================================================
-
 def delete_user_notification(user, notification_id):
-
     deleted_count, _ = get_user_notifications(user).filter(
-
         pk=notification_id
-
     ).delete()
-
     return deleted_count
 
 
-# =========================================================
 # 15. DELETE ALL READ NOTIFICATIONS
-# =========================================================
-
 def delete_read_notifications(user):
-
     deleted_count, _ = get_user_notifications(user).filter(
-
         is_read=True
-
     ).delete()
-
     return deleted_count
 
 
-# =========================================================
 # END OF NOTIFICATION SERVICE
-# =========================================================

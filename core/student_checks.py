@@ -10,9 +10,7 @@ from .models import Student, Enrollment
 # =========================================================
 # 01. NORMALISE STUDENT NAMES
 # =========================================================
-
 def clean_name(name):
-
     return normalize(
         "NFC",
         " ".join(str(name).split())
@@ -20,56 +18,38 @@ def clean_name(name):
 
 
 def name_key(name):
-
     return clean_name(name).casefold()
 
 
-# =========================================================
+
 # 02. BUILD STUDENT NAME INDEX
-# =========================================================
-
 def name_index():
-
     result = {}
-
     rows = Student.objects.order_by().values_list(
         "pk",
         "full_name"
     )
-
     for pk, name in rows.iterator(chunk_size=1000):
-
         result.setdefault(
             name_key(name),
             []
         ).append(pk)
-
     return result
 
 
-# =========================================================
+
 # 03. RETRIEVE MATCHING STUDENT RECORDS
-# =========================================================
-
 def records(ids):
-
     groups = {}
-
     qs = Enrollment.objects.filter(
-
         student_id__in=ids
-
     ).select_related(
-
         "school_class",
         "academic_year"
-
     ).order_by(
         "-academic_year__name"
     )
-
     for row in qs:
-
         groups.setdefault(
             row.student_id,
             []

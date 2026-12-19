@@ -1,16 +1,13 @@
 """The browser can create and check archives, never download or replace school data."""
 import logging
-
 from django.contrib import messages
 from django.core.paginator import Paginator
 from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_POST
-
 from . import backup_service as service
 from .decorators import admin_required
 from .models import AuditEvent
-
 log = logging.getLogger(__name__)
 
 
