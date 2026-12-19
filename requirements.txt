@@ -1,6 +1,19 @@
-Django>=5.2,<5.3
+# =========================================================
+# DATUS REPORTCONNECT
+# PROJECT REQUIREMENTS
+# =========================================================
+
+# 01. Web Framework
+Django>=6.1.3,<6.2
+
+# 02. Excel Import and Export
 openpyxl>=3.1
+
+# 03. PDF Processing and Text Extraction
 PyMuPDF>=1.24
+
+# 04. Environment Variable Management
 python-dotenv>=1.0
 
+# 05. Backup Encryption and Security
 cryptography>=46
