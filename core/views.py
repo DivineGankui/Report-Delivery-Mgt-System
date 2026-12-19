@@ -5322,10 +5322,7 @@ def notification_mark_read(request, pk):
     })
 
 
-# =========================================================
 # 25.8 MARK ALL NOTIFICATIONS AS READ
-# =========================================================
-
 @never_cache
 @login_required
 @require_POST
@@ -5344,24 +5341,17 @@ def notification_mark_all_read(request):
     # -----------------------------------------------------
     # UPDATE ALL UNREAD NOTIFICATIONS
     # -----------------------------------------------------
-
     updated_count = notifications.filter(
-
         is_read=False
-
     ).update(
-
         is_read=True,
-
         read_at=timezone.now()
-
     )
 
 
     # -----------------------------------------------------
     # RECHECK UNREAD NOTIFICATIONS
     # -----------------------------------------------------
-
     unread_count = notifications.filter(
         is_read=False
     ).count()
@@ -5370,24 +5360,17 @@ def notification_mark_all_read(request):
     # -----------------------------------------------------
     # RETURN JSON RESPONSE
     # -----------------------------------------------------
-
     return JsonResponse({
-
         "success": True,
-
         "message": "Notifications marked as read.",
-
         "updated_count": updated_count,
-
         "unread_count": unread_count,
-
     })
 
 
 # =========================================================
 # 25.9 MARK NOTIFICATION AS UNREAD
 # =========================================================
-
 @never_cache
 @login_required
 @require_POST
