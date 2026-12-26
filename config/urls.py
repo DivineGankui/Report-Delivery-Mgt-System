@@ -57,7 +57,13 @@ def pwa_health_check(request):
 
 
 # 04. MAIN URL CONFIGURATION
+from core.session_guard import session_state
+from django.contrib.auth.decorators import login_required
+from django.views.decorators.cache import never_cache
+from django.views.static import serve
+
 urlpatterns = [
+    path("accounts/session/", session_state, name="datus_session"),
     path("admin/",admin.site.urls),
     path("service-worker.js",service_worker,name="service_worker"),
     path("pwa/health/",pwa_health_check,name="pwa_health_check"),
@@ -70,7 +76,7 @@ urlpatterns = [
 # 05. DEVELOPMENT MEDIA FILE CONFIGURATION
 if settings.DEBUG:
     urlpatterns += static(
-        settings.MEDIA_URL,
+        settings.MEDIA_URL, view=login_required(never_cache(serve)),
         document_root=settings.MEDIA_ROOT
     )
 

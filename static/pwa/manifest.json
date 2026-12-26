@@ -5,7 +5,7 @@
     "description": "Datus International School IB PYP Academic Report Delivery Management System. Connecting Schools, Reports and Parents.",
     "lang": "en",
     "dir": "ltr",
-    "start_url": "/",
+    "start_url": "/?datus_launch=1",
     "scope": "/",
     "display": "standalone",
     "orientation": "any",

@@ -64,6 +64,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "core.session_guard.session_guard",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -336,3 +337,16 @@ DATUS_BACKUP_DIR = Path(os.getenv(
 DATUS_BACKUP_KEY_FILE = Path(os.getenv(
     "DATUS_BACKUP_KEY_FILE", str(Path.home() / ".datus-reportconnect" / "backup.key")
 )).expanduser()
+
+
+# =========================================================
+# AUTOMATIC LOGOUT AND SESSION SECURITY
+# =========================================================
+
+SESSION_COOKIE_NAME = "datus_session_v2"
+
+SESSION_COOKIE_AGE = 15 * 60
+
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+
+SESSION_SAVE_EVERY_REQUEST = False

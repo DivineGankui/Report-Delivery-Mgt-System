@@ -1,0 +1,10 @@
+{% load static %}
+{% if request.datus_tag %}
+<script defer
+    src="{% static 'js/session-guard.js' %}"
+    {% csp_nonce_attr %}
+    data-tag="{{ request.datus_tag }}"
+    data-token="{{ csrf_token }}"
+    data-entry="{{ entry|yesno:'yes,no,no' }}">
+</script>
+{% endif %}

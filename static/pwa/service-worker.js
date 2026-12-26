@@ -172,11 +172,7 @@ self.addEventListener("fetch", (event) => {
 
                 try {
 
-                    return await fetch(request, {
-
-                        cache: "no-store"
-
-                    });
+                    return await fetch(request);
 
                 } catch (error) {
 
