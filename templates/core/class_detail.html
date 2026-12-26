@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="{% static 'css/academic_terms.css' %}">
 
 <link rel="stylesheet"
-      href="{% static 'css/class_detail.css' %}?v=5">
+      href="{% static 'css/class_detail.css' %}?v=6">
 
 {% endblock %}
 
@@ -540,9 +540,15 @@
                                             <i class="fa-solid fa-user-graduate"></i>
                                         </div>
 
-                                        <strong>
-                                            {{ e.student.full_name }}
-                                        </strong>
+                                        <div>
+                                            <strong>{{ e.student.full_name }}</strong>
+                                            <a class="cd-report-history"
+                                               href="{% url 'student_report_history' e.student_id %}?origin={{ e.pk }}"
+                                               aria-label="Report history for {{ e.student.full_name }}">
+                                                <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                                                Report history
+                                            </a>
+                                        </div>
 
                                     </div>
 

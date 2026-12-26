@@ -89,8 +89,9 @@ Review Report | Datus IB PYP Report System
             <h1>Review Report · {{ report.term_label }}</h1>
 
             <p>
-                Review and confirm student assessment
-                details before report distribution.
+                <a href="{% url 'student_report_history' report.enrollment.student_id %}?origin={{ report.enrollment_id }}">
+                    View report history for {{ report.enrollment.student.full_name }}
+                </a>
             </p>
 
         </div>
@@ -357,7 +358,7 @@ Review Report | Datus IB PYP Report System
 
                             </div>
 
-                            <a href="{{ report.pdf.url }}"
+                            <a href="{% url 'report_pdf' report.pk %}"
                                target="_blank"
                                rel="noopener noreferrer"
                                class="review-btn review-btn-primary">

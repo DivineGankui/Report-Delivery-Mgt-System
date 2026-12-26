@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Student report history | Datus ReportConnect{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/student_report_history.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="rh">
+    <nav aria-label="Breadcrumb" class="rh-crumbs">
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <span aria-hidden="true">/</span>
+        <a href="{% url 'class_detail' origin.school_class_id %}?year={{ origin.academic_year_id }}">{{ origin.school_class }} · {{ origin.academic_year }}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Report history</span>
+    </nav>
+
+    <header class="rh-banner">
+        <div class="rh-identity">
+            <span class="rh-avatar" aria-hidden="true">{{ student.full_name|first|upper }}</span>
+            <div>
+                <p>Student report history</p>
+                <h1>{{ student.full_name }}</h1>
+            </div>
+        </div>
+        <dl class="rh-totals">
+            <div><dt>Reports</dt><dd>{{ total_reports }}</dd></div>
+            <div><dt>Years with reports</dt><dd>{{ year_count }}</dd></div>
+        </dl>
+    </header>
+
+    <form class="rh-filters" method="get" aria-label="Filter report history">
+        <input type="hidden" name="origin" value="{{ origin.pk }}">
+        <label>Academic year
+            <select name="year">
+                <option value="">All years</option>
+                {% for y in filter_years %}
+                <option value="{{ y.pk }}" {% if filter_year == y.pk %}selected{% endif %}>{{ y }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Term
+            <select name="term">
+                <option value="">All terms</option>
+                {% include "core/terms/options.html" %}
+                <option value="unassigned" {% if filter_term == 'unassigned' %}selected{% endif %}>Unassigned</option>
+            </select>
+        </label>
+        <label>Verification
+            <select name="status">
+                <option value="">All statuses</option>
+                {% for key, label in statuses %}
+                <option value="{{ key }}" {% if status == key %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button type="submit">Apply filters</button>
+        <a href="?origin={{ origin.pk }}">Reset</a>
+    </form>
+
+    <div class="rh-title">
+        <h2>Assessment reports</h2>
+        <span>{{ page_obj.paginator.count }} report{{ page_obj.paginator.count|pluralize }}{% if filtered %} matching filters{% endif %}</span>
+    </div>
+
+    {% regroup page_obj.object_list by enrollment.academic_year as years %}
+    {% for group in years %}
+    <section class="rh-year" aria-labelledby="rh-year-{{ group.grouper.pk }}">
+        <div class="rh-year-title">
+            <h3 id="rh-year-{{ group.grouper.pk }}">{{ group.grouper }}</h3>
+            <span>{{ group.list.0.enrollment.school_class }}</span>
+        </div>
+        {% for report in group.list %}
+        <article class="rh-row">
+            <div class="rh-document">
+                <span class="rh-pdf" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+                        <path d="M13 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9zM13 3v6h6M9 13h6M9 17h4"/>
+                    </svg>
+                </span>
+                <div>
+                    <h4>{{ report.term_label }}{% if report.superseded %} <small>Earlier version</small>{% endif %}</h4>
+                    <p class="rh-filename">{{ report.original_filename|default:"Assessment report" }}</p>
+                    <p>Uploaded {{ report.uploaded_at|date:"j M Y, H:i" }}</p>
+                </div>
+            </div>
+            <div class="rh-verification">
+                <span class="rh-badge rh-{{ report.status|lower }}">{{ report.get_status_display }}</span>
+                <a href="{% url 'report_review' report.pk %}">Report details</a>
+            </div>
+            <div class="rh-mail">
+                {% with mail=report.email_summary %}
+                    {% if mail.sent %}
+                    <strong>Accepted by mail server{% if mail.sent > 1 %} ({{ mail.sent }}){% endif %}</strong>
+                    {% if mail.date %}<p>Last sent {{ mail.date|date:"j M Y, H:i" }}</p>{% endif %}
+                    {% endif %}
+                    {% if mail.failed %}<p class="rh-error">{{ mail.failed }} failed</p>{% endif %}
+                    {% if mail.pending %}<p>{{ mail.pending }} awaiting confirmation</p>{% endif %}
+                    {% if not mail.sent and not mail.failed and not mail.pending %}<p>No email recorded</p>{% endif %}
+                    {% if mail.summary_only %}<p>Delivery summary only</p>{% endif %}
+                {% endwith %}
+            </div>
+            <div class="rh-actions">
+                {% if report.pdf %}
+                    <a class="rh-open" href="{% url 'report_pdf' report.pk %}" target="_blank" rel="noopener"
+                       aria-label="Open {{ report.term_label }} PDF, {{ group.grouper }} in new tab">View PDF</a>
+                    <a href="{% url 'report_pdf' report.pk %}?download=1" class="rh-download"
+                       aria-label="Download {{ report.term_label }} PDF, {{ group.grouper }}" title="Download PDF">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+                        </svg>
+                    </a>
+                {% else %}
+                    <p>PDF unavailable</p>
+                {% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </section>
+    {% empty %}
+    <section class="rh-empty">
+        {% if filtered %}
+            <h3>No matching reports</h3>
+            <a href="?origin={{ origin.pk }}">Clear filters</a>
+        {% else %}
+            <h3>No reports to show</h3>
+            <p>Reports for this student will appear here once uploaded to a class you can access.</p>
+        {% endif %}
+    </section>
+    {% endfor %}
+    {% if page_obj.has_other_pages %}
+    <nav class="rh-pages" aria-label="Report pages">
+        {% if page_obj.has_previous %}<a href="{% querystring page=page_obj.previous_page_number %}">Previous</a>{% endif %}
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}<a href="{% querystring page=page_obj.next_page_number %}">Next</a>{% endif %}
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

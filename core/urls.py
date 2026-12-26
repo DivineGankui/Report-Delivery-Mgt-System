@@ -10,7 +10,7 @@
 
 # 01. REQUIRED IMPORTS
 from django.urls import path
-from . import views, backup_views
+from . import views, backup_views, student_history
 
 
 
@@ -24,6 +24,11 @@ urlpatterns = [
 
     path("academic-years/activate-term/", views.activate_term, name="activate_term"),
     path("reports/<int:pk>/assign-term/", views.assign_report_term, name="assign_report_term"),
+
+    # Student report archive and permission-checked PDF previews
+    path("students/<uuid:pk>/reports/", student_history.student_report_history,
+         name="student_report_history"),
+    path("reports/<int:pk>/file.pdf", student_history.report_pdf, name="report_pdf"),
 
     # 03. DASHBOARD
     path( "",views.dashboard,name="dashboard"),

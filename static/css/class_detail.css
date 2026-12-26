@@ -1997,3 +1997,19 @@ html[data-theme="dark"]
 /* =========================================================
    END OF CLASS_DETAIL.CSS
 ========================================================= */
+
+/* Student report archive */
+.class-detail-page .cd-report-history {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-top: 4px;
+    color: #1956a0;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.class-detail-page .cd-report-history:is(:hover, :focus-visible) {
+    text-decoration: underline;
+}
+html[data-theme="dark"] .class-detail-page .cd-report-history { color: #95caff; }

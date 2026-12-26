@@ -1,0 +1,153 @@
+/* ReportConnect student history */
+.rh {
+    --ink: #142943;
+    --muted: #53667d;
+    --blue: #15569a;
+    --line: #dce5ee;
+    container-type: inline-size;
+    max-width: 1340px;
+    margin: 0 auto;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.5;
+    padding-bottom: 28px;
+}
+.rh *, .rh *::before { box-sizing: border-box; min-width: 0; }
+.rh :is(h1,h2,h3,h4,p,dl,dd) { margin: 0; line-height: 1.4; }
+.rh a { color: var(--blue); text-decoration: none; font-weight: 600; }
+.rh a:hover { text-decoration: underline; }
+.rh :focus-visible { outline: 3px solid #4184d7; outline-offset: 3px; }
+.rh-crumbs, .rh-pages, .rh-title, .rh-identity, .rh-year-title, .rh-document,
+.rh-actions, .rh-banner, .rh-totals { display: flex; align-items: center; gap: 12px; }
+.rh-crumbs { flex-wrap: wrap; color: var(--muted); margin-bottom: 18px; font-size: 13px; }
+
+/* Student and totals */
+.rh-banner {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 26px;
+    padding: clamp(20px, 3cqi, 36px);
+    background: linear-gradient(113deg, #122640 0%, #173c61 80%, #1c4a75 100%);
+    border-radius: 18px;
+    color: #fff;
+}
+.rh-identity { gap: 18px; }
+.rh-avatar {
+    display: grid;
+    place-items: center;
+    border: 1px solid #ffffff45;
+    background: #ffffff12;
+    width: 58px;
+    height: 58px;
+    flex: none;
+    border-radius: 50%;
+    font-size: 26px;
+    font-weight: 700;
+}
+.rh-identity p { font-size: 11px; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; color: #a9d7ff; }
+.rh-identity h1 { font-size: clamp(22px, 3cqi, 30px); color: #fff; overflow-wrap: anywhere; }
+.rh-totals { gap: 0; }
+.rh-totals div { display: flex; flex-direction: column-reverse; padding: 0 24px; border-left: 1px solid #ffffff40; }
+.rh-totals dt { color: #deedfb; font-size: 13px; }
+.rh-totals dd { font-size: 25px; font-weight: 700; }
+
+/* Filters and report groups */
+.rh-filters, .rh-year, .rh-empty {
+    margin: 18px 0;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    box-shadow: 0 3px 10px #14294305;
+}
+.rh-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto auto;
+    gap: 16px;
+    align-items: end;
+    padding: 20px;
+}
+.rh-filters label { display: grid; gap: 6px; color: var(--ink); font-size: 13px; font-weight: 600; }
+.rh-filters select, .rh-filters button, .rh-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 41px;
+    padding: 0 13px;
+    background: white;
+    color: var(--ink);
+    border-radius: 9px;
+    border: 1px solid #cbd8e5;
+    font: inherit;
+    cursor: pointer;
+}
+.rh-filters select { width: 100%; font-weight: 400; }
+.rh-filters button { font-weight: 600; background: var(--ink); color: #fff; border-color: var(--ink); }
+.rh-filters button:hover { background: var(--blue); }
+.rh-filters > a { padding: 10px 4px; }
+.rh-title { justify-content: space-between; margin: 28px 0 -4px; flex-wrap: wrap; gap: 4px; }
+.rh-title h2 { color: var(--ink); font-size: 19px; }
+.rh-title span, .rh-row p, .rh-empty p { font-size: 13px; color: var(--muted); }
+.rh-year-title { background: #eef4fb; border-radius: 14px 14px 0 0; padding: 13px 20px; }
+.rh-year-title h3 { font-size: 16px; color: var(--ink); }
+.rh-year-title span { padding-left: 12px; border-left: 1px solid #bacfe4; color: #355473; font-weight: 600; }
+.rh-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(150px, .85fr) minmax(166px, 1fr) auto;
+    gap: 18px;
+    padding: 21px 20px;
+    align-items: center;
+    border-top: 1px solid var(--line);
+}
+.rh-document h4 { font-size: 15px; color: var(--ink); }
+.rh-document small { font-size: 12px; font-weight: 500; color: var(--muted); }
+.rh-document .rh-filename { overflow-wrap: anywhere; color: #354e69; margin: 3px 0; }
+.rh-pdf {
+    flex: none; display: grid; place-items: center;
+    width: 40px; height: 46px; border-radius: 10px; background: #fff0ee; color: #b8463c;
+}
+.rh-verification, .rh-mail { display: grid; justify-items: start; gap: 5px; font-size: 13px; }
+.rh-mail strong { color: #17624f; font-weight: 600; }
+.rh-badge { border-radius: 20px; padding: 4px 10px; font-weight: 600; font-size: 12px; }
+.rh-verified { color: #146548; background: #e1f6ed; }
+.rh-review { color: #88520b; background: #fff3d7; }
+.rh-flagged { color: #9f2d32; background: #ffe9eb; }
+.rh-mail .rh-error { color: #a63737; }
+.rh-actions { gap: 8px; }
+.rh-actions a { color: var(--blue); font-size: 13px; font-weight: 600; }
+.rh-actions .rh-open { background: #eef5ff; border-color: #d9e8fc; }
+.rh-actions a:hover { background: #dfebfc; text-decoration: none; }
+.rh-empty { text-align: center; padding: 36px 18px; }
+.rh-empty h3 { margin-bottom: 8px; }
+.rh-pages { justify-content: center; }
+@container (max-width: 860px) {
+    .rh-row { grid-template-columns: 1fr 1fr; }
+    .rh-filters { grid-template-columns: 1fr 1fr; }
+    .rh-filters label:last-of-type { grid-column: 1/-1; }
+    .rh-filters > a { text-align: center; }
+    .rh-totals div:first-child { border: none; padding-left: 0; }
+}
+@container (max-width: 540px) {
+    .rh-row { grid-template-columns: 1fr; padding: 16px; gap: 14px; }
+    .rh-filters { padding: 15px; gap: 12px; }
+    .rh-totals div { padding: 0 15px; }
+    .rh-verification { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .rh-actions .rh-open { flex: 1; }
+    .rh-identity { gap: 12px; }
+    .rh-avatar { width: 42px; height: 42px; font-size: 20px; }
+    .rh-title { flex-direction: column; align-items: start; }
+}
+
+/* Match the dark theme in the application shell. */
+html[data-theme="dark"] .rh {
+    --ink: #e2ecfb;
+    --muted: #b0c1d6;
+    --line: #34445a;
+    --blue: #95caff;
+}
+html[data-theme="dark"] .rh :is(.rh-filters, .rh-year, .rh-empty) { background: var(--panel); }
+html[data-theme="dark"] .rh .rh-year-title { background: #243954; }
+html[data-theme="dark"] .rh :is(.rh-year-title span, .rh-filename) { color: #c6d6ec; }
+html[data-theme="dark"] .rh .rh-actions a { background: #243954; border-color: #476381; }
+html[data-theme="dark"] .rh .rh-filters button { background: #215a98; border-color: #568bc4; }
+html[data-theme="dark"] .rh .rh-mail strong { color: #82dbb5; }
+html[data-theme="dark"] .rh .rh-error { color: #ffb4b4; }

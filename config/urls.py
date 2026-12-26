@@ -58,9 +58,7 @@ def pwa_health_check(request):
 
 # 04. MAIN URL CONFIGURATION
 from core.session_guard import session_state
-from django.contrib.auth.decorators import login_required
-from django.views.decorators.cache import never_cache
-from django.views.static import serve
+from core.student_history import report_pdf
 
 urlpatterns = [
     path("accounts/session/", session_state, name="datus_session"),
@@ -76,8 +74,7 @@ urlpatterns = [
 # 05. DEVELOPMENT MEDIA FILE CONFIGURATION
 if settings.DEBUG:
     urlpatterns += static(
-        settings.MEDIA_URL, view=login_required(never_cache(serve)),
-        document_root=settings.MEDIA_ROOT
+        settings.MEDIA_URL, view=report_pdf
     )
 
 # END OF PROJECT URL CONFIGURATION

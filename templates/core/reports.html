@@ -553,9 +553,8 @@ Report Verification | Datus IB PYP Report System
 
                                             </strong>
 
-                                            <span>
-                                                Student record
-                                            </span>
+                                            <a href="{% url 'student_report_history' r.enrollment.student_id %}?origin={{ r.enrollment_id }}"
+                                               aria-label="Report history for {{ r.enrollment.student.full_name }}">Report history</a>
 
                                         {% else %}
 
