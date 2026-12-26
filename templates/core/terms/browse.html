@@ -1,0 +1,27 @@
+<section class="term-panel term-heading" aria-label="Report period">
+    <div>
+        {% if period_year %}
+        <h2>{{ period_year }} · {{ term_label }}</h2>
+        <p>{% if term_open %}Active reporting period{% else %}Read-only reports{% endif %} · Enrolment covers the whole year.</p>
+        {% else %}
+        <h2>No academic year selected</h2>
+        {% endif %}
+        <div class="term-links">
+            {% if period_year %}
+            <a href="{% url 'reports' %}?year={{ period_year.pk }}&amp;term={{ term_code }}">View reports</a>
+            <a href="{% url 'email_history' %}?year={{ period_year.pk }}&amp;term={{ term_code }}">Email history</a>
+            {% endif %}
+            {% if is_admin %}<a href="{% url 'years' %}">Manage terms</a>{% endif %}
+        </div>
+    </div>
+    {% if period_year %}
+    <nav class="term-tabs" aria-label="Choose a term">
+        {% for code, label in term_choices %}
+            <a href="?year={{ period_year.pk }}&amp;term={{ code }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}"
+               {% if term == code %}aria-current="page"{% endif %}>{{ label }}{% if code == period_year.open_term %} · Active{% endif %}</a>
+        {% endfor %}
+        <a href="?year={{ period_year.pk }}&amp;term=unassigned{% if q %}&amp;q={{ q|urlencode }}{% endif %}"
+           {% if not term %}aria-current="page"{% endif %}>Unassigned</a>
+    </nav>
+    {% endif %}
+</section>

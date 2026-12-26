@@ -17,6 +17,7 @@ Dashboard | Datus IB PYP Report System
 ====================================================== -->
 
 {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/academic_terms.css' %}">
 
 <link rel="stylesheet"
       href="{% static 'css/dashboard.css' %}?v=1">
@@ -142,9 +143,9 @@ Dashboard | Datus IB PYP Report System
                 <select
                     name="year"
                     id="academicYear"
-                    onchange="this.form.submit()"
                 >
 
+                    {% if not year and years %}<option value="">Choose a year</option>{% endif %}
                     {% for academic_year in years %}
 
                         <option
@@ -172,6 +173,7 @@ Dashboard | Datus IB PYP Report System
 
                 </select>
 
+                <button type="submit" class="term-year-go">View</button>
             </form>
 
         </div>
@@ -181,7 +183,9 @@ Dashboard | Datus IB PYP Report System
              07. DASHBOARD STATISTICS GRID
         ============================================== -->
 
-        <div class="dashboard-stats">
+        {% include "core/terms/browse.html" %}
+
+    <div class="dashboard-stats">
 
 
             <!-- 07.1 TOTAL STUDENTS CARD -->
@@ -374,7 +378,7 @@ Dashboard | Datus IB PYP Report System
             {% for row in rows %}
 
                 <a
-                    href="{% url 'class_detail' row.class.pk %}"
+                    href="{% url 'class_detail' row.class.pk %}?year={{ year.pk }}&amp;term={{ term_code }}"
                     class="dashboard-class-card"
                 >
 

@@ -25,6 +25,7 @@ Email History | Datus IB PYP Report System
 ====================================================== -->
 
 {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/academic_terms.css' %}">
 
 <link rel="stylesheet"
       href="{% static 'css/email_history.css' %}?v=3">
@@ -94,6 +95,8 @@ Email History | Datus IB PYP Report System
     <!-- =================================================
          06. EMAIL DELIVERY BANNER
     ================================================== -->
+
+    {% include "core/terms/filter.html" %}
 
     <section class="email-banner">
 
@@ -435,7 +438,7 @@ Email History | Datus IB PYP Report System
                                     </strong>
 
                                     <span>
-                                        {{ b.academic_year }}
+                                        {{ b.academic_year }} · {{ b.term_label }}
                                     </span>
 
                                 </div>

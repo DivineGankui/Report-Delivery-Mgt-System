@@ -1,0 +1,42 @@
+.term-panel {
+    --term-navy: #142943;
+    --term-blue: #1956a0;
+    padding: clamp(16px, 2vw, 24px);
+    margin: 0 0 20px;
+    color: var(--term-navy);
+    background: #fff;
+    border: 1px solid #d8e3ee;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px #14294306;
+}
+.term-panel h2 { margin: 0; font-size: 1.12rem; color: var(--term-navy); }
+.term-panel p { margin: 6px 0 0; font-size: .9rem; line-height: 1.55; color: #475a73; }
+.term-panel a { font-weight: 600; font-size: .87rem; color: var(--term-blue); }
+.term-heading, .term-links, .term-controls, .term-tabs { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.term-heading { justify-content: space-between; }
+.term-links { margin-top: 12px; }
+.term-controls { align-items: flex-end; }
+.term-panel:not(.term-controls) .term-controls { margin-top: 18px; }
+.term-controls label { display: grid; gap: 6px; font-size: .85rem; font-weight: 600; color: var(--term-navy); }
+.term-controls .term-confirm { display: flex; align-items: center; max-width: 275px; min-height: 42px; }
+.term-controls input[type="checkbox"] { width: 18px; height: 18px; margin: 0 6px 0 0; flex: none; }
+.term-controls select, .term-controls button, .term-tabs a {
+    box-sizing: border-box; min-height: 42px; border-radius: 9px; padding: 10px 14px;
+    font: inherit; font-size: .875rem; border: 1px solid #c8d7e6; background: #fff;
+    color: var(--term-navy); cursor: pointer; text-decoration: none;
+}
+.term-controls select { min-width: 162px; }
+.term-controls > a { padding: 12px 0; }
+.term-tabs { gap: 6px; }
+.term-tabs a { display: inline-flex; align-items: center; font-weight: 600; }
+.term-tabs a[aria-current], .term-controls button { background: var(--term-navy); border-color: var(--term-navy); color: white; font-weight: 600; }
+.term-tabs a:hover, .term-controls button:hover { background: var(--term-blue); color: white; }
+.term-panel :focus-visible { outline: 3px solid #4f90d8; outline-offset: 3px; }
+.term-tag { color: #07614f; background: #e1f6ee; border-radius: 12px; font-size: .85rem; font-weight: 700; padding: 8px 12px; }
+.term-tag.term-muted { color: #7a4906; background: #fff4dc; }
+@media (max-width: 620px) {
+    .term-controls > *, .term-controls select { width: 100%; }
+    .term-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+    .term-tabs a { justify-content: center; text-align: center; padding: 9px 5px; font-size: .8rem; }
+}
+.year-filter .term-year-go { padding: 10px 15px; border-radius: 8px; background: #142943; color: white; border: 0; font-weight: 600; cursor: pointer; }

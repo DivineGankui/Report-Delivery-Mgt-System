@@ -26,6 +26,7 @@ Upload PDF Reports | Datus IB PYP Report System
 ====================================================== -->
 
 {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/academic_terms.css' %}">
 
 <link rel="stylesheet"
       href="{% static 'css/upload_reports.css' %}?v=1">
@@ -203,6 +204,11 @@ Upload PDF Reports | Datus IB PYP Report System
           id="reportUploadForm">
 
         {% csrf_token %}
+        <input type="hidden" name="term" value="{{ year.open_term }}">
+        <div class="term-panel">
+            <h2>{{ year }} · {{ year.get_current_term_display }}</h2>
+            <p>Each PDF uploaded here will be saved to this term.</p>
+        </div>
 
 
         <!-- 08.1 GENERAL FORM ERRORS -->
@@ -317,7 +323,7 @@ Upload PDF Reports | Datus IB PYP Report System
                         {% endif %}
 
                         <p class="upload-field-help">
-                            Select the corresponding academic year.
+                            Only the current academic year is open for uploads.
                         </p>
 
                     </div>
@@ -860,7 +866,7 @@ Upload PDF Reports | Datus IB PYP Report System
 
                 </a>
 
-                <a href="{% url 'reports' %}"
+                <a href="{% url 'reports' %}?year={{ year.pk }}&amp;term={{ year.open_term }}"
                    class="upload-btn upload-btn-primary">
 
                     <i class="fa-solid fa-list-check"

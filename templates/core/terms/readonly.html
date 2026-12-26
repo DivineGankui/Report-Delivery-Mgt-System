@@ -1,0 +1,21 @@
+<div class="term-panel">
+    {% if may_assign %}
+    <h2>Assign a term</h2>
+    <p>Check this PDF before assigning a term. This is a one-time choice. Past email batches keep their original records.</p>
+    <form class="term-controls" method="post" action="{% url 'assign_report_term' report.pk %}">
+        {% csrf_token %}
+        <label>{{ report.enrollment.academic_year }}
+            <select name="term" required>
+                <option value="">Choose a term</option>
+                {% include "core/terms/options.html" %}
+            </select>
+        </label>
+        <label class="term-confirm"><input type="checkbox" name="confirm" value="yes" required>I verified the term on the PDF</label>
+        <button type="submit">Assign term</button>
+    </form>
+    {% else %}
+    <h2>Read-only report</h2>
+    <p>Only reports in the active term can be edited or sent.</p>
+    {% endif %}
+    {% if report.notes %}<p>{{ report.notes }}</p>{% endif %}
+</div>

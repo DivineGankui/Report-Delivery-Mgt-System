@@ -31,6 +31,7 @@ from django.utils import timezone
 
 from .models import (
     AcademicReport,
+    AcademicYear,
     ReportDelivery,
     EmailBatch,
     EmailLog,
@@ -178,7 +179,11 @@ def get_verified_report(enrollment):
 
         return None
 
-    latest_report = enrollment.reports.order_by(
+    term = enrollment.academic_year.open_term
+    if not term:
+        return None
+
+    latest_report = enrollment.reports.filter(term=term).order_by(
         "-uploaded_at",
         "-pk"
     ).first()
@@ -316,6 +321,7 @@ def get_recipient_status(
     )
 
     recipient_history = ReportDelivery.objects.filter(
+        report__term=report.term,
         enrollment_id=report.enrollment_id,
         recipient=recipient
     ).exclude(
@@ -396,6 +402,7 @@ def get_recipient_status(
     # -----------------------------------------------------
 
     previous_success = ReportDelivery.objects.filter(
+        report__term=report.term,
         enrollment_id=report.enrollment_id,
         last_sent_at__isnull=False
     ).exists()
@@ -793,6 +800,7 @@ def validate_email_content(subject, message):
 # 17. CREATE EMAIL DISTRIBUTION BATCH
 # =========================================================
 
+@transaction.atomic
 def create_delivery_batch(
     school_class,
     academic_year,
@@ -823,7 +831,12 @@ def create_delivery_batch(
 
             raise PermissionDenied
 
+    active_year = AcademicYear.objects.select_for_update().get(pk=academic_year.pk)
+    if not active_year.open_term or active_year.open_term != academic_year.open_term:
+        raise ValidationError("The active term changed. Preview the reports again.")
+
     return EmailBatch.objects.create(
+        term=active_year.open_term,
         school_class=school_class,
         academic_year=academic_year,
         initiated_by=user,
@@ -898,7 +911,9 @@ def reserve_report_delivery(
         )
 
         if (
-            batch.school_class_id
+            not batch.term
+            or batch.term != enrollment.academic_year.open_term
+            or batch.school_class_id
             != enrollment.school_class_id
 
             or batch.academic_year_id

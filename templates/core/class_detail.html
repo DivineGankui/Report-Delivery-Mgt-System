@@ -22,6 +22,7 @@
 <!-- 02. DEDICATED PAGE STYLESHEET -->
 
 {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/academic_terms.css' %}">
 
 <link rel="stylesheet"
       href="{% static 'css/class_detail.css' %}?v=5">
@@ -42,7 +43,7 @@
 
     <nav class="cd-breadcrumb" aria-label="Breadcrumb">
 
-        <a href="{% url 'dashboard' %}?year={{ year.pk }}">
+        <a href="{% url 'dashboard' %}?year={{ year.pk }}&amp;term={{ term_code }}">
             <i class="fa-solid fa-house"></i>
             Dashboard
         </a>
@@ -95,15 +96,16 @@
         <div class="cd-banner-actions">
 
             <a class="cd-btn cd-btn-outline"
-               href="{% url 'dashboard' %}?year={{ year.pk }}">
+               href="{% url 'dashboard' %}?year={{ year.pk }}&amp;term={{ term_code }}">
 
                 <i class="fa-solid fa-arrow-left"></i>
                 Dashboard
 
             </a>
 
+            {% if term_open %}
             <a class="cd-btn cd-btn-outline"
-               href="{% url 'upload_reports' %}?year={{ year.pk }}">
+               href="{% url 'upload_reports' %}?year={{ year.pk }}&amp;term={{ term_code }}">
 
                 <i class="fa-solid fa-file-arrow-up"></i>
                 Upload Reports
@@ -116,7 +118,7 @@
             {% if sendable_students %}
 
                 <a class="cd-btn cd-btn-primary"
-                   href="{% url 'send_class_reports' school_class.pk %}?year={{ year.pk }}&amp;mode=unsent">
+                   href="{% url 'send_class_reports' school_class.pk %}?year={{ year.pk }}&amp;term={{ term_code }}&amp;mode=unsent">
 
                     <i class="fa-solid fa-paper-plane"></i>
                     Send Unsent Reports
@@ -136,6 +138,7 @@
                 </button>
 
             {% endif %}
+            {% endif %}
 
         </div>
 
@@ -145,6 +148,8 @@
     <!-- =================================================
          06. CLASS STATISTICS
     ================================================== -->
+
+    {% include "core/terms/browse.html" %}
 
     <section class="cd-stats">
 
@@ -203,6 +208,7 @@
          07. EMAIL DISTRIBUTION STATISTICS
     ================================================== -->
 
+    {% if term_open %}
     <section class="cd-delivery-stats">
 
 
@@ -297,6 +303,7 @@
          08. STUDENT MANAGEMENT PANEL
     ================================================== -->
 
+    {% endif %}
     <section class="cd-student-panel">
 
 
@@ -342,6 +349,7 @@
             <input type="hidden"
                    name="year"
                    value="{{ year.pk }}">
+            <input type="hidden" name="term" value="{{ term_code }}">
 
             <div class="cd-search-input">
 
@@ -363,7 +371,7 @@
             {% if q %}
 
                 <a class="cd-btn cd-btn-secondary"
-                   href="{% url 'class_detail' school_class.pk %}?year={{ year.pk }}">
+                   href="{% url 'class_detail' school_class.pk %}?year={{ year.pk }}&amp;term={{ term_code }}">
 
                     <i class="fa-solid fa-xmark"></i>
                     Clear
@@ -387,6 +395,7 @@
             <input type="hidden"
                    name="year"
                    value="{{ year.pk }}">
+            <input type="hidden" name="term" value="{{ term_code }}">
 
             <input type="hidden"
                    name="mode"
@@ -395,6 +404,7 @@
 
             <!-- 10.1 SELECTION TOOLBAR -->
 
+            {% if term_open %}
             <div class="cd-selection-toolbar">
 
                 <div class="cd-selection-info">
@@ -453,6 +463,7 @@
                  11. STUDENT RECORDS TABLE
             ================================================== -->
 
+            {% endif %}
             <div class="cd-table-wrap">
 
                 <table class="cd-table">
@@ -556,7 +567,7 @@
 
                                 <td>
 
-                                    {% with r=e.reports.first %}
+                                    {% with r=e.term_reports.0 %}
 
                                         {% if r %}
 
@@ -585,7 +596,9 @@
 
                                     <div class="cd-delivery-cell">
 
-                                        {% if e.delivery_status == "SENT" %}
+                                        {% if not term_open %}
+                                            <span class="cd-delivery-badge neutral">Read only</span>
+                                        {% elif e.delivery_status == "SENT" %}
 
                                             <span class="cd-delivery-badge sent">
                                                 <i class="fa-solid fa-circle-check"></i>
@@ -700,7 +713,7 @@
 
                                         {% if e.can_send_report %}
 
-                                            <a href="{% url 'send_individual_report' e.pk %}"
+                                            <a href="{% url 'send_individual_report' e.pk %}?term={{ term_code }}"
                                                class="cd-icon-btn send"
                                                title="Send individual report"
                                                aria-label="Send report to {{ e.student.full_name }}">
@@ -715,7 +728,7 @@
 
                                         {% elif e.delivery_status == "SENT" %}
 
-                                            <a href="{% url 'send_individual_report' e.pk %}"
+                                            <a href="{% url 'send_individual_report' e.pk %}?term={{ term_code }}"
                                                class="cd-icon-btn resend"
                                                title="Review previously sent report"
                                                aria-label="Review report for {{ e.student.full_name }}">
@@ -730,7 +743,7 @@
 
                                         {% elif e.delivery_status == "REQUIRES_REVIEW" %}
 
-                                            <a href="{% url 'send_individual_report' e.pk %}"
+                                            <a href="{% url 'send_individual_report' e.pk %}?term={{ term_code }}"
                                                class="cd-icon-btn review"
                                                title="Review delivery status"
                                                aria-label="Review delivery for {{ e.student.full_name }}">

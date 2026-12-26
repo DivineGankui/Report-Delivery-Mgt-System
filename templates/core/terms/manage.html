@@ -1,0 +1,48 @@
+<section class="term-panel" aria-labelledby="period-title">
+    <div class="term-heading">
+        <div>
+            <h2 id="period-title">Academic terms</h2>
+            <p>Open one term for uploads, verification and email distribution across the school.</p>
+        </div>
+        {% if current_year.open_term %}
+            <span class="term-tag">Active · {{ current_year }} · {{ current_year.get_current_term_display }}</span>
+        {% else %}
+            <span class="term-tag term-muted">No active term</span>
+        {% endif %}
+    </div>
+    {% if years %}
+    <form method="post" action="{% url 'activate_term' %}" class="term-controls">
+        {% csrf_token %}
+        <label>Academic year
+            <select name="year" required>
+                <option value="">Choose a year</option>
+                {% for y in years %}
+                    {% if not y.archived %}
+                    <option value="{{ y.pk }}" {% if current_year.pk == y.pk %}selected{% endif %}>{{ y.name }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </label>
+        <label>Term
+            <select name="term" required>
+                <option value="">Choose a term</option>
+                {% include "core/terms/options.html" %}
+            </select>
+        </label>
+        <label class="term-confirm">
+            <input type="checkbox" name="confirm" value="yes" required>
+            Make this the current year and term for everyone
+        </label>
+        <button type="submit">Activate term</button>
+    </form>
+    {% else %}
+        <p>Add an academic year to open the first term.</p>
+    {% endif %}
+    <div class="term-links">
+        <a href="{% url 'reports' %}">Browse all reports</a>
+        <a href="{% url 'email_history' %}">Email history</a>
+        {% if unassigned_count %}
+        <a href="{% url 'reports' %}?term=unassigned">{{ unassigned_count }} unassigned report{{ unassigned_count|pluralize }} to review</a>
+        {% endif %}
+    </div>
+</section>

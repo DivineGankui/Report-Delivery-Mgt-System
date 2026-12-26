@@ -26,6 +26,7 @@ Review Report | Datus IB PYP Report System
 ====================================================== -->
 
 {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/academic_terms.css' %}">
 
 <link rel="stylesheet"
       href="{% static 'css/report_review.css' %}?v=1">
@@ -61,7 +62,7 @@ Review Report | Datus IB PYP Report System
         <i class="fa-solid fa-chevron-right breadcrumb-separator"
            aria-hidden="true"></i>
 
-        <a href="{% url 'reports' %}">
+        <a href="{% url 'reports' %}?year={{ report.enrollment.academic_year_id }}&amp;term={{ report.term|default:'unassigned' }}">
 
             Report Verification
 
@@ -85,7 +86,7 @@ Review Report | Datus IB PYP Report System
 
         <div>
 
-            <h1>Review Report</h1>
+            <h1>Review Report · {{ report.term_label }}</h1>
 
             <p>
                 Review and confirm student assessment
@@ -94,7 +95,7 @@ Review Report | Datus IB PYP Report System
 
         </div>
 
-        <a href="{% url 'reports' %}"
+        <a href="{% url 'reports' %}?year={{ report.enrollment.academic_year_id }}&amp;term={{ report.term|default:'unassigned' }}"
            class="review-btn review-btn-secondary">
 
             <i class="fa-solid fa-arrow-left"
@@ -287,7 +288,7 @@ Review Report | Datus IB PYP Report System
 
                                 {% if report.enrollment %}
 
-                                    {{ report.enrollment.academic_year }}
+                                    {{ report.enrollment.academic_year }} · {{ report.term_label }}
 
                                 {% else %}
 
@@ -425,6 +426,9 @@ Review Report | Datus IB PYP Report System
 
                 </div>
 
+                {% if not editable %}
+                    {% include "core/terms/readonly.html" %}
+                {% else %}
                 <form method="post"
                       class="review-form">
 
@@ -621,7 +625,7 @@ Review Report | Datus IB PYP Report System
 
                     <div class="review-form-actions">
 
-                        <a href="{% url 'reports' %}"
+                        <a href="{% url 'reports' %}?year={{ report.enrollment.academic_year_id }}&amp;term={{ report.term|default:'unassigned' }}"
                            class="review-btn review-btn-secondary">
 
                             <i class="fa-solid fa-xmark"
@@ -644,6 +648,7 @@ Review Report | Datus IB PYP Report System
                     </div>
 
                 </form>
+                {% endif %}
 
             </section>
 

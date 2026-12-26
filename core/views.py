@@ -29,8 +29,9 @@ from django.core.exceptions import ValidationError
 from django.core.mail import EmailMessage
 from django.core.validators import validate_email
 from django.db import transaction
-from django.db.models import Count, Max, Q
-from django.http import HttpResponse, JsonResponse
+from django.db.models import Count, Max, Prefetch, Q
+from .terms import filter_records, parse_term, period_context
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import html, timezone
 from django.views.decorators.http import require_POST
@@ -54,6 +55,7 @@ from .models import (
     User,
     SchoolClass,
     AcademicYear,
+    AcademicTerm,
     Student,
     Enrollment,
     TeacherAssignment,
@@ -373,6 +375,7 @@ def dashboard(request):
     years = AcademicYear.objects.all()
 
     year = get_selected_year(request)
+    period = period_context(request, year)
 
 
     # -----------------------------------------------------
@@ -435,6 +438,7 @@ def dashboard(request):
                 item["total"]
 
             for item in AcademicReport.objects.filter(
+                term=period["term"],
                 enrollment__academic_year=year,
                 enrollment__school_class_id__in=class_ids
             ).values(
@@ -454,6 +458,7 @@ def dashboard(request):
                 item["total"]
 
             for item in EmailLog.objects.filter(
+                batch__term=period["term"],
                 batch__academic_year=year,
                 batch__school_class_id__in=class_ids,
                 status=EmailLog.Status.SENT
@@ -509,6 +514,7 @@ def dashboard(request):
         # -------------------------------------------------
 
         reports = AcademicReport.objects.filter(
+            term=period["term"],
             enrollment__academic_year=year,
             enrollment__school_class_id__in=class_ids
         ).count()
@@ -519,6 +525,7 @@ def dashboard(request):
         # -------------------------------------------------
 
         sent = EmailLog.objects.filter(
+            batch__term=period["term"],
             batch__academic_year=year,
             batch__school_class_id__in=class_ids,
             status=EmailLog.Status.SENT
@@ -537,6 +544,7 @@ def dashboard(request):
 
     context = {
 
+        **period,
         "years": years,
         "year": year,
         "rows": rows,
@@ -569,6 +577,7 @@ def class_detail(request, pk):
     # 08.1 RETRIEVE CLASS AND ACADEMIC YEAR
     school_class = get_object_or_404(SchoolClass, pk=pk)
     year = get_selected_year(request)
+    period = period_context(request, year)
 
     if not year:
         messages.warning(request, "Create an academic year first.")
@@ -585,10 +594,14 @@ def class_detail(request, pk):
     )
     enrollments = class_enrollments.select_related(
         "student", "school_class", "academic_year"
-    ).prefetch_related("reports").annotate(
+    ).prefetch_related(Prefetch(
+        "reports", queryset=AcademicReport.objects.filter(term=period["term"]).order_by("-uploaded_at", "-pk"),
+        to_attr="term_reports",
+    )).annotate(
         sent_email_count=Count(
             "reports__emaillog",
             filter=Q(
+                reports__emaillog__batch__term=period["term"],
                 reports__emaillog__status=EmailLog.Status.SENT,
                 reports__emaillog__batch__school_class=school_class,
                 reports__emaillog__batch__academic_year=year,
@@ -599,6 +612,7 @@ def class_detail(request, pk):
 
     # 08.4 CLASS REPORT STATISTICS
     class_reports = AcademicReport.objects.filter(
+        term=period["term"],
         enrollment__school_class=school_class,
         enrollment__academic_year=year,
     )
@@ -609,7 +623,10 @@ def class_detail(request, pk):
     ).count()
 
     # 08.5 INTELLIGENT DELIVERY SUMMARY
-    delivery_summary = get_class_delivery_summary(school_class, year)
+    delivery_summary = (
+        get_class_delivery_summary(school_class, year) if period["term_open"]
+        else {"students": [], "totals": {}}
+    )
     delivery_totals = delivery_summary["totals"]
     student_delivery_map = {
         item["enrollment"].pk: item
@@ -624,6 +641,9 @@ def class_detail(request, pk):
     # 08.7 ATTACH INDIVIDUAL DELIVERY INFORMATION
     enrollments = list(enrollments)
     for enrollment in enrollments:
+        if not period["term_open"]:
+            enrollment.can_send_report = False
+            continue
         summary = student_delivery_map.get(enrollment.pk)
         if summary is None:
             summary = get_student_delivery_summary(enrollment)
@@ -638,6 +658,7 @@ def class_detail(request, pk):
     # 08.8 CLASS DETAILS CONTEXT
     context = {
         "school_class": school_class,
+        **period,
         "year": year,
         "enrollments": enrollments,
         "q": query,
@@ -889,27 +910,14 @@ def academic_years(request):
 
 
     # -----------------------------------------------------
-    # 11.1.3 AUTOMATIC DATE-BASED DETECTION
-    # -----------------------------------------------------
-
-    if current_year is None:
-
-        today = timezone.localdate()
-
-        current_year = AcademicYear.objects.filter(
-            start_date__lte=today,
-            end_date__gte=today,
-            archived=False
-        ).order_by("-start_date", "-pk").first()
-
-
-    # -----------------------------------------------------
-    # 11.1.4 ACADEMIC YEAR CONTEXT
+    # 11.1.3 ACADEMIC YEAR CONTEXT
     # -----------------------------------------------------
 
     context = {
 
         "years": years,
+        "term_choices": AcademicTerm.choices,
+        "unassigned_count": AcademicReport.objects.filter(term=None).count(),
 
         "current_year": current_year,
 
@@ -1629,13 +1637,25 @@ def import_students(request):
 @login_required
 def upload_reports(request):
 
+    year = AcademicYear.objects.filter(current=True, archived=False).first()
+    if not year or not year.open_term:
+        messages.warning(request, "An administrator must open a term under Years & Terms before uploading.")
+        return redirect("dashboard")
+
     form = ReportUploadForm(
 
         request.POST or None,
 
-        request.FILES or None
-
+        request.FILES or None,
+        initial={"academic_year": year},
     )
+    form.fields["academic_year"].queryset = AcademicYear.objects.filter(
+        pk=year.pk, current=True, archived=False, current_term=year.open_term
+    )
+    form.fields["academic_year"].empty_label = None
+    if request.method == "POST" and request.POST.get("term") != str(year.open_term):
+        messages.error(request, "The reporting term changed. Select the files again.")
+        return redirect("upload_reports")
 
     summary = []
 
@@ -1774,27 +1794,22 @@ def upload_reports(request):
 
                         enrollment = matches[0]
 
-                        AcademicReport.objects.create(
-
-                            enrollment=enrollment,
-
-                            pdf=uploaded_file,
-
-                            original_filename=(
-                                uploaded_file.name[:255]
-                            ),
-
-                            extracted_name=(
-                                enrollment.student.full_name
-                            ),
-
-                            status=(
-                                AcademicReport.Status.REVIEW
-                            ),
-
-                            uploaded_by=request.user
-
-                        )
+                        # A browser may still have an upload form open during a term change.
+                        with transaction.atomic():
+                            if not AcademicYear.objects.select_for_update().filter(
+                                pk=year.pk, current=True, archived=False, current_term=year.open_term
+                            ).exists():
+                                messages.error(request, "The term changed. Review files already uploaded.")
+                                return redirect("reports")
+                            AcademicReport.objects.create(
+                                term=year.open_term,
+                                enrollment=enrollment,
+                                pdf=uploaded_file,
+                                original_filename=uploaded_file.name[:255],
+                                extracted_name=enrollment.student.full_name,
+                                status=AcademicReport.Status.REVIEW,
+                                uploaded_by=request.user,
+                            )
 
                         summary.append((
 
@@ -1873,7 +1888,7 @@ def upload_reports(request):
 
                 (
                     f"{len(files)} files processed "
-                    f"for {school_class} {year}"
+                    f"for {school_class} {year} {year.get_current_term_display()}"
                 )
 
             )
@@ -1899,6 +1914,7 @@ def upload_reports(request):
         "form": form,
 
         "summary": summary,
+        "year": year,
 
     }
 
@@ -1925,6 +1941,7 @@ def reports_list(request):
     # 16.1 FILTER PARAMETERS
     # -----------------------------------------------------
 
+    reports, filters = filter_records(request, reports, "enrollment__academic_year_id")
     status = request.GET.get(
         "status",
         ""
@@ -1974,6 +1991,7 @@ def reports_list(request):
 
     context = {
 
+        **filters,
         "reports": reports,
 
         "statuses": AcademicReport.Status.choices,
@@ -2012,10 +2030,21 @@ def report_review(request, pk):
     # 17.2 INITIALISE REPORT REVIEW FORM
     # -----------------------------------------------------
 
+    year = report.enrollment.academic_year
+    editable = bool(report.term and report.term == year.open_term)
+    if request.method == "POST" and not editable:
+        raise PermissionDenied("Only the active term may be edited.")
+
     form = ReportReviewForm(
         request.POST if request.method == "POST" else None,
         instance=report
     )
+    choices = Enrollment.objects.filter(academic_year=year)
+    if not is_admin(request.user):
+        choices = choices.filter(school_class_id__in=teacher_class_ids(request.user, year))
+    form.fields["enrollment"].queryset = choices.select_related("student", "school_class", "academic_year")
+    if report.emaillog_set.exists() or ReportDelivery.objects.filter(report=report).exists():
+        form.fields["enrollment"].disabled = True
 
 
     # -----------------------------------------------------
@@ -2024,7 +2053,12 @@ def report_review(request, pk):
 
     if request.method == "POST" and form.is_valid():
 
-        reviewed_report = form.save()
+        with transaction.atomic():
+            if not AcademicYear.objects.select_for_update().filter(
+                pk=year.pk, current=True, archived=False, current_term=report.term
+            ).exists():
+                raise PermissionDenied
+            reviewed_report = form.save()
 
         if reviewed_report.enrollment:
             student_name = str(
@@ -2047,7 +2081,7 @@ def report_review(request, pk):
             "Report review saved successfully."
         )
 
-        return redirect("reports")
+        return redirect(f"{reverse('reports')}?year={year.pk}&term={report.term}")
 
 
     # -----------------------------------------------------
@@ -2082,6 +2116,9 @@ def report_review(request, pk):
         "subtitle": subtitle,
 
         "report": report,
+        "term_choices": AcademicTerm.choices,
+        "may_assign": is_admin(request.user) and not report.term,
+        "editable": editable,
 
     }
 
@@ -2149,7 +2186,11 @@ def send_class_reports(request, pk):
     # 18.3 DEFAULT EMAIL CONTENT
     # -----------------------------------------------------
 
-    subject = "Academic Assessment Report"
+    if not period_context(request, year)["term_open"]:
+        messages.error(request, "Only the active term is open for distribution.")
+        return redirect(class_url)
+
+    subject = f"Academic Assessment Report - {year.get_current_term_display()} {year}"
 
     message = (
         "Dear Parent/Guardian,\n\n"
@@ -2212,7 +2253,8 @@ def send_class_reports(request, pk):
             )
 
             if (
-                preview["user_id"] != str(request.user.pk)
+                preview.get("term") != year.open_term
+                or preview["user_id"] != str(request.user.pk)
                 or preview["class_id"] != str(school_class.pk)
                 or preview["year_id"] != str(year.pk)
             ):
@@ -2642,7 +2684,7 @@ def send_class_reports(request, pk):
             message=(
 
                 f"Report distribution for "
-                f"{school_class} ({year}). "
+                f"{school_class} ({year}, {year.get_current_term_display()}). "
 
                 f"{result['sent']} accepted by email backend, "
 
@@ -2930,6 +2972,7 @@ def send_class_reports(request, pk):
 
     confirmation_token = signing.dumps(
         {
+            "term": year.open_term,
             "user_id": str(request.user.pk),
             "class_id": str(school_class.pk),
             "year_id": str(year.pk),
@@ -3068,6 +3111,7 @@ def email_history(request):
     # 19.3 EMAIL DISTRIBUTION STATISTICS
     # -----------------------------------------------------
 
+    batches, filters = filter_records(request, batches, "academic_year_id")
     batches = list(batches)
 
     total_batches = len(batches)
@@ -3097,6 +3141,7 @@ def email_history(request):
 
     context = {
 
+        **filters,
         "batches": batches,
 
         "total_batches": total_batches,
@@ -3992,7 +4037,11 @@ def send_individual_report(request, pk):
     # 23.4 DEFAULT EMAIL CONTENT
     # -----------------------------------------------------
 
-    subject = "Academic Assessment Report"
+    if not period_context(request, year)["term_open"]:
+        messages.error(request, "Only the active term is open for distribution.")
+        return redirect(class_url)
+
+    subject = f"Academic Assessment Report - {year.get_current_term_display()} {year}"
 
     message = (
         "Dear Parent/Guardian,\n\n"
@@ -4057,7 +4106,8 @@ def send_individual_report(request, pk):
             )
 
             if (
-                preview["user_id"] != str(request.user.pk)
+                preview.get("term") != year.open_term
+                or preview["user_id"] != str(request.user.pk)
                 or preview["enrollment_id"] != str(enrollment.pk)
                 or preview["report_id"] != report.pk
                 or preview["fingerprint"] != summary["fingerprint"]
@@ -4188,13 +4238,14 @@ def send_individual_report(request, pk):
         # 23.10 CREATE EMAIL DISTRIBUTION BATCH
         # -------------------------------------------------
 
-        batch = create_delivery_batch(
-            school_class=school_class,
-            academic_year=year,
-            user=request.user,
-            subject=subject,
-            message=message
-        )
+        try:
+            batch = create_delivery_batch(
+                school_class=school_class, academic_year=year,
+                user=request.user, subject=subject, message=message,
+            )
+        except ValidationError as exc:
+            messages.error(request, " ".join(exc.messages))
+            return redirect(class_url)
 
         result = {
             "sent": 0,
@@ -4331,7 +4382,7 @@ def send_individual_report(request, pk):
             title=notification_title,
             message=(
                 f"Individual report distribution for "
-                f"{school_class} ({year}). "
+                f"{school_class} ({year}, {year.get_current_term_display()}). "
                 f"{result['sent']} accepted by email backend, "
                 f"{result['failed']} failed, "
                 f"{result['skipped']} skipped, "
@@ -4388,6 +4439,7 @@ def send_individual_report(request, pk):
 
     confirmation_token = signing.dumps(
         {
+            "term": year.open_term,
             "user_id": str(request.user.pk),
             "enrollment_id": str(enrollment.pk),
             "report_id": report.pk,
@@ -5442,3 +5494,48 @@ def notification_mark_unread(request, pk):
 # DATUS INTERNATIONAL SCHOOL
 # DATUS REPORTCONNECT
 # =========================================================
+
+
+# Academic terms. Switching the school's period and browsing an archive are separate actions.
+@login_required
+@admin_required
+@require_POST
+@transaction.atomic
+def activate_term(request):
+    term = parse_term(request.POST.get("term"))
+    years = list(AcademicYear.objects.select_for_update().order_by("pk"))
+    year = next((y for y in years if str(y.pk) == request.POST.get("year")), None)
+    if not year or year.archived or request.POST.get("confirm") != "yes":
+        messages.error(request, "Choose a non-archived year and confirm the term change.")
+    elif EmailBatch.objects.filter(status=EmailBatch.Status.SENDING).exists():
+        messages.error(request, "Wait for report distribution to finish before switching terms.")
+    else:
+        previous = next((y for y in years if y.current), None)
+        old_label = (f"{previous} {previous.get_current_term_display()}"
+                     if previous and previous.open_term else "No active term")
+        year.current = True
+        year.current_term = term
+        year.save(update_fields=["current", "current_term"])
+        label = f"{year} {year.get_current_term_display()}"
+        create_audit(request, "TERM_ACTIVATED", f"{old_label} to {label}")
+        messages.success(request, f"{label} is now open for reports.")
+    return redirect("years")
+
+
+@login_required
+@admin_required
+@require_POST
+@transaction.atomic
+def assign_report_term(request, pk):
+    """Classify one historical PDF without changing past delivery records."""
+    term = parse_term(request.POST.get("term"))
+    report = get_object_or_404(AcademicReport.objects.select_for_update(), pk=pk)
+    if report.term or request.POST.get("confirm") != "yes":
+        messages.error(request, "Only unassigned reports can be classified. Confirm your selection.")
+        return redirect("report_review", pk=pk)
+    report.term = term
+    report.save(update_fields=["term"])
+    year = report.enrollment.academic_year
+    create_audit(request, "REPORT_TERM_ASSIGNED", f"Report {pk}, {year}, {report.term_label}")
+    messages.success(request, f"Report assigned to {year}, {report.term_label}. No email was sent.")
+    return redirect("report_review", pk=pk)

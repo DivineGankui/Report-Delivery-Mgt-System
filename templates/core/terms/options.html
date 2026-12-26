@@ -1,0 +1,3 @@
+{% for code, label in term_choices %}
+    <option value="{{ code }}" {% if filter_term == code|stringformat:"s" %}selected{% endif %}>{{ label }}</option>
+{% endfor %}

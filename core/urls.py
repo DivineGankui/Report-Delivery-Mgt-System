@@ -22,6 +22,9 @@ urlpatterns = [
     path("backups/create/", backup_views.create, name="backup_create"),
     path("backups/<str:backup_id>/verify/", backup_views.verify, name="backup_verify"),
 
+    path("academic-years/activate-term/", views.activate_term, name="activate_term"),
+    path("reports/<int:pk>/assign-term/", views.assign_report_term, name="assign_report_term"),
+
     # 03. DASHBOARD
     path( "",views.dashboard,name="dashboard"),
 

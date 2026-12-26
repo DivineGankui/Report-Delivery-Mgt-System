@@ -1,0 +1,21 @@
+<form class="term-panel term-controls" method="get" aria-label="Filter by academic year and term">
+    {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+    {% if selected_status %}<input type="hidden" name="status" value="{{ selected_status }}">{% endif %}
+    <label>Academic year
+        <select name="year">
+            <option value="">All years</option>
+            {% for y in filter_years %}
+                <option value="{{ y.pk }}" {% if filter_year == y.pk %}selected{% endif %}>{{ y }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Term
+        <select name="term">
+            <option value="">All terms</option>
+            {% include "core/terms/options.html" %}
+            <option value="unassigned" {% if filter_term == 'unassigned' %}selected{% endif %}>Unassigned</option>
+        </select>
+    </label>
+    <button type="submit">Apply filter</button>
+    <a href="{{ request.path }}">Clear filters</a>
+</form>

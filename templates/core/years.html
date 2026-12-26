@@ -25,6 +25,7 @@ Academic Years | Datus IB PYP Report System
 ====================================================== -->
 
 {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/academic_terms.css' %}">
 
 <link rel="stylesheet"
       href="{% static 'css/academic_years.css' %}?v=1">
@@ -74,7 +75,7 @@ Academic Years | Datus IB PYP Report System
 
         <div>
 
-            <h1>Academic Years</h1>
+            <h1>Academic Years &amp; Terms</h1>
 
             <p>
                 Manage academic sessions and preserve
@@ -138,6 +139,8 @@ Academic Years | Datus IB PYP Report System
     <!-- =================================================
          07. ACADEMIC YEAR STATISTICS
     ================================================== -->
+
+    {% include "core/terms/manage.html" %}
 
     <section class="ay-stats">
 
@@ -348,7 +351,8 @@ Academic Years | Datus IB PYP Report System
 
                                     <strong>{{ y.name }}</strong>
 
-                                    <span>Academic Session</span>
+                                    <span>{% if y.open_term %}{{ y.get_current_term_display }} · Active{% else %}Academic Session{% endif %}</span>
+                                    <a href="{% url 'reports' %}?year={{ y.pk }}">Browse reports</a>
 
                                 </div>
 

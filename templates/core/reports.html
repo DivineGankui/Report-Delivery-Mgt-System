@@ -26,6 +26,7 @@ Report Verification | Datus IB PYP Report System
 ====================================================== -->
 
 {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/academic_terms.css' %}">
 
 <link rel="stylesheet"
       href="{% static 'css/reports.css' %}?v=1">
@@ -101,6 +102,8 @@ Report Verification | Datus IB PYP Report System
     <!-- =================================================
          06. REPORT VERIFICATION BANNER
     ================================================== -->
+
+    {% include "core/terms/filter.html" %}
 
     <section class="reports-banner">
 
@@ -313,6 +316,8 @@ Report Verification | Datus IB PYP Report System
 
             <form method="get"
                   class="reports-filter-form">
+                {% if filter_year %}<input type="hidden" name="year" value="{{ filter_year }}">{% endif %}
+                {% if filter_term %}<input type="hidden" name="term" value="{{ filter_term }}">{% endif %}
 
 
                 <!-- 08.1 STUDENT NAME SEARCH -->
@@ -590,7 +595,7 @@ Report Verification | Datus IB PYP Report System
                                             <i class="fa-regular fa-calendar"
                                                aria-hidden="true"></i>
 
-                                            {{ r.enrollment.academic_year }}
+                                            {{ r.enrollment.academic_year }} · {{ r.term_label }}
 
                                         </span>
 

@@ -21,7 +21,25 @@ class SchoolClass(models.Model):
     def __str__(self): return self.name
 
 
+class AcademicTerm(models.IntegerChoices):
+    FIRST = 1, "First Term"
+    SECOND = 2, "Second Term"
+    THIRD = 3, "Third Term"
+
+
 class AcademicYear(models.Model):
+    # Null until an administrator explicitly opens a reporting period.
+    current_term = models.PositiveSmallIntegerField(
+        choices=AcademicTerm.choices, null=True, blank=True
+    )
+
+    @property
+    def open_term(self):
+        if self.current and not self.archived and self.current_term in AcademicTerm.values:
+            return self.current_term
+        return None
+
+
     name=models.CharField(max_length=9,unique=True)
     start_date=models.DateField(null=True,blank=True)
     end_date=models.DateField(null=True,blank=True)
@@ -65,6 +83,16 @@ def report_path(instance,filename):
     return f"reports/{instance.enrollment.academic_year.name}/{instance.enrollment.school_class.name}/{instance.enrollment.student.id}/{filename}"
 
 class AcademicReport(models.Model):
+    # Never infer the term of pre-migration records from the upload date.
+    term = models.PositiveSmallIntegerField(
+        choices=AcademicTerm.choices, null=True, blank=True, db_index=True
+    )
+
+    @property
+    def term_label(self):
+        return self.get_term_display() if self.term else "Unassigned"
+
+
     class Status(models.TextChoices):
         REVIEW="REVIEW","Pending review"
         VERIFIED="VERIFIED","Verified"
@@ -81,6 +109,16 @@ class AcademicReport(models.Model):
     def __str__(self): return f"{self.enrollment.student} report"
 
 class EmailBatch(models.Model):
+    # Never infer the term of pre-migration records from the upload date.
+    term = models.PositiveSmallIntegerField(
+        choices=AcademicTerm.choices, null=True, blank=True, db_index=True
+    )
+
+    @property
+    def term_label(self):
+        return self.get_term_display() if self.term else "Unassigned"
+
+
     class Status(models.TextChoices):
         DRAFT="DRAFT","Draft"
         SENDING="SENDING","Sending"
