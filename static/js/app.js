@@ -243,44 +243,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const passwordToggle = document.getElementById("passwordToggle");
 
-    // Support Django's default password field ID and custom IDs.
-    const passwordInput =
-        document.getElementById("id_password") ||
-        document.getElementById("password");
+    const passwordInput = document.getElementById("id_password");
 
     if (passwordInput && passwordToggle) {
+        const slash = passwordToggle.querySelector("[data-slash]");
 
-        passwordToggle.addEventListener("click", function () {
+        function setPasswordVisible(visible) {
+            const label = visible ? "Hide password" : "Show password";
+            const type = visible ? "text" : "password";
 
-            const isPassword = passwordInput.type === "password";
-
-            passwordInput.type = isPassword ? "text" : "password";
-
-            const label = isPassword
-                ? "Hide password"
-                : "Show password";
-
-            passwordToggle.setAttribute("aria-label", label);
-            passwordToggle.setAttribute("title", label);
-            passwordToggle.setAttribute(
-                "aria-pressed",
-                String(isPassword)
-            );
-
-            // Update text only if the control uses text labels.
-            if (passwordToggle.tagName === "BUTTON" &&
-                !passwordToggle.querySelector("i") &&
-                !passwordToggle.querySelector("svg")) {
-
-                passwordToggle.textContent = isPassword
-                    ? "Hide"
-                    : "Show";
+            if (passwordInput.type !== type) {
+                passwordInput.type = type;
             }
 
-            passwordInput.focus();
+            passwordToggle.setAttribute("aria-pressed", String(visible));
+            passwordToggle.setAttribute("aria-label", label);
+            passwordToggle.title = label;
+            slash?.setAttribute("display", visible ? "inline" : "none");
+        }
 
+        passwordToggle.addEventListener("click", () => {
+            setPasswordVisible(passwordInput.type === "password");
         });
 
+        // A submitted or restored login form should always mask the password.
+        passwordInput.form?.addEventListener("submit", () => setPasswordVisible(false));
+        window.addEventListener("pageshow", () => setPasswordVisible(false));
     }
 
 

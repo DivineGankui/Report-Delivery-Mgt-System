@@ -301,13 +301,19 @@ Login | Datus IB PYP Report System
                                 type="button"
                                 class="password-toggle"
                                 id="passwordToggle"
+                                aria-controls="id_password"
                                 aria-label="Show password"
                                 aria-pressed="false"
                                 title="Show password"
                             >
 
-                                <i class="fa-regular fa-eye"
-                                   aria-hidden="true"></i>
+                                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"
+                                     fill="none" stroke="currentColor" stroke-width="1.8"
+                                     stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 12Q6 5 12 5T22 12Q18 19 12 19T2 12Z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path data-slash d="M3 3L21 21" display="none"/>
+                                </svg>
 
                             </button>
 
@@ -408,64 +414,5 @@ Login | Datus IB PYP Report System
     </footer>
 
 </div>
-
-
-<!-- =====================================================
-     11. PASSWORD VISIBILITY FUNCTIONALITY
-====================================================== -->
-
-<script>
-
-    (function () {
-
-        const password = document.getElementById(
-            "id_password"
-        );
-
-        const toggle = document.getElementById(
-            "passwordToggle"
-        );
-
-        if (!password || !toggle) {
-            return;
-        }
-
-        toggle.addEventListener("click", function () {
-
-            const isHidden = password.type === "password";
-
-            password.type = isHidden
-                ? "text"
-                : "password";
-
-            toggle.setAttribute(
-                "aria-label",
-                isHidden ? "Hide password" : "Show password"
-            );
-
-            toggle.setAttribute(
-                "aria-pressed",
-                String(isHidden)
-            );
-
-            toggle.title = isHidden
-                ? "Hide password"
-                : "Show password";
-
-            const icon = toggle.querySelector("i");
-
-            if (icon) {
-
-                icon.className = isHidden
-                    ? "fa-regular fa-eye-slash"
-                    : "fa-regular fa-eye";
-
-            }
-
-        });
-
-    })();
-
-</script>
 
 {% endblock %}
