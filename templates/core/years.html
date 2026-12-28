@@ -19,101 +19,65 @@
 Academic Years | Datus IB PYP Report System
 {% endblock %}
 
-
 <!-- =====================================================
      02. PAGE STYLESHEET
 ====================================================== -->
-
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/academic_terms.css' %}">
-
 <link rel="stylesheet"
       href="{% static 'css/academic_years.css' %}?v=1">
-
 {% endblock %}
-
-
 <!-- =====================================================
      03. MAIN PAGE CONTENT
 ====================================================== -->
-
 {% block content %}
-
 <div class="academic-years-page">
 
 
     <!-- =================================================
          04. BREADCRUMB NAVIGATION
     ================================================== -->
-
     <nav class="ay-breadcrumb" aria-label="Breadcrumb">
-
         <a href="{% url 'dashboard' %}">
-
             <i class="fa-solid fa-house"></i>
-
             Dashboard
-
         </a>
-
         <i class="fa-solid fa-chevron-right ay-separator"></i>
-
         <span aria-current="page">
-
             Academic Years
-
         </span>
-
     </nav>
-
 
     <!-- =================================================
          05. PAGE HEADING
     ================================================== -->
 
     <div class="ay-page-heading">
-
         <div>
-
             <h1>Academic Years &amp; Terms</h1>
-
             <p>
                 Manage academic sessions and preserve
                 historical school records.
             </p>
-
         </div>
-
         <a href="{% url 'year_create' %}"
            class="ay-btn ay-btn-primary">
-
             <i class="fa-solid fa-plus"></i>
-
             Add Academic Year
-
         </a>
-
     </div>
 
 
     <!-- =================================================
          06. ACADEMIC MANAGEMENT BANNER
     ================================================== -->
-
     <section class="ay-banner">
-
         <div class="ay-banner-content">
-
             <div class="ay-banner-label">
-
                 <i class="fa-solid fa-school"></i>
-
                 DATUS INTERNATIONAL SCHOOL
-
             </div>
-
             <h2>Academic Year Management</h2>
-
             <p>
                 Organise academic sessions, manage school
                 records and maintain continuity across
@@ -124,15 +88,10 @@ Academic Years | Datus IB PYP Report System
 
         <div class="ay-banner-decoration"
              aria-hidden="true">
-
             <div class="ay-banner-circle"></div>
-
             <div class="ay-banner-circle second"></div>
-
             <i class="fa-solid fa-calendar-days"></i>
-
         </div>
-
     </section>
 
 
